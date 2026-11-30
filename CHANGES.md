@@ -66,3 +66,8 @@ A list of every change made to match the website to the designers' Figma file
 - On laptops the page side margins now follow the design (120 px at the 1512 px Figma
   width, shrinking with the screen). Before, content almost touched the screen edges below
   1280 px and the edge doodles covered the section titles.
+- On laptops all text sizes are the Figma sizes scaled to the screen width (with a
+  minimum so text stays readable), so the page keeps the design's proportions at every
+  laptop size: section titles, subtitles, body text, prices, product names, the
+  "Life's Better" title and the Build a Box tiles (now the design's smaller tile text,
+  so names like "Chocolate Cookie" fit on one line).
