@@ -17,9 +17,31 @@
   gap: clamp(var(--space-4), 2vw, var(--space-6));
 }
 
+/* Doodles peeking in from the left edge, as in the design */
+.fresh__pin {
+  top: -3%;
+  left: -13%;
+  width: clamp(200px, 27vw, 407px);
+  z-index: 1;
+}
+
+.fresh__cookie {
+  bottom: -6%;
+  left: -8.5%;
+  width: clamp(140px, 17vw, 258px);
+  z-index: 1;
+}
+
 @media (max-width: 900px) {
   .fresh__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .fresh__pin,
+  .fresh__cookie {
+    display: none;
   }
 }
 

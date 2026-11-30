@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { productsByCategory } from '../../data/products.js';
 import Button from '../ui/Button.jsx';
+import Decor from '../ui/Decor.jsx';
 import ProductCard from '../ui/ProductCard.jsx';
 import SectionTitle from '../ui/SectionTitle.jsx';
 import Tabs from '../ui/Tabs.jsx';
@@ -18,6 +19,9 @@ export default function FreshlyBaked() {
 
   return (
     <section className="section section--pink fresh">
+      <Decor src="/images/decor/rolling-pin.png" className="fresh__pin" />
+      <Decor src="/images/decor/mystery-cookie.png" className="fresh__cookie" />
+
       <div className="container">
         <SectionTitle subtitle="Baked fresh, made with love, and ready to make your day sweeter.">
           Freshly Baked

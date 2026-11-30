@@ -27,3 +27,7 @@ A list of every change made to match the website to the designers' Figma file
   design (it was small bold body text).
 - Added the rolling-pin doodle (top right of the paper) and the whisk-and-bowl doodle
   (bottom left of the paper), as in the design.
+
+### Freshly Baked
+- Added the rolling-pin doodle (top left) and the cookie doodle (bottom left) that peek in
+  from the left edge of the page, as in the design. Hidden on phones.
