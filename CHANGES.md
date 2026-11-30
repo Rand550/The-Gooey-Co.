@@ -37,3 +37,5 @@ A list of every change made to match the website to the designers' Figma file
   New image: `public/images/decor/gooey-box.png`, exported from Figma.
 - Cookie tiles are now in the design's order: Bueno, Chocolate, Birthday / Oreo, Lotus,
   Pistachio.
+- Added the upright whisk-and-bowl doodle over the top-right corner of the panel, as in the
+  design. New image: `public/images/decor/whisk-upright.svg`, exported from Figma.

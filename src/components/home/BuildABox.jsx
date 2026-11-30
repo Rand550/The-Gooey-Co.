@@ -69,6 +69,8 @@ export default function BuildABox() {
 
   return (
     <section id="build-a-box" className="section section--lavender-light build">
+      <Decor src="/images/decor/whisk-upright.svg" className="build__whisk" />
+
       <div className="container">
         <SectionTitle subtitle="Pick your favorites and create your own box!">Build a Box</SectionTitle>
 

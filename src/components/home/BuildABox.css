@@ -1,3 +1,17 @@
+/* Whisk doodle at the top right of the section, as in the design */
+.build__whisk {
+  top: 9%;
+  left: 76%;
+  width: clamp(150px, 15.5vw, 235px);
+  z-index: 2; /* sits over the panel's top-right corner */
+}
+
+@media (max-width: 900px) {
+  .build__whisk {
+    display: none;
+  }
+}
+
 /* Design: white panel (52px radius) with folder-style pill tabs tucked behind its top edge */
 .build__panel {
   position: relative;
