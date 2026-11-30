@@ -25,3 +25,5 @@ A list of every change made to match the website to the designers' Figma file
   New image: `public/images/decor/paper-pink.png`, exported from Figma.
 - "Think you can guess this week's flavor?" now uses the heading font at 32 px, as in the
   design (it was small bold body text).
+- Added the rolling-pin doodle (top right of the paper) and the whisk-and-bowl doodle
+  (bottom left of the paper), as in the design.

@@ -68,6 +68,22 @@
   object-fit: contain;
 }
 
+/* Doodles placed around the paper as in the design (sizes are % of the paper box) */
+.mystery__rolling-pin {
+  top: -16%;
+  left: 60%;
+  width: 44%;
+  transform: scaleX(-1);
+  z-index: 1;
+}
+
+.mystery__whisk {
+  top: 70%;
+  left: -18%;
+  width: 32%;
+  z-index: 1;
+}
+
 .mystery__image {
   position: relative;
   z-index: 1;

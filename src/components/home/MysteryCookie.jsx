@@ -44,6 +44,8 @@ export default function MysteryCookie() {
 
         <div className="mystery__visual">
           <Decor src="/images/decor/paper-pink.png" className="mystery__paper" />
+          <Decor src="/images/decor/rolling-pin.png" className="mystery__rolling-pin" />
+          <Decor src="/images/decor/whisk-bowl.png" className="mystery__whisk" />
           <span className="mystery__mark mystery__mark--1" aria-hidden="true">
             ?
           </span>
