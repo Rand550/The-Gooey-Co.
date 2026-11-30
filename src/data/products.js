@@ -9,8 +9,7 @@ export const cookies = [
     category: 'cookies',
     price: 2.5,
     image: '/images/cookies/bueno.png',
-    description:
-      'A soft, chewy chocolate chip cookie topped with creamy Kinder Bueno chocolate and a drizzle of melted chocolate.',
+    description: 'A chocolate chip cookie topped with creamy Kinder Bueno chocolate and a drizzle of melted chocolate.',
     featured: true,
   },
   {
