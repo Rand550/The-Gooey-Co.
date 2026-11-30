@@ -127,3 +127,10 @@
     width: min(360px, 90%);
   }
 }
+
+/* Phones: a little smaller so the doodles around the paper stay on screen */
+@media (max-width: 600px) {
+  .mystery__visual {
+    width: 75%;
+  }
+}
