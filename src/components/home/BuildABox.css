@@ -50,14 +50,14 @@
 
 .build__tile-name {
   font-weight: 700;
-  font-size: var(--fs-md);
+  font-size: var(--fs-sm);
   line-height: 1.22;
   color: var(--color-plum);
 }
 
 .build__tile-price {
   font-weight: 500;
-  font-size: var(--fs-md);
+  font-size: var(--fs-sm);
   color: var(--color-plum);
 }
 
