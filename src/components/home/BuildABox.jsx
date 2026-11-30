@@ -18,6 +18,11 @@ const tabs = [
   { id: 'brownies', label: 'Brownies' },
 ];
 
+// Short tile names used in the Build a Box design.
+const tileLabels = {
+  'cookie-birthday': 'BDAY Cookie',
+};
+
 // Tile order from the Figma design (Build a Box shows cookies in a different order than the menu).
 const tileOrder = {
   cookies: ['cookie-bueno', 'cookie-chocolate', 'cookie-birthday', 'cookie-oreo', 'cookie-lotus', 'cookie-pistachio'],
@@ -93,7 +98,7 @@ export default function BuildABox() {
             {getTiles(category).map((product) => (
               <li key={product.id} className="build__tile">
                 <ProductImage src={product.image} alt="" className="build__tile-image" />
-                <span className="build__tile-name">{product.name}</span>
+                <span className="build__tile-name">{tileLabels[product.id] || product.name}</span>
                 <span className="build__tile-price">{formatPrice(product.price)}</span>
                 <button
                   type="button"
