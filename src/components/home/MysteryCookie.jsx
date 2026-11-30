@@ -23,8 +23,11 @@ export default function MysteryCookie() {
       <div className="container mystery__grid">
         <div className="mystery__copy">
           <h2 className="mystery__title">
-            Mystery Cookie
-            <Spark className="mystery__spark" />
+            Mystery{' '}
+            <span className="mystery__nowrap">
+              Cookie
+              <Spark className="mystery__spark" />
+            </span>
             <br />
             of the Week
           </h2>
