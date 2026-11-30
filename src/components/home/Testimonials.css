@@ -104,8 +104,9 @@
   }
 }
 
-@media (max-width: 760px) {
-  .reviews__hand {
+@media (max-width: 1023px) {
+  .reviews__hand,
+  .reviews__pin {
     display: none;
   }
 }

@@ -38,7 +38,7 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1023px) {
   .fresh__pin,
   .fresh__cookie {
     display: none;
