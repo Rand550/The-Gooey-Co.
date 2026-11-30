@@ -44,3 +44,20 @@ A list of every change made to match the website to the designers' Figma file
 - The title now breaks into two lines exactly like the design:
   "Life's Better / with a Little Gooey!".
 - Added the whisk-and-bowl doodle over the top left of the cookie stack, as in the design.
+
+## Text and responsive pass
+
+### Text copied exactly from Figma
+- Reviews now use the design's text, names and favourites (Kinder Cookie, White Lotus,
+  Choco Chip). Review avatars are a plain pink letter, as in the design.
+- Bueno Cookie description now matches the design.
+- The birthday tile in Build a Box is labelled "BDAY Cookie", as in the design.
+
+### Hero
+- Rebuilt the hero so it scales with the screen. On laptops every cookie, label, arrow and
+  doodle sits in the exact Figma position, and every font size is the Figma size scaled to
+  the screen width, so nothing overlaps on smaller laptops. Before, the labels slid on top
+  of the heading below 1200 px.
+- Brownies now have the cream "sticker" outline and slight tilt from the design (they were
+  on round circles).
+- Tablet and phone: heading first, then the four treats in a 2-column grid.
