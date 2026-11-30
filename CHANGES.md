@@ -43,3 +43,4 @@ A list of every change made to match the website to the designers' Figma file
 ### Life's Better with a Little Gooey!
 - The title now breaks into two lines exactly like the design:
   "Life's Better / with a Little Gooey!".
+- Added the whisk-and-bowl doodle over the top left of the cookie stack, as in the design.

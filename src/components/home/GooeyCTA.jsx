@@ -8,6 +8,7 @@ export default function GooeyCTA() {
   return (
     <section className="cta">
       <Decor src="/images/decor/mystery-cookie.png" className="cta__doodle" />
+      <Decor src="/images/decor/whisk-upright.svg" className="cta__whisk" />
 
       <div className="container cta__grid">
         <ProductImage src="/images/decor/cookie-stack.png" alt="A stack of gooey cookies" className="cta__image" />
