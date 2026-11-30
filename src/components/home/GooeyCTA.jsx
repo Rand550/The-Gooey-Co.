@@ -15,11 +15,14 @@ export default function GooeyCTA() {
 
         <div className="cta__copy">
           <h2 className="cta__title">
-            <Spark className="cta__spark cta__spark--left" />
-            Life’s Better
-            <br />
-            with a Little Gooey!
-            <Spark className="cta__spark cta__spark--right" />
+            <span className="cta__line">
+              Life’s Better
+              <Spark className="cta__spark cta__spark--right" />
+            </span>
+            <span className="cta__line">
+              <Spark className="cta__spark cta__spark--left" />
+              with a Little Gooey!
+            </span>
           </h2>
           <p className="section__lead cta__text">
             Because the best moments deserve something sweet. Pick your favorites, treat yourself, and let the gooey

@@ -35,19 +35,23 @@
   line-height: 1.08;
 }
 
+.cta__line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Sparks sit right after "Better" and right before "with", as in the design */
 .cta__spark {
-  position: absolute;
+  vertical-align: 0.35em;
 }
 
 .cta__spark--left {
-  left: -0.1em;
-  top: 1.2em;
+  margin-right: 0.15em;
   transform: scaleX(-1);
 }
 
 .cta__spark--right {
-  right: -0.1em;
-  top: -0.1em;
+  margin-left: 0.15em;
 }
 
 .cta__text {
