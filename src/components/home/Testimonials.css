@@ -52,6 +52,7 @@
   background: var(--color-pink-deep);
   color: var(--color-white);
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-md);
 }
 

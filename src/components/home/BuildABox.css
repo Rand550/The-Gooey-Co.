@@ -114,6 +114,7 @@
 .build__summary-head h3,
 .build__total {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-xl);
   color: var(--color-plum);
 }

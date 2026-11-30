@@ -6,3 +6,10 @@ A list of every change made to match the website to the designers' Figma file
 ## Setup
 
 - Added this changes log.
+
+## Whole site
+
+- Headings font: the design uses "Hey Comic", which isn't a free web font. The site used
+  Sniglet Regular, which looked too thin. Switched all headings, labels and prices to
+  Grandstander Bold, the closest free Google Font. If the designers can share the
+  Hey Comic font file, it can replace Grandstander in `src/styles/variables.css`.
