@@ -71,3 +71,15 @@ A list of every change made to match the website to the designers' Figma file
   laptop size: section titles, subtitles, body text, prices, product names, the
   "Life's Better" title and the Build a Box tiles (now the design's smaller tile text,
   so names like "Chocolate Cookie" fit on one line).
+
+### Tablet and phone
+- Edge doodles and cartoon hands are hidden on tablet and phone, where they covered the
+  titles and review cards.
+- Spark doodles stay on the same line as the last word of every title (they used to drop
+  onto their own line on smaller screens).
+- Mystery Cookie stacks text first, then the picture, on tablet. On phones the picture
+  is a little smaller so its doodles stay on screen.
+- Freshly Baked keeps its three cards in one row on tablet, then stacks them on phones
+  (before, the third card sat alone on its own row).
+- "Life's Better / with a Little Gooey!": the sparks now sit right after "Better" and right
+  before "with", as in the design, at every screen size.
