@@ -23,3 +23,5 @@ A list of every change made to match the website to the designers' Figma file
 ### Mystery Cookie of the Week
 - The crumpled paper behind the cookie doodle is now pink, as in the design (it was grey).
   New image: `public/images/decor/paper-pink.png`, exported from Figma.
+- "Think you can guess this week's flavor?" now uses the heading font at 32 px, as in the
+  design (it was small bold body text).
