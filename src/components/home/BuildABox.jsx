@@ -96,7 +96,7 @@ export default function BuildABox() {
 
           <aside className="build__side" aria-label="Your box">
             <div className="build__preview">
-              <Decor src="/images/decor/box.jpg" className="build__box-image" />
+              <Decor src="/images/decor/gooey-box.png" className="build__box-image" />
             </div>
 
             <div className="build__summary">

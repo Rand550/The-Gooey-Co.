@@ -31,3 +31,7 @@ A list of every change made to match the website to the designers' Figma file
 ### Freshly Baked
 - Added the rolling-pin doodle (top left) and the cookie doodle (bottom left) that peek in
   from the left edge of the page, as in the design. Hidden on phones.
+
+### Build a Box
+- The box preview now shows the purple Gooey & Co. box from the design instead of a photo.
+  New image: `public/images/decor/gooey-box.png`, exported from Figma.
