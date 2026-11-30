@@ -18,6 +18,18 @@ const tabs = [
   { id: 'brownies', label: 'Brownies' },
 ];
 
+// Tile order from the Figma design (Build a Box shows cookies in a different order than the menu).
+const tileOrder = {
+  cookies: ['cookie-bueno', 'cookie-chocolate', 'cookie-birthday', 'cookie-oreo', 'cookie-lotus', 'cookie-pistachio'],
+};
+
+function getTiles(category) {
+  const products = productsByCategory[category];
+  const order = tileOrder[category];
+  if (!order) return products;
+  return order.map((id) => products.find((product) => product.id === id)).filter(Boolean);
+}
+
 function TrashIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -76,7 +88,7 @@ export default function BuildABox() {
             role="tabpanel"
             aria-labelledby={`build-tab-${category}`}
           >
-            {productsByCategory[category].map((product) => (
+            {getTiles(category).map((product) => (
               <li key={product.id} className="build__tile">
                 <ProductImage src={product.image} alt="" className="build__tile-image" />
                 <span className="build__tile-name">{product.name}</span>

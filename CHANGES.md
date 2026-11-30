@@ -35,3 +35,5 @@ A list of every change made to match the website to the designers' Figma file
 ### Build a Box
 - The box preview now shows the purple Gooey & Co. box from the design instead of a photo.
   New image: `public/images/decor/gooey-box.png`, exported from Figma.
+- Cookie tiles are now in the design's order: Bueno, Chocolate, Birthday / Oreo, Lotus,
+  Pistachio.
