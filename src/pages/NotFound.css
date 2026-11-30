@@ -1,0 +1,20 @@
+.not-found {
+  padding-block: var(--space-9);
+  background: var(--color-pink);
+  text-align: center;
+}
+
+.not-found__emoji {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.not-found__title {
+  margin-top: var(--space-3);
+  font-size: var(--fs-2xl);
+}
+
+.not-found__text {
+  margin-block: var(--space-3) var(--space-5);
+  color: var(--color-text-muted);
+}

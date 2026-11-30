@@ -1,0 +1,83 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { contact } from '../../data/site.js';
+import './Footer.css';
+
+const quickLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'Menu', to: '/menu' },
+  { label: 'Build Your Box', to: '/#build-a-box' },
+  { label: 'About Us', to: '/our-story' },
+  { label: 'Cart', to: '/cart' },
+];
+
+function FooterLogo() {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return (
+    <img
+      src="/images/logo-footer.png"
+      alt=""
+      className="footer__logo"
+      loading="lazy"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+export default function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="footer__grid">
+          <div className="footer__brand">
+            <Link to="/" className="footer__brand-link" aria-label="The Gooey & Co. — home">
+              <FooterLogo />
+              <span className="footer__name">The Gooey &amp; Co.</span>
+            </Link>
+            <p className="footer__tagline">
+              The gooiest cookies in town.
+              <br />
+              Baked fresh in Saida, Lebanon.
+            </p>
+          </div>
+
+          <nav aria-label="Quick links">
+            <h2 className="footer__heading">Quick Links</h2>
+            <ul className="footer__list">
+              {quickLinks.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className="footer__heading">Order &amp; Contact</h2>
+            <ul className="footer__list">
+              <li>
+                WhatsApp:{' '}
+                <a href={contact.whatsapp.link} target="_blank" rel="noopener noreferrer">
+                  {contact.whatsapp.display}
+                </a>
+              </li>
+              <li>
+                Instagram:{' '}
+                <a href={contact.instagram.link} target="_blank" rel="noopener noreferrer">
+                  {contact.instagram.handle}
+                </a>
+              </li>
+              <li>Delivery: {contact.delivery}</li>
+              <li>Open: {contact.hours}</li>
+            </ul>
+          </div>
+        </div>
+
+        <p className="footer__bottom">© {year} The Gooey &amp; Co. All rights reserved.</p>
+      </div>
+    </footer>
+  );
+}

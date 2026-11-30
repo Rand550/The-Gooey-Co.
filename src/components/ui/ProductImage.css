@@ -1,0 +1,19 @@
+.product-image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.product-image--fallback {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--color-cookie), var(--color-cookie-dark));
+  box-shadow: inset 0 -6px 0 var(--color-cookie-dark);
+  container-type: inline-size;
+}
+
+.product-image--fallback span {
+  font-size: 40cqi;
+  line-height: 1;
+}

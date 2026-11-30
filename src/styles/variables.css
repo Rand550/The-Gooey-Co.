@@ -1,0 +1,79 @@
+/* Design tokens (taken from the Figma design) — change colours, fonts and spacing here. */
+:root {
+  /* Text */
+  --color-text: #3e272c; /* dark cocoa brown — headings and body text */
+  --color-text-muted: #5c4549;
+
+  /* Brand colours */
+  --color-plum: #6b4a7a; /* buttons */
+  --color-plum-dark: #553a62; /* button hover */
+  --color-lavender: #c4b0d5; /* navbar + footer */
+  --color-lavender-light: #ece4f2; /* Build a Box section */
+  --color-pink: #f9ccde; /* hero, Freshly Baked, testimonial cards, CTA */
+  --color-pink-soft: #ffeaf0; /* Build a Box tiles */
+  --color-pink-accent: #fd87ac; /* active tab */
+  --color-pink-deep: #ca5b7d; /* stars, favourites */
+  --color-stepper: #ffcadb; /* quantity stepper pill */
+  --color-stepper-button: #ffb5cd; /* stepper +/− circles, add buttons */
+  --color-cream: #fefaf7; /* page background, cards */
+  --color-cream-deep: #fef5ec; /* Mystery Cookie section, image blobs */
+  --color-white: #ffffff;
+
+  /* Placeholder "cookie" colours (shown until real images are added) */
+  --color-cookie: #e2b07a;
+  --color-cookie-dark: #b9814d;
+
+  /* Fonts — the design uses "Hey Comic"; Sniglet is the closest free Google Font. */
+  --font-display: 'Sniglet', 'Comic Sans MS', system-ui, sans-serif;
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-footer: 'Fredoka', 'Poppins', system-ui, sans-serif;
+
+  /* Font sizes (desktop sizes from the design, scaled down on small screens) */
+  --fs-xs: 0.875rem; /* 14px */
+  --fs-sm: 1rem; /* 16px */
+  --fs-base: 1.0625rem; /* 17px */
+  --fs-md: 1.25rem; /* 20px */
+  --fs-lg: clamp(1.25rem, 1rem + 0.8vw, 1.5rem); /* 24px */
+  --fs-xl: clamp(1.5rem, 1.1rem + 1.2vw, 2rem); /* 32px */
+  --fs-price: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); /* 40px */
+  --fs-2xl: clamp(2.25rem, 1.4rem + 3vw, 3.75rem); /* 60px */
+  --fs-hero: clamp(2.75rem, 1.4rem + 5vw, 5.625rem); /* 90px */
+  --fs-hero-sub: clamp(2rem, 1rem + 3.4vw, 4rem); /* 64px */
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-card: 39px;
+  --radius-panel: 52px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(62, 39, 44, 0.08);
+  --shadow-md: 0 8px 20px rgba(62, 39, 44, 0.12);
+  --shadow-lg: 0 16px 40px rgba(62, 39, 44, 0.16);
+
+  /* Layout */
+  --container-max: 1280px;
+  --nav-height: 110px;
+  --wave-height: 90px;
+  --transition: 180ms ease;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --nav-height: 76px;
+    --wave-height: 50px;
+  }
+}

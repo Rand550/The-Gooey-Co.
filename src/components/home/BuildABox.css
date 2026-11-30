@@ -1,0 +1,271 @@
+/* Design: white panel (52px radius) with folder-style pill tabs tucked behind its top edge */
+.build__panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  background: var(--color-white);
+  border-radius: var(--radius-panel);
+}
+
+/* ---------- Product tiles ---------- */
+.build__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.build__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-3) var(--space-5);
+  background: var(--color-pink-soft);
+  border-radius: 26px;
+  text-align: center;
+}
+
+.build__tile-image {
+  width: min(180px, 88%);
+  margin-bottom: var(--space-2);
+}
+
+.build__tile-name {
+  font-weight: 700;
+  font-size: var(--fs-md);
+  line-height: 1.22;
+  color: var(--color-plum);
+}
+
+.build__tile-price {
+  font-weight: 500;
+  font-size: var(--fs-md);
+  color: var(--color-plum);
+}
+
+/* Small pink pill with a white "+" */
+.build__add {
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 38px;
+  margin-top: var(--space-2);
+  border: none;
+  border-radius: 23px;
+  background: var(--color-stepper-button);
+  color: var(--color-white);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.build__add:hover:not(:disabled) {
+  background: var(--color-pink-accent);
+  transform: scale(1.06);
+}
+
+.build__add:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Right column: box image + summary ---------- */
+.build__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.build__preview {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  padding: var(--space-4);
+  background: var(--color-pink-soft);
+  border-radius: 26px;
+}
+
+.build__box-image {
+  position: static;
+  width: min(445px, 100%);
+  border-radius: var(--radius-md);
+}
+
+.build__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-pink-soft);
+  border-radius: 26px;
+}
+
+.build__summary-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.build__summary-head h3,
+.build__total {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  color: var(--color-plum);
+}
+
+.build__count {
+  font-weight: 600;
+  color: var(--color-plum);
+}
+
+.build__empty {
+  font-size: var(--fs-sm);
+}
+
+/* Scrollable lavender list of white pill rows */
+.build__lines {
+  display: grid;
+  gap: var(--space-2);
+  max-height: 260px;
+  overflow-y: auto;
+  padding: var(--space-3);
+  background: var(--color-lavender-light);
+  border-radius: 28px;
+}
+
+.build__line {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  background: var(--color-white);
+  border-radius: 40px;
+  font-size: var(--fs-sm);
+}
+
+.build__thumb {
+  width: 44px;
+}
+
+.build__line-name {
+  font-weight: 600;
+  color: var(--color-plum);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.build__line-price {
+  min-width: 3.5ch;
+  text-align: right;
+  font-weight: 600;
+  font-size: var(--fs-md);
+  color: var(--color-plum);
+}
+
+.build__trash {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-plum);
+}
+
+.build__trash:hover {
+  background: var(--color-pink-soft);
+  color: var(--color-pink-deep);
+}
+
+.build__trash svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.build__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.build__cta {
+  align-self: flex-end;
+}
+
+.build__message {
+  min-height: 1.5em;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-align: right;
+  color: var(--color-pink-deep);
+}
+
+@media (max-width: 1000px) {
+  .build__panel {
+    grid-template-columns: 1fr;
+    border-radius: var(--radius-card);
+  }
+}
+
+@media (max-width: 600px) {
+  .build__panel {
+    padding: var(--space-3);
+    border-radius: 28px;
+  }
+
+  .build__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .build__tile-name,
+  .build__tile-price {
+    font-size: var(--fs-sm);
+  }
+
+  .build__summary {
+    padding: var(--space-4);
+  }
+
+  .build__line {
+    grid-template-columns: 36px minmax(0, 1fr) auto auto;
+    row-gap: var(--space-1);
+    border-radius: 22px;
+  }
+
+  .build__thumb {
+    width: 36px;
+  }
+
+  .build__line .stepper {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .build__line-price {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .build__trash {
+    grid-column: 4;
+    grid-row: 1;
+  }
+
+  .build__cta {
+    align-self: stretch;
+  }
+}
