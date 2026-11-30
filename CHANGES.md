@@ -39,3 +39,7 @@ A list of every change made to match the website to the designers' Figma file
   Pistachio.
 - Added the upright whisk-and-bowl doodle over the top-right corner of the panel, as in the
   design. New image: `public/images/decor/whisk-upright.svg`, exported from Figma.
+
+### Life's Better with a Little Gooey!
+- The title now breaks into two lines exactly like the design:
+  "Life's Better / with a Little Gooey!".

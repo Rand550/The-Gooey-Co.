@@ -29,7 +29,7 @@
 
 .cta__title {
   position: relative;
-  max-width: 540px;
+  max-width: 640px; /* wide enough for the design's two-line break */
   padding-inline: 0.6em;
   font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.4375rem); /* 55px */
   line-height: 1.08;

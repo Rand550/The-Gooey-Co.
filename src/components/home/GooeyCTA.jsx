@@ -15,7 +15,9 @@ export default function GooeyCTA() {
         <div className="cta__copy">
           <h2 className="cta__title">
             <Spark className="cta__spark cta__spark--left" />
-            Life’s Better with a Little Gooey!
+            Life’s Better
+            <br />
+            with a Little Gooey!
             <Spark className="cta__spark cta__spark--right" />
           </h2>
           <p className="section__lead cta__text">
