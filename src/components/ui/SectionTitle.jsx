@@ -11,13 +11,25 @@ export function Spark({ className = '' }) {
   );
 }
 
+/** Splits a text title so the last word and the spark can stay together on one line. */
+function splitLastWord(children) {
+  if (typeof children !== 'string') return ['', children];
+  const index = children.lastIndexOf(' ');
+  return index === -1 ? ['', children] : [children.slice(0, index + 1), children.slice(index + 1)];
+}
+
 /** Display-font heading with the spark doodle after it, plus an optional subtitle. */
 export default function SectionTitle({ children, subtitle, as: Tag = 'h2', align = 'left', className = '' }) {
+  const [start, lastWord] = splitLastWord(children);
+
   return (
     <div className={`section-title section-title--${align} ${className}`}>
       <Tag className="section-title__heading">
-        {children}
-        <Spark className="section-title__spark" />
+        {start}
+        <span className="section-title__nowrap">
+          {lastWord}
+          <Spark className="section-title__spark" />
+        </span>
       </Tag>
       {subtitle && <p className="section-title__subtitle">{subtitle}</p>}
     </div>
