@@ -1,24 +1,24 @@
-// Placeholder reviews. TODO: replace with real customer reviews / the exact copy from the design.
+// Review text copied exactly from the Figma design.
 export const testimonials = [
   {
     id: 'maya',
     rating: 5,
-    quote: 'The Bueno cookie is unreal — warm, gooey and gone in about ten seconds. Ordering again this weekend!',
+    quote: 'Placeholder review: the gooiest cookie I’ve ever had. Still warm when it arrived!',
     name: 'Maya K.',
-    favorite: 'Bueno Cookie',
+    favorite: 'Kinder Cookie',
   },
   {
     id: 'rami',
     rating: 5,
-    quote: 'Built a box for the office and everyone fought over the Lotus brownies. Fresh, rich and perfectly sweet.',
+    quote: 'Placeholder review: ordered a Box of 12 for my sister’s birthday and it was gone in ten minutes.',
     name: 'Rami H.',
-    favorite: 'Lotus Brownie',
+    favorite: 'White Lotus',
   },
   {
     id: 'lea',
     rating: 5,
-    quote: 'Got the Birthday cookies for my sister’s party. They looked adorable and tasted even better!',
+    quote: 'Placeholder review: crispy edges, gooey middle, exactly how a cookie should be. My new bad-day fix.',
     name: 'Lea S.',
-    favorite: 'Birthday Cookie',
+    favorite: 'Choco Chip',
   },
 ];
