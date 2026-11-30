@@ -17,7 +17,7 @@ npm run preview  # preview the production build
 ## Folder structure
 
 ```
-index.html                 Page shell + Google Fonts (Sniglet, Poppins)
+index.html                 Page shell + Google Fonts (Sniglet, Poppins, Fredoka)
 public/images/             Images exported from Figma (see the table below)
   cookies/  brownies/  decor/
 src/
@@ -64,19 +64,21 @@ Until a file exists, products show a round 🍪 placeholder and decorations are 
 
 | File | Used for |
 | --- | --- |
-| `logo.png` | Navbar and footer logo (falls back to the text "The Gooey & Co.") |
+| `logo.png` | Navbar logo, the cookie mascot (falls back to the text "The Gooey & Co.") |
+| `logo-footer.png` | Footer logo |
 | `cookies/bueno.png` | Bueno cookie (menu, hero) |
 | `cookies/birthday.png` | Birthday cookie (menu, hero "BDAY Cookie") |
 | `cookies/lotus.png` | Lotus cookie |
 | `cookies/chocolate.png` | Chocolate cookie |
 | `cookies/oreo.png` | Oreo cookie |
 | `cookies/pistachio.png` | Pistachio cookie |
-| `cookies/top-cookie.png` | Cookie peeking in at the top of the hero |
+| `cookies/top-cookie.png` | Cookie peeking in at the top of the hero (the lotus cookie in the design) |
 | `brownies/chocolate.png` | Chocolate brownie (menu, hero) |
 | `brownies/lotus.png` | Lotus brownie (menu, hero) |
-| `decor/mystery-cookie.png` | Mystery Cookie of the Week |
+| `decor/mystery-cookie.png` | Cookie doodle in the Mystery Cookie section (also used near the bottom CTA) |
+| `decor/paper.png` | Crumpled paper sheet behind the mystery cookie doodle |
 | `decor/box.jpg` | Build a Box preview + box lines in the cart |
 | `decor/cookie-stack.png` | "Life's Better with a Little Gooey!" section |
-| `decor/rolling-pin.png` | Hero doodle |
+| `decor/rolling-pin.png` | Hero and testimonials doodle |
 | `decor/whisk-bowl.png` | Hero doodle |
 | `decor/hand-left.png` | Testimonials doodles (also mirrored for the right side) |

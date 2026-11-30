@@ -3,7 +3,6 @@
   top: 0;
   z-index: 50;
   background: var(--color-lavender);
-  box-shadow: var(--shadow-sm);
 }
 
 .navbar__inner {
@@ -17,20 +16,21 @@
 .navbar__menu {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
+  gap: clamp(var(--space-6), 5vw, 5rem);
 }
 
 .navbar__links {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
+  gap: clamp(var(--space-5), 3vw, 3.5rem);
 }
 
 .navbar__link {
   position: relative;
   padding-block: var(--space-1);
-  font-weight: 500;
-  color: var(--color-plum);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--color-text);
   text-decoration: none;
 }
 
@@ -40,9 +40,8 @@
   left: 0;
   right: 0;
   bottom: -2px;
-  height: 3px;
-  border-radius: var(--radius-pill);
-  background: var(--color-plum);
+  height: 2px;
+  background: var(--color-text);
   transform: scaleX(0);
   transition: transform var(--transition);
 }
@@ -53,14 +52,14 @@
 }
 
 .navbar__link.is-active {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .navbar__count {
   display: inline-grid;
   place-items: center;
-  min-width: 22px;
-  height: 22px;
+  min-width: 24px;
+  height: 24px;
   padding-inline: var(--space-1);
   border-radius: var(--radius-pill);
   background: var(--color-pink-accent);
@@ -86,7 +85,7 @@
   display: block;
   height: 3px;
   border-radius: var(--radius-pill);
-  background: var(--color-plum);
+  background: var(--color-text);
   transition: transform var(--transition), opacity var(--transition);
 }
 
@@ -129,10 +128,6 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-3);
-  }
-
-  .navbar__link {
-    font-size: var(--fs-md);
   }
 
   .navbar__cart {

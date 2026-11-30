@@ -48,11 +48,13 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <Button to="/cart" size="sm" className="navbar__cart" aria-label={`View cart, ${count} items`}>
+          <Button to="/cart" className="navbar__cart" aria-label={`View cart, ${count} items`}>
             View Cart
-            <span className="navbar__count" aria-hidden="true">
-              {count}
-            </span>
+            {count > 0 && (
+              <span className="navbar__count" aria-hidden="true">
+                {count}
+              </span>
+            )}
           </Button>
         </nav>
       </div>

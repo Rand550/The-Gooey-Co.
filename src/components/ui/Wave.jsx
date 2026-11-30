@@ -6,7 +6,7 @@ export default function Wave({ color = 'var(--color-cream)', flip = false, class
     <div className={`wave${flip ? ' wave--flip' : ''} ${className}`} aria-hidden="true">
       <svg viewBox="0 0 1440 90" preserveAspectRatio="none" focusable="false">
         <path
-          d="M0,42 C160,88 340,4 540,30 C740,56 880,92 1080,58 C1260,28 1350,22 1440,40 L1440,90 L0,90 Z"
+          d="M0,30 C240,90 480,90 720,55 C960,20 1200,10 1440,45 L1440,90 L0,90 Z"
           style={{ fill: color }}
         />
       </svg>

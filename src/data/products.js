@@ -1,5 +1,6 @@
 // Prices are in USD. Change a price here and it updates everywhere on the site.
-// TODO: replace the descriptions with the exact copy from the Figma design.
+// Bueno, Birthday and Lotus descriptions come from the design.
+// TODO: the other descriptions are placeholders — replace with your own copy.
 
 export const cookies = [
   {
@@ -8,7 +9,8 @@ export const cookies = [
     category: 'cookies',
     price: 2.5,
     image: '/images/cookies/bueno.png',
-    description: 'Hazelnut cream centre, chunks of Kinder Bueno and a drizzle of chocolate.',
+    description:
+      'A soft, chewy chocolate chip cookie topped with creamy Kinder Bueno chocolate and a drizzle of melted chocolate.',
     featured: true,
   },
   {
@@ -17,7 +19,7 @@ export const cookies = [
     category: 'cookies',
     price: 2.5,
     image: '/images/cookies/birthday.png',
-    description: 'Vanilla cake dough packed with rainbow sprinkles and white chocolate.',
+    description: 'A soft, buttery cookie loaded with colorful sprinkles and a sweet, crunchy finish.',
     featured: true,
   },
   {
@@ -26,7 +28,8 @@ export const cookies = [
     category: 'cookies',
     price: 2.5,
     image: '/images/cookies/lotus.png',
-    description: 'Brown-butter dough with a molten Lotus Biscoff heart and crushed biscuits.',
+    description:
+      'A soft, gooey cookie topped with crunchy Lotus Biscoff biscuits and rich caramelized cookie butter.',
     featured: true,
   },
   {

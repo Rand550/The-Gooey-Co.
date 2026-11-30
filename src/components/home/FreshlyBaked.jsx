@@ -19,8 +19,9 @@ export default function FreshlyBaked() {
   return (
     <section className="section section--pink fresh">
       <div className="container">
-        {/* TODO: replace the subtitle with the exact copy from the design. */}
-        <SectionTitle subtitle="Our customers’ favourites, baked fresh every single day.">Freshly Baked</SectionTitle>
+        <SectionTitle subtitle="Baked fresh, made with love, and ready to make your day sweeter.">
+          Freshly Baked
+        </SectionTitle>
 
         <div className="fresh__toolbar">
           <Tabs
@@ -30,9 +31,7 @@ export default function FreshlyBaked() {
             label="Product category"
             idPrefix="fresh"
           />
-          <Button to="/menu" variant="light" size="sm">
-            View All
-          </Button>
+          <Button to="/menu">View All</Button>
         </div>
 
         <div

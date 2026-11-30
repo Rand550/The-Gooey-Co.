@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useCart } from '../../context/CartContext.jsx';
 import { mysteryCookie } from '../../data/products.js';
-import { formatPrice } from '../../utils/format.js';
 import Button from '../ui/Button.jsx';
+import Decor from '../ui/Decor.jsx';
 import ProductImage from '../ui/ProductImage.jsx';
-import SectionTitle from '../ui/SectionTitle.jsx';
+import { Spark } from '../ui/SectionTitle.jsx';
 import Wave from '../ui/Wave.jsx';
 import './MysteryCookie.css';
 
@@ -19,18 +19,23 @@ export default function MysteryCookie() {
   };
 
   return (
-    <section className="section section--cream mystery">
+    <section className="section section--cream-deep mystery">
       <div className="container mystery__grid">
         <div className="mystery__copy">
-          <SectionTitle align="left">Mystery Cookie of the Week</SectionTitle>
-          {/* TODO: replace with the exact paragraph from the design. */}
-          <p className="mystery__text">
-            Every week we bake one top-secret flavour that isn’t on the menu. It could be fruity, nutty, extra
-            chocolatey or something totally new — you’ll only find out when you take the first bite.
+          <h2 className="mystery__title">
+            Mystery Cookie
+            <Spark className="mystery__spark" />
+            <br />
+            of the Week
+          </h2>
+          <p className="section__lead">
+            Every week, we bake up something a little different! A brand-new cookie with a secret flavor, made to
+            surprise you with every bite. No spoilers, no sneak peeks, just the same gooey goodness you love with an
+            unexpected twist.
           </p>
-          <p className="mystery__question">Think you can guess this week’s flavor?</p>
+          <p className="section__lead mystery__question">Think you can guess this week’s flavor?</p>
           <div className="mystery__actions">
-            <Button onClick={handleAdd}>Add to Cart · {formatPrice(mysteryCookie.price)}</Button>
+            <Button onClick={handleAdd}>Add to Cart</Button>
             <span className="mystery__status" role="status">
               {added ? 'Added to your cart!' : ''}
             </span>
@@ -38,9 +43,13 @@ export default function MysteryCookie() {
         </div>
 
         <div className="mystery__visual">
-          <span className="mystery__mark mystery__mark--1" aria-hidden="true">?</span>
-          <span className="mystery__mark mystery__mark--2" aria-hidden="true">?</span>
-          <span className="mystery__mark mystery__mark--3" aria-hidden="true">?</span>
+          <Decor src="/images/decor/paper.png" className="mystery__paper" />
+          <span className="mystery__mark mystery__mark--1" aria-hidden="true">
+            ?
+          </span>
+          <span className="mystery__mark mystery__mark--2" aria-hidden="true">
+            ?
+          </span>
           <ProductImage src={mysteryCookie.image} alt="Mystery cookie" className="mystery__image" />
         </div>
       </div>

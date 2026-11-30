@@ -58,10 +58,7 @@ export default function BuildABox() {
   return (
     <section id="build-a-box" className="section section--lavender-light build">
       <div className="container">
-        {/* TODO: replace the subtitle with the exact copy from the design. */}
-        <SectionTitle subtitle={`Pick up to ${MAX_ITEMS} treats and we’ll pack them fresh for you.`}>
-          Build a Box
-        </SectionTitle>
+        <SectionTitle subtitle="Pick your favorites and create your own box!">Build a Box</SectionTitle>
 
         <Tabs
           tabs={tabs}
@@ -97,11 +94,12 @@ export default function BuildABox() {
             ))}
           </ul>
 
-          <aside className="build__summary" aria-label="Your box">
+          <aside className="build__side" aria-label="Your box">
             <div className="build__preview">
               <Decor src="/images/decor/box.jpg" className="build__box-image" />
             </div>
 
+            <div className="build__summary">
             <div className="build__summary-head">
               <h3>Your Box</h3>
               <span className="build__count" aria-live="polite">
@@ -112,7 +110,7 @@ export default function BuildABox() {
             {lines.length === 0 ? (
               <p className="build__empty">Your box is empty — tap “+” on a treat to add it.</p>
             ) : (
-              <ul className="build__lines">
+              <ul className="build__lines" tabIndex={0} aria-label="Items in your box">
                 {lines.map(({ product, quantity }) => (
                   <li key={product.id} className="build__line">
                     <ProductImage src={product.image} alt="" className="build__thumb" />
@@ -150,6 +148,7 @@ export default function BuildABox() {
             <p className="build__message" role="status">
               {message}
             </p>
+            </div>
           </aside>
         </div>
       </div>

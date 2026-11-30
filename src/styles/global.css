@@ -58,9 +58,9 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--color-plum);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text);
 }
 
 :focus-visible {
@@ -93,6 +93,15 @@ h4 {
 
 .section--cream {
   background: var(--color-cream);
+}
+
+.section--cream-deep {
+  background: var(--color-cream-deep);
+}
+
+.section__lead {
+  font-size: var(--fs-md);
+  line-height: 1.5;
 }
 
 .section--lavender-light {

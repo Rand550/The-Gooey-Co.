@@ -10,6 +10,7 @@ export default function Testimonials() {
       <Decor src="/images/decor/hand-left.png" className="reviews__hand reviews__hand--left" />
       {/* One hand image, mirrored in CSS for the right side. */}
       <Decor src="/images/decor/hand-left.png" className="reviews__hand reviews__hand--right" />
+      <Decor src="/images/decor/rolling-pin.png" className="reviews__pin" />
 
       <div className="container">
         <SectionTitle subtitle="Real Bites. Real Reactions. Real Happy Customers.">

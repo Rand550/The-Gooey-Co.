@@ -4,14 +4,16 @@ import ProductImage from './ProductImage.jsx';
 import QuantityStepper from './QuantityStepper.jsx';
 import './ProductCard.css';
 
-/** White card; the stepper is bound directly to this product's quantity in the cart. */
+/** Cream card; the stepper is bound directly to this product's quantity in the cart. */
 export default function ProductCard({ product }) {
   const { getQuantity, setProductQuantity } = useCart();
   const quantity = getQuantity(product.id);
 
   return (
     <article className="product-card">
-      <ProductImage src={product.image} alt={product.name} className="product-card__image" />
+      <div className="product-card__media">
+        <ProductImage src={product.image} alt={product.name} className="product-card__image" />
+      </div>
       <h3 className="product-card__name">{product.name}</h3>
       <p className="product-card__description">{product.description}</p>
       <div className="product-card__footer">

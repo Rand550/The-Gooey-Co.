@@ -1,138 +1,197 @@
 .hero {
+  --treat-size: clamp(260px, 30vw, 500px);
+
   position: relative;
   overflow: hidden;
+  min-height: clamp(760px, 62vw, 960px);
+  display: grid;
+  place-items: center;
   background: var(--color-pink);
   padding-block: var(--space-8) calc(var(--space-7) + var(--wave-height));
 }
 
-.hero__inner {
-  position: relative;
-  z-index: 1;
-  min-height: 520px;
-  display: grid;
-  place-items: center;
-}
-
+/* ---------- Centre copy ---------- */
 .hero__copy {
   position: relative;
   z-index: 2;
   text-align: center;
-  max-width: 560px;
 }
 
 .hero__title {
-  font-size: var(--fs-hero);
-  line-height: 1.05;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.hero__title-accent {
-  color: var(--color-plum-dark);
+.hero__title-script {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-hero);
+  line-height: 1.3;
+}
+
+.hero__title-bold {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-hero-sub);
+  line-height: 1.5;
 }
 
 .hero__tagline {
-  margin-top: var(--space-4);
   font-size: var(--fs-md);
   font-weight: 500;
-  color: var(--color-text-muted);
 }
 
-/* Floating treats (desktop) */
+/* ---------- Floating treats (desktop) ---------- */
 .hero__treats {
   position: absolute;
   inset: 0;
+  z-index: 1;
 }
 
 .hero__treat {
   position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 200px;
-  animation: hero-float 6s ease-in-out infinite;
+  width: var(--treat-size);
+}
+
+.hero__blob {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-cream-deep);
+  animation: hero-float 7s ease-in-out infinite;
 }
 
 .hero__treat-image {
-  width: 160px;
-  filter: drop-shadow(var(--shadow-md));
+  width: 95%;
 }
 
 .hero__treat--top-left {
-  top: 0;
-  left: 0;
+  top: 4%;
+  left: calc(var(--treat-size) * -0.42);
 }
 
 .hero__treat--top-right {
-  top: 10px;
-  right: 0;
-  animation-delay: -1.5s;
+  top: -2%;
+  right: calc(var(--treat-size) * -0.32);
+}
+
+.hero__treat--top-right .hero__blob {
+  animation-delay: -2s;
 }
 
 .hero__treat--bottom-left {
-  bottom: 0;
-  left: 30px;
-  animation-delay: -3s;
+  bottom: calc(var(--treat-size) * -0.28);
+  left: 3%;
+}
+
+.hero__treat--bottom-left .hero__blob {
+  animation-delay: -4s;
 }
 
 .hero__treat--bottom-right {
-  bottom: 10px;
-  right: 20px;
-  animation-delay: -4.5s;
+  bottom: calc(var(--treat-size) * -0.36);
+  right: 10%;
 }
 
-/* Handwritten-style label with a little curved arrow */
+.hero__treat--bottom-right .hero__blob {
+  animation-delay: -5.5s;
+}
+
+/* Handwritten label + little arrow pointing at the treat */
 .hero__label {
-  position: relative;
-  margin-top: var(--space-2);
+  position: absolute;
   font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  color: var(--color-plum);
-  transform: rotate(-4deg);
+  font-size: clamp(1.25rem, 0.9rem + 1vw, 1.75rem);
+  line-height: 1.3;
+  color: var(--color-text);
   white-space: nowrap;
 }
 
 .hero__label-accent {
-  color: var(--color-pink-accent);
+  color: var(--color-pink-deep);
 }
 
 .hero__arrow {
   position: absolute;
-  width: 40px;
-  height: 28px;
-  top: -30px;
-  left: -26px;
+  width: 34px;
+  height: 40px;
   fill: none;
-  stroke: var(--color-plum);
+  stroke: var(--color-text);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.hero__treat--top-right .hero__arrow,
-.hero__treat--bottom-right .hero__arrow {
-  left: auto;
-  right: -26px;
+/* Bueno: label to the right of the cookie, arrow pointing back at it */
+.hero__treat--top-left .hero__label {
+  top: 8%;
+  left: 100%;
+  margin-left: var(--space-4);
+}
+
+.hero__treat--top-left .hero__arrow {
+  top: 110%;
+  left: -6px;
   transform: scaleX(-1);
 }
 
-/* Decorations */
-.hero__top-cookie {
-  top: -60px;
-  left: 50%;
-  width: 160px;
-  transform: translateX(-50%) rotate(12deg);
+/* Lotus Brownie: label to the left */
+.hero__treat--top-right .hero__label {
+  top: 22%;
+  right: 100%;
+  margin-right: var(--space-3);
 }
 
-.hero__rolling-pin {
-  top: 40%;
-  left: -20px;
-  width: 140px;
+.hero__treat--top-right .hero__arrow {
+  top: 105%;
+  right: -8px;
+  transform: rotate(-18deg);
+}
+
+/* Chocolate Brownie: label above */
+.hero__treat--bottom-left .hero__label {
+  bottom: 100%;
+  left: 10%;
+  margin-bottom: var(--space-6);
+}
+
+.hero__treat--bottom-left .hero__arrow {
+  top: 120%;
+  left: 70%;
   transform: rotate(-20deg);
 }
 
-.hero__whisk {
-  top: 38%;
-  right: -10px;
-  width: 130px;
+/* BDAY Cookie: label above-right */
+.hero__treat--bottom-right .hero__label {
+  bottom: 100%;
+  right: -5%;
+  margin-bottom: var(--space-6);
+}
+
+.hero__treat--bottom-right .hero__arrow {
+  top: 120%;
+  left: -10px;
+  transform: scaleX(-1) rotate(-20deg);
+}
+
+/* ---------- Decorations ---------- */
+.hero__top-cookie {
+  top: calc(clamp(200px, 22vw, 360px) * -0.45);
+  left: 50%;
+  width: clamp(200px, 22vw, 360px);
+  transform: translateX(-60%) rotate(-88deg);
+  z-index: 1;
+}
+
+.hero__rolling-pin {
+  top: 22%;
+  left: 22%;
+  width: clamp(140px, 15vw, 240px);
+  transform: rotate(-19deg);
+  z-index: 1;
 }
 
 @keyframes hero-float {
@@ -146,55 +205,82 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__treat {
+  .hero__blob {
     animation: none;
   }
 }
 
-/* Below 900px the treats move into a 2-column grid under the heading */
-@media (max-width: 900px) {
+/* Medium screens: pull the treats in so labels stay on screen */
+@media (max-width: 1200px) {
   .hero {
-    padding-top: var(--space-7);
+    --treat-size: clamp(220px, 26vw, 320px);
   }
 
-  .hero__inner {
+  .hero__treat--top-left .hero__label,
+  .hero__treat--top-right .hero__label {
+    top: auto;
+    bottom: -12%;
+  }
+
+  .hero__rolling-pin {
+    display: none;
+  }
+}
+
+/* Below 900px the treats go into a 2-column grid under the heading */
+@media (max-width: 900px) {
+  .hero {
     min-height: 0;
+    display: flex;
+    flex-direction: column;
     gap: var(--space-6);
+    padding-top: calc(var(--space-8) + 40px);
+  }
+
+  .hero__copy {
+    order: 0;
   }
 
   .hero__treats {
-    position: static;
+    position: relative;
+    order: 1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-6) var(--space-4);
     width: 100%;
-    max-width: 480px;
+    max-width: 520px;
+    margin-inline: auto;
+    padding-inline: var(--space-4);
   }
 
   .hero__treat {
     position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
     width: auto;
+  }
+
+  .hero__blob {
+    width: min(170px, 100%);
     animation: none;
   }
 
-  .hero__treat-image {
-    width: min(140px, 100%);
-  }
-
   .hero__label {
-    font-size: var(--fs-base);
+    position: static;
+    margin: 0 !important;
+    font-size: var(--fs-md);
     white-space: normal;
     text-align: center;
   }
 
-  .hero__arrow,
-  .hero__rolling-pin,
-  .hero__whisk {
+  .hero__arrow {
     display: none;
   }
 
   .hero__top-cookie {
-    width: 110px;
-    top: -50px;
+    width: 150px;
+    top: -70px;
   }
 }
