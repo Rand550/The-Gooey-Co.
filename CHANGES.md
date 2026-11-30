@@ -13,3 +13,9 @@ A list of every change made to match the website to the designers' Figma file
   Sniglet Regular, which looked too thin. Switched all headings, labels and prices to
   Grandstander Bold, the closest free Google Font. If the designers can share the
   Hey Comic font file, it can replace Grandstander in `src/styles/variables.css`.
+
+## Home page
+
+### Hero
+- Added the whisk-and-bowl doodle next to "Baked For You.", where the design has it
+  (the image was already in the repo but wasn't used).

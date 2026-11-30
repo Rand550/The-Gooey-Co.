@@ -31,6 +31,7 @@ export default function Hero() {
     <section className="hero">
       <Decor src="/images/cookies/top-cookie.png" className="hero__top-cookie" />
       <Decor src="/images/decor/rolling-pin.png" className="hero__rolling-pin" />
+      <Decor src="/images/decor/whisk-bowl.png" className="hero__whisk" />
 
       <ul className="hero__treats">
         {treats.map((treat) => (
