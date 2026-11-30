@@ -159,3 +159,11 @@ h4 {
     padding-inline: var(--space-5);
   }
 }
+
+/* Laptops: side margins follow the design (120px at the 1512px Figma width) */
+@media (min-width: 1024px) {
+  .container {
+    max-width: calc(var(--container-max) + 2 * 120 * var(--u));
+    padding-inline: calc(120 * var(--u));
+  }
+}

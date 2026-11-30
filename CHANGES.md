@@ -61,3 +61,8 @@ A list of every change made to match the website to the designers' Figma file
 - Brownies now have the cream "sticker" outline and slight tilt from the design (they were
   on round circles).
 - Tablet and phone: heading first, then the four treats in a 2-column grid.
+
+### Whole page layout
+- On laptops the page side margins now follow the design (120 px at the 1512 px Figma
+  width, shrinking with the screen). Before, content almost touched the screen edges below
+  1280 px and the edge doodles covered the section titles.
