@@ -31,7 +31,7 @@
   position: relative;
   max-width: 640px; /* wide enough for the design's two-line break */
   padding-inline: 0.6em;
-  font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.4375rem); /* 55px */
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4375rem); /* 55px */
   line-height: 1.08;
 }
 
@@ -81,5 +81,12 @@
   .cta__doodle,
   .cta__whisk {
     display: none;
+  }
+}
+
+/* Laptops: the Figma 55px title scaled to the screen width */
+@media (min-width: 1024px) {
+  .cta__title {
+    font-size: max(2.25rem, calc(55 * var(--u)));
   }
 }
