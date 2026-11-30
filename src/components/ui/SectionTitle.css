@@ -1,0 +1,34 @@
+.section-title {
+  margin-bottom: var(--space-6);
+}
+
+.section-title--center {
+  text-align: center;
+}
+
+.section-title--left {
+  text-align: left;
+}
+
+.section-title__heading {
+  display: inline;
+  font-size: var(--fs-2xl);
+}
+
+.section-title__spark {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.15em;
+  vertical-align: top;
+  fill: none;
+  stroke: var(--color-pink-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.section-title__subtitle {
+  margin-top: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}

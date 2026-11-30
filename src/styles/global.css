@@ -1,0 +1,152 @@
+@import './variables.css';
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-plum);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-pink-accent);
+  outline-offset: 2px;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- Layout helpers ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--space-8) calc(var(--space-8) + var(--wave-height));
+}
+
+.section--pink {
+  background: var(--color-pink);
+}
+
+.section--cream {
+  background: var(--color-cream);
+}
+
+.section--lavender-light {
+  background: var(--color-lavender-light);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Shared page header (Menu, Our Story, Events, Cart) ---------- */
+.page-header {
+  position: relative;
+  background: var(--color-pink);
+  padding-block: var(--space-7) calc(var(--space-7) + var(--wave-height));
+  text-align: center;
+}
+
+.page-header__title {
+  font-size: var(--fs-2xl);
+}
+
+.page-header__text {
+  max-width: 560px;
+  margin: var(--space-3) auto 0;
+  color: var(--color-text-muted);
+}
+
+.page-header__actions {
+  margin-top: var(--space-5);
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.page-body {
+  padding-block: var(--space-7) var(--space-8);
+}
+
+.page-body p + p {
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 760px) {
+  .container {
+    padding-inline: var(--space-5);
+  }
+}

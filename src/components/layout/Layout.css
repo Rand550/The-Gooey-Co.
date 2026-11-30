@@ -1,0 +1,8 @@
+.layout__main {
+  flex: 1;
+}
+
+/* Keep anchored sections (e.g. #build-a-box) clear of the sticky navbar. */
+.layout__main [id] {
+  scroll-margin-top: var(--nav-height);
+}

@@ -1,0 +1,61 @@
+/* Design tokens — change colours, fonts and spacing here. */
+:root {
+  /* Brand colours */
+  --color-plum: #5a3a6b;
+  --color-plum-dark: #432a51;
+  --color-lavender: #c6acd9;
+  --color-lavender-light: #ebe3f2;
+  --color-pink: #f7cadc;
+  --color-pink-soft: #fde6ef;
+  --color-pink-accent: #ec7fa6;
+  --color-cream: #fff8ef;
+  --color-text: #3b2a44;
+  --color-text-muted: #6f6077;
+  --color-white: #ffffff;
+
+  /* Placeholder "cookie" colours (shown until real images are added) */
+  --color-cookie: #e2b07a;
+  --color-cookie-dark: #b9814d;
+
+  /* Fonts */
+  --font-display: 'Sniglet', 'Comic Sans MS', system-ui, sans-serif;
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Font sizes */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  --fs-2xl: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+  --fs-hero: clamp(2.4rem, 1.5rem + 4vw, 4.25rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(67, 42, 81, 0.08);
+  --shadow-md: 0 8px 20px rgba(67, 42, 81, 0.12);
+  --shadow-lg: 0 16px 40px rgba(67, 42, 81, 0.16);
+
+  /* Layout */
+  --container-max: 1120px;
+  --nav-height: 72px;
+  --wave-height: 70px;
+  --transition: 180ms ease;
+}
