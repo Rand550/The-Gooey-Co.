@@ -23,9 +23,9 @@
   --color-cookie: #e2b07a;
   --color-cookie-dark: #b9814d;
 
-  /* Fonts — the design uses "Hey Comic"; Sniglet is the closest free Google Font. */
-  --font-display: 'Sniglet', 'Comic Sans MS', system-ui, sans-serif;
-  --fw-display: 800; /* Hey Comic is a heavy font, so Sniglet is used at its ExtraBold weight */
+  /* Fonts — the design uses "Hey Comic"; Grandstander Bold is the closest free Google Font. */
+  --font-display: 'Grandstander', 'Sniglet', 'Comic Sans MS', system-ui, sans-serif;
+  --fw-display: 700;
   --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-footer: 'Fredoka', 'Poppins', system-ui, sans-serif;
 
