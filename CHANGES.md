@@ -19,3 +19,7 @@ A list of every change made to match the website to the designers' Figma file
 ### Hero
 - Added the whisk-and-bowl doodle next to "Baked For You.", where the design has it
   (the image was already in the repo but wasn't used).
+
+### Mystery Cookie of the Week
+- The crumpled paper behind the cookie doodle is now pink, as in the design (it was grey).
+  New image: `public/images/decor/paper-pink.png`, exported from Figma.
