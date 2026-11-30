@@ -65,6 +65,10 @@
   --shadow-md: 0 8px 20px rgba(62, 39, 44, 0.12);
   --shadow-lg: 0 16px 40px rgba(62, 39, 44, 0.16);
 
+  /* Design scale: 1 Figma pixel. The Figma frame is 1512px wide, so on desktop
+     calc(90 * var(--u)) is 90px at 1512px wide and shrinks/grows with the screen. */
+  --u: calc(min(100vw, 1728px) / 1512);
+
   /* Layout */
   --container-max: 1280px;
   --nav-height: 110px;
