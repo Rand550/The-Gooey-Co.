@@ -97,7 +97,7 @@ export function CartProvider({ children }) {
         name: `Build-a-Box (${pieces} pieces)`,
         price,
         quantity: 1,
-        image: '/images/decor/box.png',
+        image: '/images/decor/box.jpg',
         items: contents,
       },
     });

@@ -75,9 +75,8 @@ Until a file exists, products show a round 🍪 placeholder and decorations are 
 | `brownies/chocolate.png` | Chocolate brownie (menu, hero) |
 | `brownies/lotus.png` | Lotus brownie (menu, hero) |
 | `decor/mystery-cookie.png` | Mystery Cookie of the Week |
-| `decor/box.png` | Build a Box preview + box lines in the cart |
+| `decor/box.jpg` | Build a Box preview + box lines in the cart |
 | `decor/cookie-stack.png` | "Life's Better with a Little Gooey!" section |
 | `decor/rolling-pin.png` | Hero doodle |
 | `decor/whisk-bowl.png` | Hero doodle |
-| `decor/hand-left.png` | Testimonials doodle (left) |
-| `decor/hand-right.png` | Testimonials doodle (right) |
+| `decor/hand-left.png` | Testimonials doodles (also mirrored for the right side) |

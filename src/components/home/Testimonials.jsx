@@ -8,7 +8,8 @@ export default function Testimonials() {
   return (
     <section className="section section--cream reviews">
       <Decor src="/images/decor/hand-left.png" className="reviews__hand reviews__hand--left" />
-      <Decor src="/images/decor/hand-right.png" className="reviews__hand reviews__hand--right" />
+      {/* One hand image, mirrored in CSS for the right side. */}
+      <Decor src="/images/decor/hand-left.png" className="reviews__hand reviews__hand--right" />
 
       <div className="container">
         <SectionTitle subtitle="Real Bites. Real Reactions. Real Happy Customers.">

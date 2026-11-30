@@ -78,7 +78,7 @@
 
 .reviews__hand--right {
   right: -30px;
-  transform: rotate(-10deg);
+  transform: scaleX(-1) rotate(10deg);
 }
 
 @media (max-width: 1200px) {
