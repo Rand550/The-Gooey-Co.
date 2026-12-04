@@ -17,9 +17,9 @@ npm run preview  # preview the production build
 ## Folder structure
 
 ```
-index.html                 Page shell + Google Fonts (Sniglet, Poppins, Fredoka)
+index.html                 Page shell + Google Fonts (Sour Gummy, Poppins, Fredoka)
 public/images/             Images exported from Figma (see the table below)
-  cookies/  brownies/  decor/
+  cookies/  brownies/  decor/  events/  icons/
 src/
   main.jsx                 BrowserRouter + CartProvider + App
   App.jsx                  Routes inside the shared Layout
@@ -27,7 +27,8 @@ src/
     variables.css          Design tokens: colours, fonts, sizes, spacing, radius, shadows
     global.css             Reset, base typography, .container, .section, page header
   data/
-    products.js            Cookies & brownies (names, prices, images, descriptions)
+    products.js            Cookies & brownies (names, prices, images, descriptions, photo framing)
+    events.js              Upcoming workshops/events and the party packages
     testimonials.js        Customer reviews
     site.js                Nav links + contact info
   utils/format.js          formatPrice(2.5) => "2.5$"
@@ -35,9 +36,11 @@ src/
   components/
     layout/                Navbar, Footer, Logo, Layout
     ui/                    Button, QuantityStepper, ProductCard, ProductImage,
-                           SectionTitle, Tabs, Wave, Decor
+                           SectionTitle, Tabs, Wave, FigmaWave, Fig, FilterBar,
+                           TreatsHero
     home/                  Hero, MysteryCookie, FreshlyBaked, BuildABox,
                            Testimonials, GooeyCTA
+    events/                BookingModal (the "Book Your Spot" popup)
   pages/                   Home, OurStory, Menu, Events, Cart, NotFound
 ```
 
@@ -53,32 +56,33 @@ Each component has its own `.css` file next to it.
 | WhatsApp number, Instagram, delivery area, opening hours | `src/data/site.js` |
 | Navbar links | `navLinks` in `src/data/site.js` |
 | Reviews | `src/data/testimonials.js` |
+| Workshops & events, party packages | `src/data/events.js` |
 | Maximum items per box (12) | `MAX_ITEMS` in `src/components/home/BuildABox.jsx` |
 
 Search the code for `TODO` to find the placeholder text that still needs the final copy.
 
-## Images to export from Figma
+## How the layout matches Figma
 
-Export these as PNGs (transparent background) and put them in `public/images/` with these exact names.
-Until a file exists, products show a round 🍪 placeholder and decorations are simply hidden.
+On laptops (1024 px and wider) every page is drawn from the 1512 px-wide Figma frames.
+`--u` in `src/styles/variables.css` is one Figma pixel scaled to the screen, and the
+`Fig` component (`src/components/ui/Fig.jsx`) places a doodle or photo at its Figma
+x / y / width / height (and rotation). So `<Fig x={350} y={21} w={177} h={151}>` is the
+layer at those Figma coordinates, measured from the top of its section.
+On tablets and phones the sections switch to simple stacked layouts.
 
-| File | Used for |
+The forms (contact, party request, booking popup) are frontend only for now: they check
+the fields and thank the visitor; the booking popup also opens WhatsApp with the details
+filled in. Search the code for `TODO` for the places to connect a backend later.
+
+## Images
+
+All images are exported from the Figma file and live in `public/images/`:
+photos are `.webp`, doodles are `.svg`.
+
+| Folder | What |
 | --- | --- |
-| `logo.png` | Navbar logo, the cookie mascot (falls back to the text "The Gooey & Co.") |
-| `logo-footer.png` | Footer logo |
-| `cookies/bueno.png` | Bueno cookie (menu, hero) |
-| `cookies/birthday.png` | Birthday cookie (menu, hero "BDAY Cookie") |
-| `cookies/lotus.png` | Lotus cookie |
-| `cookies/chocolate.png` | Chocolate cookie |
-| `cookies/oreo.png` | Oreo cookie |
-| `cookies/pistachio.png` | Pistachio cookie |
-| `cookies/top-cookie.png` | Cookie peeking in at the top of the hero (the lotus cookie in the design) |
-| `brownies/chocolate.png` | Chocolate brownie (menu, hero) |
-| `brownies/lotus.png` | Lotus brownie (menu, hero) |
-| `decor/mystery-cookie.png` | Cookie doodle in the Mystery Cookie section (also used near the bottom CTA) |
-| `decor/paper.png` | Crumpled paper sheet behind the mystery cookie doodle |
-| `decor/box.jpg` | Build a Box preview + box lines in the cart |
-| `decor/cookie-stack.png` | "Life's Better with a Little Gooey!" section |
-| `decor/rolling-pin.png` | Hero and testimonials doodle |
-| `decor/whisk-bowl.png` | Hero doodle |
-| `decor/hand-left.png` | Testimonials doodles (also mirrored for the right side) |
+| `cookies/`, `brownies/` | Product photos (named after the product) |
+| `decor/` | Doodles (rolling pins, whisks, cookie doodles, arrows, sparks), stickers, papers, the cookie stack, the cartoon hands, the Menu doodle pattern |
+| `events/` | Workshop photos, Sweet Moments polaroids, party package icons |
+| `icons/` | Our Story icons (oven, heart, cookie, phone, Instagram, pin, clock) |
+| `logo.png`, `logo-footer.png` | Navbar and footer logos |

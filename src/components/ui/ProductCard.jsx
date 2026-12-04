@@ -4,26 +4,50 @@ import ProductImage from './ProductImage.jsx';
 import QuantityStepper from './QuantityStepper.jsx';
 import './ProductCard.css';
 
-/** Cream card; the stepper is bound directly to this product's quantity in the cart. */
-export default function ProductCard({ product }) {
+/**
+ * Cream product card (Figma: 411 × 524, 1px plum border, 39px radius).
+ * The card scales as one piece: every size inside is a Figma card pixel (var(--cu)), so it keeps the
+ * design's proportions at any width. `variant` picks the homepage ("home") or Menu ("menu") layout;
+ * the photo is framed with the product's `art` data (see src/data/products.js).
+ * The stepper is bound directly to this product's quantity in the cart.
+ */
+export default function ProductCard({ product, variant = 'home' }) {
   const { getQuantity, setProductQuantity } = useCart();
   const quantity = getQuantity(product.id);
+  const art = product.art?.[variant] || product.art?.menu || product.art?.home || {};
+  const description = (variant === 'menu' && product.menuDescription) || product.description;
+
+  const box = { '--x': art.x ?? 55, '--y': art.y ?? 5, '--w': art.w ?? 300, '--h': art.h ?? 300 };
+  const rotated = art.iw !== undefined;
 
   return (
-    <article className="product-card">
-      <div className="product-card__media">
-        <ProductImage src={product.image} alt={product.name} className="product-card__image" />
+    <article className={`product-card product-card--${variant}`} style={{ '--text-y': art.textY || 0 }}>
+      <div className="product-card__body" />
+      <div className={`product-card__art${rotated ? ' product-card__art--rotated' : ''}`} style={box}>
+        {rotated ? (
+          <div
+            className="product-card__art-inner"
+            style={{ '--iw': art.iw, '--ih': art.ih, '--r': `${art.rotate || 0}deg` }}
+          >
+            <ProductImage src={product.image} alt={product.name} className="product-card__image" />
+          </div>
+        ) : (
+          <ProductImage
+            src={product.image}
+            alt={product.name}
+            className={`product-card__image${art.position === 'top' ? ' product-card__image--top' : ''}`}
+          />
+        )}
       </div>
       <h3 className="product-card__name">{product.name}</h3>
-      <p className="product-card__description">{product.description}</p>
-      <div className="product-card__footer">
-        <span className="product-card__price">{formatPrice(product.price)}</span>
-        <QuantityStepper
-          value={quantity}
-          onChange={(next) => setProductQuantity(product, next)}
-          label={product.name}
-        />
-      </div>
+      <p className="product-card__description">{description}</p>
+      <span className="product-card__price">{formatPrice(product.price)}</span>
+      <QuantityStepper
+        className="product-card__stepper"
+        value={quantity}
+        onChange={(next) => setProductQuantity(product, next)}
+        label={product.name}
+      />
     </article>
   );
 }

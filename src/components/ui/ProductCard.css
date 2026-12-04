@@ -1,71 +1,150 @@
-/* Design: cream card, 1px plum border, 39px radius, image on a round cream blob */
+/*
+ * Product card — Figma 411 × 524. The card is a size container; --cu is one Figma card pixel,
+ * so every position below is the Figma number.
+ */
 .product-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-5) var(--space-5) var(--space-4);
-  background: var(--color-cream);
-  border: 1px solid var(--color-plum);
-  border-radius: var(--radius-card);
+  --cu: calc(100cqw / 411);
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 411 / 524;
   text-align: center;
-  transition: transform var(--transition), box-shadow var(--transition);
+  color: var(--color-text);
+  transition: transform var(--transition);
 }
 
 .product-card:hover {
   transform: translateY(-3px);
+}
+
+.product-card__body {
+  position: absolute;
+  inset: 0;
+  background: var(--color-cream);
+  border: 1px solid var(--color-plum);
+  border-radius: calc(39 * var(--cu));
+  transition: box-shadow var(--transition);
+}
+
+.product-card:hover .product-card__body {
   box-shadow: var(--shadow-md);
 }
 
-.product-card__media {
-  display: grid;
-  place-items: center;
-  width: min(330px, 88%);
-  aspect-ratio: 1;
-  margin-bottom: var(--space-3);
-  border-radius: 50%;
-  background: var(--color-cream-deep);
+/* Photo: allowed to poke out above the top border, as in the design */
+.product-card__art {
+  position: absolute;
+  left: calc(var(--x) * var(--cu));
+  top: calc(var(--y) * var(--cu));
+  width: calc(var(--w) * var(--cu));
+  height: calc(var(--h) * var(--cu));
+}
+
+.product-card__art--rotated {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card__art-inner {
+  flex: none;
+  width: calc(var(--iw) * var(--cu));
+  height: calc(var(--ih) * var(--cu));
+  transform: rotate(var(--r));
 }
 
 .product-card__image {
-  width: 92%;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.product-card__image--top {
+  object-position: top;
 }
 
 .product-card__name {
+  position: absolute;
+  left: calc(8 * var(--cu));
+  right: calc(8 * var(--cu));
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem);
+  font-size: calc(30 * var(--cu));
   line-height: 1.22;
+  white-space: nowrap;
 }
 
 .product-card__description {
-  flex: 1;
-  max-width: 340px;
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.product-card__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  width: 100%;
-  margin-top: var(--space-4);
+  position: absolute;
+  left: calc(32 * var(--cu));
+  width: calc(347 * var(--cu));
+  line-height: normal;
 }
 
 .product-card__price {
+  position: absolute;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--fs-price);
-  line-height: 1.3;
-  color: var(--color-text);
+  font-size: calc(40 * var(--cu));
+  line-height: normal;
 }
 
-/* Laptops: the Figma 30px name scaled to the screen width */
-@media (min-width: 1024px) {
-  .product-card__name {
-    font-size: max(1.25rem, calc(30 * var(--u)));
-  }
+/* Stepper: 136 × 38 pink pill with 38px circles */
+.product-card .product-card__stepper {
+  position: absolute;
+  justify-content: space-between;
+  width: calc(136 * var(--cu));
+  height: calc(38 * var(--cu));
+  border-radius: calc(23 * var(--cu));
+}
+
+.product-card__stepper .stepper__btn {
+  width: calc(38 * var(--cu));
+  height: calc(38 * var(--cu));
+  font-size: calc(24 * var(--cu));
+}
+
+.product-card__stepper .stepper__value {
+  font-size: calc(20 * var(--cu));
+}
+
+/* ---------- Homepage card (Freshly Baked) ---------- */
+.product-card--home .product-card__name {
+  top: calc(340 * var(--cu));
+}
+
+.product-card--home .product-card__description {
+  top: calc(383 * var(--cu));
+  font-size: calc(16 * var(--cu));
+  font-weight: 500;
+}
+
+.product-card--home .product-card__price {
+  left: calc(26 * var(--cu));
+  top: calc(461 * var(--cu));
+}
+
+.product-card--home .product-card__stepper {
+  left: calc(259 * var(--cu));
+  top: calc(470 * var(--cu));
+}
+
+/* ---------- Menu card ---------- */
+.product-card--menu .product-card__name {
+  top: calc((315 + var(--text-y)) * var(--cu));
+}
+
+.product-card--menu .product-card__description {
+  top: calc((369 + var(--text-y)) * var(--cu));
+  font-size: calc(15 * var(--cu));
+  font-weight: 600;
+}
+
+.product-card--menu .product-card__price {
+  left: calc(21 * var(--cu));
+  top: calc(451 * var(--cu));
+}
+
+.product-card--menu .product-card__stepper {
+  left: calc(254 * var(--cu));
+  top: calc(461 * var(--cu));
 }

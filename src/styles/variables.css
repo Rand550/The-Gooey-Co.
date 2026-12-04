@@ -15,17 +15,18 @@
   --color-pink-deep: #ca5b7d; /* stars, favourites */
   --color-stepper: #ffcadb; /* quantity stepper pill */
   --color-stepper-button: #ffb5cd; /* stepper +/− circles, add buttons */
-  --color-cream: #fefaf7; /* page background, cards */
-  --color-cream-deep: #fef5ec; /* Mystery Cookie section, image blobs */
+  --color-cream: #fefaf7; /* page background, cards, Mystery Cookie + reviews sections */
+  --color-cream-deep: #fef5ec; /* Menu page background, image blobs */
   --color-white: #ffffff;
 
   /* Placeholder "cookie" colours (shown until real images are added) */
   --color-cookie: #e2b07a;
   --color-cookie-dark: #b9814d;
 
-  /* Fonts — the design uses "Hey Comic"; Grandstander Bold is the closest free Google Font. */
-  --font-display: 'Grandstander', 'Sniglet', 'Comic Sans MS', system-ui, sans-serif;
-  --fw-display: 700;
+  /* Fonts — the design uses "Hey Comic" Regular; Sour Gummy SemiBold is the closest free Google Font
+     (same width, weight and rounded shapes). */
+  --font-display: 'Sour Gummy', 'Sniglet', 'Comic Sans MS', system-ui, sans-serif;
+  --fw-display: 600;
   --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-footer: 'Fredoka', 'Poppins', system-ui, sans-serif;
 

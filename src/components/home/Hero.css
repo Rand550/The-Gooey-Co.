@@ -1,9 +1,8 @@
 /*
  * Hero — built from the Figma "FINAL WEBSITE" frame.
- * Desktop (1024px and up): a stage with the Figma proportions (1512 × 981). Every item is
- * placed with the Figma position as a % of the stage, and sized with var(--u) (1 Figma px),
- * so the layout looks the same at every laptop width and nothing overlaps.
- * Tablet and phone (below 1024px): the heading comes first, then the treats in a 2-column grid.
+ * Laptops (1024px and up): a 1512 × 981 stage (scaled with var(--u)); every layer sits at its
+ * Figma position (see Hero.jsx).
+ * Tablets and phones: the heading first, then the four treats in a 2-column grid.
  */
 .hero {
   position: relative;
@@ -11,225 +10,96 @@
   background: var(--color-pink);
 }
 
-.hero__stage {
-  position: relative;
-  aspect-ratio: 1512 / 981;
+.hero__circle {
+  border-radius: 50%;
+  background: var(--color-cream-deep);
 }
 
-/* ---------- Heading ---------- */
+.hero__photo .fig__img {
+  object-fit: cover;
+}
+
+/* ---------- Heading (Figma: 90px Hey Comic, 64px Poppins Bold, 20px Poppins Medium) ---------- */
 .hero__copy {
   position: absolute;
   z-index: 2;
-  top: 37.5%;
-  left: 50%;
-  width: 56%;
-  transform: translateX(-50%);
+  left: calc(334 * var(--u));
+  top: calc(341 * var(--u));
+  width: calc(845 * var(--u));
   text-align: center;
 }
 
 .hero__title {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: block;
+}
+
+.hero__title-script,
+.hero__title-bold {
+  display: block;
+  line-height: normal;
+  white-space: nowrap;
 }
 
 .hero__title-script {
   font-size: calc(90 * var(--u));
-  line-height: 1.08;
+  height: calc(97 * var(--u));
 }
 
 .hero__title-bold {
   font-family: var(--font-body);
   font-weight: 700;
   font-size: calc(64 * var(--u));
-  line-height: 1.3;
+  height: calc(84 * var(--u));
 }
 
 .hero__tagline {
   font-size: calc(20 * var(--u));
   font-weight: 500;
+  line-height: normal;
 }
 
 /* ---------- Treats ---------- */
 .hero__treats {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+  display: contents;
 }
 
-/* On desktop the <li> is only a wrapper: image, label and arrow are placed on the stage. */
-.hero__treat {
-  position: static;
-}
-
-.hero__media,
-.hero__label,
-.hero__arrow {
-  position: absolute;
-}
-
+.hero__treat,
 .hero__media {
-  display: grid;
-  place-items: center;
+  display: contents;
 }
 
-.hero__media--round {
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--color-cream-deep);
-}
-
-.hero__media--round .hero__treat-image {
-  width: 95%;
-}
-
-/* Brownies sit on a cream "sticker" outline that follows their shape */
-.hero__media--sticker .hero__treat-image {
-  filter: drop-shadow(calc(8 * var(--u)) 0 0 var(--color-cream-deep))
-    drop-shadow(calc(-8 * var(--u)) 0 0 var(--color-cream-deep))
-    drop-shadow(0 calc(8 * var(--u)) 0 var(--color-cream-deep))
-    drop-shadow(0 calc(-8 * var(--u)) 0 var(--color-cream-deep));
-}
-
-/* Handwritten label: dark first word, pink second word */
 .hero__label {
   z-index: 2;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
   font-size: calc(28 * var(--u));
-  line-height: 1.2;
+  line-height: normal;
+  text-align: center;
   color: var(--color-text);
-  white-space: nowrap;
-  transform: translateX(-50%);
 }
 
 .hero__label-accent {
   color: var(--color-pink-deep);
 }
 
-.hero__arrow {
-  width: calc(40 * var(--u));
-}
-
-.hero__arrow svg {
-  width: 100%;
-  height: auto;
-  fill: none;
-  stroke: var(--color-text);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Figma positions (x / 1512, y / 981 measured from the bottom of the navbar) */
-.hero__treat--bueno .hero__media {
-  top: 7.1%;
-  left: -14.2%;
-  width: 33.9%;
-}
-
-.hero__treat--bueno .hero__label {
-  top: 8.4%;
-  left: 18.8%;
-}
-
-.hero__treat--bueno .hero__arrow {
-  top: 13.4%;
-  left: 19.7%;
-  transform: scaleX(-1);
-}
-
-.hero__treat--lotus-brownie .hero__media {
-  top: 10%;
-  left: 79.5%;
-  width: 33%;
-  transform: rotate(10deg);
-}
-
-.hero__treat--lotus-brownie .hero__label {
-  top: 8.6%;
-  left: 70.9%;
-}
-
-.hero__treat--lotus-brownie .hero__arrow {
-  top: 13.6%;
-  left: 73.7%;
-  transform: rotate(-18deg);
-}
-
-.hero__treat--chocolate-brownie .hero__media {
-  top: 68%;
-  left: 10%;
-  width: 33%;
-  transform: rotate(-8deg);
-}
-
-.hero__treat--chocolate-brownie .hero__label {
-  top: 57.4%;
-  left: 17.7%;
-}
-
-.hero__treat--chocolate-brownie .hero__arrow {
-  top: 62.4%;
-  left: 17.4%;
-  transform: rotate(-20deg);
-}
-
-.hero__treat--bday .hero__media {
-  top: 70.9%;
-  left: 56.7%;
-  width: 33.9%;
-}
-
-.hero__treat--bday .hero__label {
-  top: 61.9%;
-  left: 84.1%;
-}
-
-.hero__treat--bday .hero__arrow {
-  top: 66.9%;
-  left: 84%;
-  transform: scaleX(-1) rotate(-20deg);
-}
-
-/* ---------- Decorations ---------- */
-.hero__top-cookie {
-  position: absolute;
-  z-index: 1;
-  top: -34.6%;
-  left: 31.7%;
-  width: 33.9%;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--color-cream-deep);
-}
-
-.hero__top-cookie-image {
-  position: static;
-  width: 95%;
-  transform: rotate(-88deg);
-}
-
-.hero__rolling-pin {
-  top: 24.3%;
-  left: 21.3%;
-  width: 16.4%;
+.hero__arrow,
+.hero__deco {
   z-index: 1;
 }
 
-.hero__whisk {
-  top: 47.5%;
-  left: 66.3%;
-  width: 15.5%;
-  z-index: 1;
+/* Figma wave "Vector 4": 1608 × 118 at x −32, y 927 (it runs past both edges of the frame) */
+.hero__wave {
+  left: calc(-32 / 1512 * 100%);
+  width: calc(1608 / 1512 * 100%);
+  top: calc(927 * var(--u));
+  height: calc(118 * var(--u));
 }
 
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 1023px) {
   .hero__stage {
-    aspect-ratio: auto;
+    width: auto;
+    height: auto;
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
@@ -239,15 +109,22 @@
   .hero__copy {
     position: static;
     width: auto;
-    transform: none;
+  }
+
+  .hero__title-script,
+  .hero__title-bold {
+    height: auto;
+    white-space: normal;
   }
 
   .hero__title-script {
     font-size: clamp(2.5rem, 1.6rem + 4vw, 4rem);
+    line-height: 1.15;
   }
 
   .hero__title-bold {
     font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem);
+    line-height: 1.3;
   }
 
   .hero__tagline {
@@ -255,7 +132,6 @@
   }
 
   .hero__treats {
-    position: static;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-6) var(--space-4);
@@ -271,36 +147,58 @@
     gap: var(--space-3);
   }
 
-  .hero__media,
-  .hero__label {
-    position: static;
+  .hero__media {
+    position: relative;
+    display: grid;
+    width: min(200px, 100%);
+    aspect-ratio: 1;
   }
 
-  .hero__treat .hero__media--sticker {
+  .hero__treat .fig {
+    position: static;
+    width: auto;
+    height: auto;
     transform: none;
   }
 
-  .hero__treat .hero__media {
-    width: min(200px, 100%);
+  .hero__treat .fig__inner {
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+
+  .hero__media > .fig {
+    grid-area: 1 / 1;
+  }
+
+  .hero__media .hero__backdrop:not(.hero__circle) {
+    display: none;
+  }
+
+  .hero__photo .fig__img {
+    object-fit: contain;
+  }
+
+  .hero__treat--lotus-brownie .hero__photo,
+  .hero__treat--chocolate-brownie .hero__photo {
+    padding: 8%;
+    border-radius: var(--radius-md);
+    background: var(--color-cream-deep);
+    transform: rotate(-4deg);
   }
 
   .hero__label {
     order: -1;
     font-size: var(--fs-md);
-    transform: none;
-    white-space: normal;
-    text-align: center;
   }
 
-  .hero__media--sticker .hero__treat-image {
-    filter: drop-shadow(5px 0 0 var(--color-cream-deep)) drop-shadow(-5px 0 0 var(--color-cream-deep))
-      drop-shadow(0 5px 0 var(--color-cream-deep)) drop-shadow(0 -5px 0 var(--color-cream-deep));
-  }
-
-  .hero__arrow,
-  .hero__top-cookie,
-  .hero__rolling-pin,
-  .hero__whisk {
+  .hero__deco {
     display: none;
+  }
+
+  .hero__wave {
+    top: auto;
+    bottom: -1px;
+    height: var(--wave-height);
   }
 }

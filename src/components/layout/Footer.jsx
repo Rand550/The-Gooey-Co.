@@ -30,7 +30,7 @@ export default function Footer() {
 
   return (
     <footer className="footer">
-      <div className="container">
+      <div className="container footer__inner">
         <div className="footer__grid">
           <div className="footer__brand">
             <Link to="/" className="footer__brand-link" aria-label="The Gooey & Co. — home">
@@ -44,7 +44,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Quick links">
+          <nav className="footer__col footer__col--links" aria-label="Quick links">
             <h2 className="footer__heading">Quick Links</h2>
             <ul className="footer__list">
               {quickLinks.map((link) => (
@@ -55,7 +55,7 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div>
+          <div className="footer__col footer__col--contact">
             <h2 className="footer__heading">Order &amp; Contact</h2>
             <ul className="footer__list">
               <li>

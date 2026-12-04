@@ -1,4 +1,7 @@
+/* Above the Life's Better section, whose cookie stack runs under the footer as in Figma */
 .footer {
+  position: relative;
+  z-index: 4;
   background: var(--color-lavender);
   color: var(--color-text);
 }
@@ -87,5 +90,97 @@
 @media (max-width: 760px) {
   .footer__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Laptops: Figma footer, 328px tall, every item at its Figma position (x from the frame's left edge). */
+@media (min-width: 1024px) {
+  .footer__inner {
+    position: relative;
+    width: calc(1512 * var(--u));
+    max-width: none;
+    height: calc(328 * var(--u));
+    padding: 0;
+  }
+
+  .footer__grid,
+  .footer__brand,
+  .footer__col {
+    display: contents;
+  }
+
+  /* Logo 90 × 100 at (102, 58); name 26px at x 198 */
+  .footer__brand-link {
+    position: absolute;
+    left: calc(102 * var(--u));
+    top: calc(58 * var(--u));
+    gap: calc(6 * var(--u));
+  }
+
+  .footer__logo {
+    width: calc(90 * var(--u));
+    height: calc(100 * var(--u));
+  }
+
+  .footer__name {
+    font-size: calc(26 * var(--u));
+    line-height: normal;
+  }
+
+  .footer__tagline {
+    position: absolute;
+    left: calc(97 * var(--u));
+    top: calc(162 * var(--u));
+    width: calc(300 * var(--u));
+    margin: 0;
+    font-size: calc(17 * var(--u));
+  }
+
+  .footer__heading {
+    position: absolute;
+    top: calc(49 * var(--u));
+    margin: 0;
+    font-size: calc(20 * var(--u));
+    line-height: normal;
+  }
+
+  .footer__list {
+    position: absolute;
+    top: calc(87 * var(--u));
+    font-size: calc(17 * var(--u));
+    line-height: 1.6;
+  }
+
+  .footer__col--links .footer__heading {
+    left: calc(739 * var(--u));
+  }
+
+  .footer__col--links .footer__list {
+    left: calc(737 * var(--u));
+  }
+
+  .footer__col--contact .footer__heading {
+    left: calc(1056.3 * var(--u));
+  }
+
+  .footer__col--contact .footer__list {
+    left: calc(1051.3 * var(--u));
+  }
+
+  /* Divider 1200 wide at y 263 (25% text colour); copyright 14px at y 279 */
+  .footer__bottom {
+    position: absolute;
+    left: calc(124 * var(--u));
+    top: calc(279 * var(--u));
+    width: calc(1200 * var(--u));
+    padding: 0;
+    font-size: calc(14 * var(--u));
+    line-height: normal;
+  }
+
+  .footer__bottom::before {
+    top: calc(-16 * var(--u));
+    height: calc(1.5 * var(--u));
+    opacity: 0.5; /* the text itself is at 50%, so the line ends at 25% */
   }
 }

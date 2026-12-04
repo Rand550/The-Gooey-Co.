@@ -1,0 +1,82 @@
+.treats-hero {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--color-pink);
+}
+
+.treats-hero__sticker {
+  border-radius: 50%;
+  background: var(--color-cream-deep);
+}
+
+.treats-hero__spark {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.treats-hero__copy {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.treats-hero__title {
+  font-size: calc(64 * var(--u));
+  line-height: normal;
+}
+
+.treats-hero__text {
+  max-width: calc(502 * var(--u));
+  margin: calc(11 * var(--u)) auto 0;
+  font-weight: 500;
+  font-size: calc(20 * var(--u));
+  line-height: normal;
+}
+
+.treats-hero__wave {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  width: 100%;
+  top: calc(var(--wave-top) * var(--u));
+  height: calc(103 * var(--u));
+  pointer-events: none;
+}
+
+/* Laptops: the page sets left / top / width of the title block (left = its centre) */
+@media (min-width: 1024px) {
+  .treats-hero__copy {
+    position: absolute;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 1023px) {
+  .treats-hero__stage {
+    width: auto;
+    height: auto;
+    padding: var(--space-8) var(--space-4) calc(var(--wave-height) + var(--space-6));
+  }
+
+  .treats-hero__decor {
+    display: none;
+  }
+
+  .treats-hero__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .treats-hero__text {
+    max-width: 502px;
+    margin-top: var(--space-3);
+    font-size: var(--fs-md);
+  }
+
+  .treats-hero__wave {
+    top: auto;
+    bottom: -1px;
+    height: var(--wave-height);
+  }
+}

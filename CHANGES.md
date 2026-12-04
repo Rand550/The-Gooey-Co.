@@ -13,6 +13,8 @@ A list of every change made to match the website to the designers' Figma file
   Sniglet Regular, which looked too thin. Switched all headings, labels and prices to
   Grandstander Bold, the closest free Google Font. If the designers can share the
   Hey Comic font file, it can replace Grandstander in `src/styles/variables.css`.
+- Grandstander Bold looked too thick next to the design, so headings now use
+  Sour Gummy SemiBold, which is closer to Hey Comic's weight and shapes.
 
 ## Home page
 
@@ -83,3 +85,47 @@ A list of every change made to match the website to the designers' Figma file
   (before, the third card sat alone on its own row).
 - "Life's Better / with a Little Gooey!": the sparks now sit right after "Better" and right
   before "with", as in the design, at every screen size.
+
+## Exact Figma pass
+
+### Whole site
+- Navbar measured against Figma: same height (123 px at full size), logo, link spacing and
+  View Cart button size.
+- Footer: every item (logo, name, tagline, Quick Links, Order & Contact, divider,
+  copyright) sits at its Figma position on laptops.
+- All photos replaced with the original Figma exports (sharper, smaller `.webp` files) and
+  all doodles with the Figma vector files. Old unused images removed.
+- The spark doodle is now the exact Figma shape.
+
+### Home page
+- Hero, Mystery Cookie, Freshly Baked, Build a Box, reviews and "Life's Better" rebuilt
+  at their Figma positions and sizes, with every whisk-and-bowl, rolling pin and cookie
+  doodle from the design (several were missing).
+- Reviews: larger quote text, stars and names, as in the design; the cartoon hands are the
+  Figma artwork.
+- "Life's Better": the cookie stack runs under the footer and the cream wave flows into
+  the pink band, as in the design.
+
+### Menu page (new design)
+- Pink "All Things Gooey!" header with the Bueno cookie and brownie on crumpled paper,
+  the rolling pin and whisk doodles and the cream wave.
+- "Freshly Baked" with working All / Cookies / Brownies filters and a working search box.
+- All cookies are kept (including Chocolate, Oreo and Pistachio, which are not in the
+  design) and the brownies are named Chocolate Brownie and Lotus Brownie
+  (the design labels them "Bueno Cookie").
+- The faint bakery-doodle pattern behind the cards, exported from Figma.
+
+### Our Story page (new design)
+- Pink header with the treats on their stickers, "Who Are We" with the cookie stack,
+  "What Makes Us Gooey" value cards, and "Get in Touch" with the message form and the
+  contact card (WhatsApp, Instagram, delivery, hours).
+
+### Events page (new design)
+- Same treats header as Our Story with "Workshops & Events".
+- Upcoming Events cards with All / Workshops / Events filters and search.
+- Book opens the "Book Your Spot" popup (name, age, phone, number of people); Confirm
+  opens WhatsApp with the booking details.
+- "Host a Cookie Party" package chooser and Request a Date form.
+- "Sweet Moments" polaroids and reviews.
+- The design's placeholder text (event descriptions, dates, "7.5$" prices and the three
+  "Birthday cake" packages) is kept and marked with TODO in `src/data/events.js`.

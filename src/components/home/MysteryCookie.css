@@ -1,18 +1,26 @@
+/*
+ * Mystery Cookie of the Week — Figma: cream (#FEFAF7) band, 584px tall, straight bottom edge.
+ * Laptops: text and doodles at their Figma positions. Tablets and phones: text, then the paper.
+ */
 .mystery {
-  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  background: var(--color-cream);
+  overflow-x: clip;
 }
 
-.mystery__grid {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  align-items: center;
-  gap: var(--space-7);
+/* ---------- Text (x 123, y 34, 600px wide) ---------- */
+.mystery__copy {
+  position: absolute;
+  z-index: 2;
+  left: calc(123 * var(--u));
+  top: calc(34 * var(--u));
+  width: calc(600 * var(--u));
 }
 
 .mystery__title {
-  margin-bottom: var(--space-3);
-  font-size: var(--fs-2xl);
-  line-height: 1.3;
+  font-size: calc(60 * var(--u));
+  line-height: calc(67 * var(--u));
 }
 
 .mystery__nowrap {
@@ -20,25 +28,25 @@
 }
 
 .mystery__spark {
-  margin-left: 0.25em;
-  vertical-align: 0.15em;
+  margin-left: 0.17em;
+  vertical-align: -0.02em;
 }
 
-.mystery__copy .section__lead {
-  max-width: 600px;
+.mystery__text {
+  margin-top: calc(31 * var(--u));
+  margin-left: calc(2 * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: normal;
 }
 
 .mystery__question {
-  margin-top: var(--space-6);
+  width: calc(384 * var(--u));
+  margin-top: calc(22 * var(--u));
+  margin-left: calc(2 * var(--u));
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-}
-
-/* Two classes so this beats the global .section__lead size */
-.mystery__copy .mystery__question {
-  max-width: 384px;
-  font-size: var(--fs-xl);
-  line-height: 1.3;
+  font-size: calc(32 * var(--u));
+  line-height: calc(42.5 * var(--u));
 }
 
 .mystery__actions {
@@ -46,7 +54,14 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-4);
-  margin-top: var(--space-6);
+  margin-top: calc(27 * var(--u));
+  margin-left: calc(2 * var(--u));
+}
+
+.mystery__actions .btn--md {
+  padding: calc(6 * var(--u)) calc(48 * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: 1.5;
 }
 
 .mystery__status {
@@ -55,82 +70,95 @@
   color: var(--color-pink-deep);
 }
 
-/* Crumpled paper with the cookie doodle and big "?" marks */
+/* ---------- Paper, cookie doodle and "?" marks ---------- */
 .mystery__visual {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 508 / 449;
-  width: min(508px, 100%);
-  justify-self: center;
+  display: contents;
 }
 
-.mystery__paper {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* Doodles placed around the paper as in the design (sizes are % of the paper box) */
-.mystery__rolling-pin {
-  top: -16%;
-  left: 60%;
-  width: 44%;
-  transform: scaleX(-1);
-  z-index: 1;
-}
-
+.mystery__cookie,
+.mystery__mark,
+.mystery__pin,
 .mystery__whisk {
-  top: 70%;
-  left: -18%;
-  width: 32%;
   z-index: 1;
 }
 
-.mystery__image {
-  position: relative;
-  z-index: 1;
-  width: 66%;
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 1023px) {
+  .mystery__stage {
+    width: auto;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: var(--space-7);
+    max-width: var(--container-max);
+    padding: var(--space-8) var(--space-5);
+  }
+
+  .mystery__copy {
+    position: static;
+    width: auto;
+  }
+
+  .mystery__title {
+    font-size: var(--fs-2xl);
+    line-height: 1.3;
+  }
+
+  .mystery__text {
+    margin: var(--space-3) 0 0;
+    font-size: var(--fs-md);
+    line-height: 1.5;
+  }
+
+  .mystery__question {
+    width: auto;
+    max-width: 384px;
+    margin: var(--space-6) 0 0;
+    font-size: var(--fs-xl);
+    line-height: 1.3;
+  }
+
+  .mystery__actions {
+    margin: var(--space-6) 0 0;
+  }
+
+  .mystery__actions .btn--md {
+    padding: 6px clamp(28px, 4vw, 48px);
+    font-size: var(--fs-md);
+  }
+
+  /* The paper visual keeps the Figma layout, drawn in a box 508 × 449 Figma px wide */
+  .mystery__visual {
+    position: relative;
+    display: block;
+    width: min(508px, 100%);
+    aspect-ratio: 508 / 449;
+    justify-self: center;
+    --u: calc(min(508px, 100%) / 508);
+  }
+
+  .mystery__visual .fig {
+    left: calc((var(--x) - 843) / 508 * 100%);
+    top: calc((var(--y) - 46) / 449 * 100%);
+    width: calc(var(--w) / 508 * 100%);
+    height: calc(var(--h) / 449 * 100%);
+  }
+
+  .mystery__visual .fig__inner {
+    width: calc(var(--iw) / var(--w) * 100%);
+    height: calc(var(--ih) / var(--h) * 100%);
+  }
 }
 
-.mystery__mark {
-  position: absolute;
-  z-index: 2;
-  font-family: var(--font-display);
-  font-weight: var(--fw-display);
-  font-size: clamp(5rem, 3rem + 5vw, 8rem);
-  line-height: 0.95;
-  color: var(--color-text);
-}
-
-.mystery__mark--1 {
-  top: -8%;
-  left: 10%;
-  transform: rotate(13deg);
-}
-
-.mystery__mark--2 {
-  bottom: -6%;
-  right: -2%;
-  transform: rotate(20deg);
-}
-
-/* Tablet and phone: text first, then the paper visual */
 @media (max-width: 860px) {
-  .mystery__grid {
+  .mystery__stage {
     grid-template-columns: 1fr;
     gap: var(--space-6);
+    padding-inline: var(--space-4);
   }
 
   .mystery__visual {
-    width: min(360px, 90%);
-  }
-}
-
-/* Phones: a little smaller so the doodles around the paper stay on screen */
-@media (max-width: 600px) {
-  .mystery__visual {
-    width: 75%;
+    width: min(360px, 80%);
   }
 }

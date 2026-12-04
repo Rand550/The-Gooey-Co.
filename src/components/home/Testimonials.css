@@ -1,94 +1,151 @@
+/* What Our Cookie Lovers Say — Figma: cream band 633px tall, title at y 147, cards at y 308. */
 .reviews {
-  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  background: var(--color-cream);
+  padding-block: var(--space-8);
 }
 
-.reviews .container {
+.reviews__decor {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.reviews__inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .reviews__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-5);
+  margin-top: var(--space-6);
 }
 
-/* Design: pink cards, 29px radius, deep-pink accents */
+/* Pink cards (Figma 405 × 247, 28px radius); text in Fredoka */
 .reviews__card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-5) var(--space-6);
+  padding: 37px 30px 30px 32px;
   background: var(--color-pink);
-  border-radius: 29px;
+  border-radius: 28px;
+  font-family: var(--font-footer);
 }
 
 .reviews__stars {
-  font-size: var(--fs-lg);
-  letter-spacing: 3px;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 6px;
   color: var(--color-pink-deep);
 }
 
 .reviews__quote {
-  flex: 1;
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  line-height: 1.5;
+  margin-top: 16px;
+  font-size: 20px;
+  line-height: 23.5px;
 }
 
 .reviews__person {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 31px;
+  margin-top: auto;
+  padding-top: 12px;
+  padding-left: 18px;
 }
 
 .reviews__avatar {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
   color: var(--color-pink-deep);
-  font-weight: 600;
-  font-size: var(--fs-sm);
+  font-weight: 700;
+  font-size: 18px;
 }
 
 .reviews__name {
   font-weight: 700;
+  font-size: 19px;
+  line-height: 1.3;
 }
 
 .reviews__favorite {
-  font-size: var(--fs-xs);
-  font-weight: 600;
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.3;
   color: var(--color-pink-deep);
 }
 
-/* Cartoon hands peeking in from both edges */
 .reviews__hand {
-  width: clamp(140px, 16vw, 241px);
-  top: 48%;
+  overflow: hidden;
 }
 
-.reviews__hand--left {
-  left: calc(clamp(140px, 16vw, 241px) * -0.28);
+/* Figma crop of the two-hands picture: 260.45% wide, 174.94% tall, moved up 67.69% */
+.reviews__hand-img {
+  position: absolute;
+  left: 0;
+  top: -67.69%;
+  width: 260.45%;
+  height: 174.94%;
+  max-width: none;
 }
 
-.reviews__hand--right {
-  right: calc(clamp(140px, 16vw, 241px) * -0.28);
-  transform: scaleX(-1);
+@media (min-width: 1024px) {
+  .reviews {
+    height: calc(633 * var(--u));
+    padding-block: calc(147 * var(--u)) 0;
+  }
+
+  .reviews .section-title--figma .section-title__subtitle {
+    margin-top: calc(9 * var(--u));
+  }
+
+  .reviews__grid {
+    grid-template-columns: repeat(3, calc(405.5 * var(--u)));
+    gap: calc(27.73 * var(--u));
+    margin: calc(54.8 * var(--u)) 0 0 calc(1 * var(--u));
+  }
+
+  .reviews__card {
+    height: calc(247.3 * var(--u));
+    padding: calc(37 * var(--u)) calc(30 * var(--u)) calc(30 * var(--u)) calc(32 * var(--u));
+    border-radius: calc(28 * var(--u));
+  }
+
+  .reviews__stars {
+    font-size: calc(22 * var(--u));
+    letter-spacing: calc(6 * var(--u));
+  }
+
+  .reviews__quote {
+    margin-top: calc(16 * var(--u));
+    font-size: calc(20 * var(--u));
+    line-height: calc(23.5 * var(--u));
+  }
+
+  .reviews__person {
+    gap: calc(31 * var(--u));
+    padding: calc(12 * var(--u)) 0 0 calc(18 * var(--u));
+  }
+
+  .reviews__avatar {
+    font-size: calc(18 * var(--u));
+  }
+
+  .reviews__name {
+    font-size: calc(19 * var(--u));
+  }
+
+  .reviews__favorite {
+    margin-top: calc(6 * var(--u));
+    font-size: calc(17 * var(--u));
+  }
 }
 
-.reviews__pin {
-  top: -40px;
-  right: -40px;
-  width: clamp(200px, 25vw, 380px);
-  transform: rotate(-15deg);
-  z-index: 2;
-}
-
-@media (max-width: 1200px) {
-  .reviews__hand {
-    opacity: 0.55;
+@media (max-width: 1023px) {
+  .reviews__decor {
+    display: none;
   }
 }
 
@@ -97,16 +154,5 @@
     grid-template-columns: 1fr;
     max-width: 520px;
     margin-inline: auto;
-  }
-
-  .reviews__pin {
-    display: none;
-  }
-}
-
-@media (max-width: 1023px) {
-  .reviews__hand,
-  .reviews__pin {
-    display: none;
   }
 }
