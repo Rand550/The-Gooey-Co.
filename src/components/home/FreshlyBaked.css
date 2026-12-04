@@ -1,5 +1,5 @@
 .fresh .section-title {
-  margin-bottom: var(--space-5);
+  margin-bottom: clamp(0.75rem, 2.4vh, 1.5rem);
 }
 
 .fresh__toolbar {
@@ -8,7 +8,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--space-4);
-  margin-bottom: var(--space-6);
+  margin-bottom: clamp(1rem, 3vh, 2rem);
 }
 
 .fresh__grid {

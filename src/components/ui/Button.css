@@ -70,6 +70,16 @@
   background: var(--color-plum);
 }
 
+/* Soft pink pill with dark text (Events: Book / Send Request) */
+.btn--soft {
+  background: var(--color-stepper);
+  color: var(--color-text);
+}
+
+.btn--soft:hover:not(:disabled) {
+  background: var(--color-stepper-button);
+}
+
 @media (max-width: 600px) {
   .btn--md {
     font-size: var(--fs-base);

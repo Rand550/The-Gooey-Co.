@@ -6,7 +6,7 @@ import './Button.css';
  * - `to`   → router <Link>
  * - `href` → external <a target="_blank">
  * - else   → <button>
- * variant: primary | light | pink   size: sm | md
+ * variant: primary | light | pink | soft   size: sm | md
  */
 export default function Button({ to, href, variant = 'primary', size = 'md', className = '', children, ...rest }) {
   const classes = ['btn', `btn--${variant}`, `btn--${size}`, className].filter(Boolean).join(' ');

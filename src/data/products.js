@@ -1,5 +1,6 @@
 // Prices are in USD. Change a price here and it updates everywhere on the site.
 // Bueno, Birthday and Lotus descriptions come from the design.
+// Names and order follow the Menu page design.
 // TODO: the other descriptions are placeholders — replace with your own copy.
 
 export const cookies = [
@@ -33,12 +34,40 @@ export const cookies = [
     featured: true,
   },
   {
+    id: 'cookie-pistachio',
+    name: 'Dubai Royale',
+    category: 'cookies',
+    price: 2.5,
+    image: '/images/cookies/pistachio.png',
+    description: 'Gooey pistachio cream centre with roasted pistachios on top.',
+    featured: false,
+  },
+  {
     id: 'cookie-chocolate',
-    name: 'Chocolate Cookie',
+    name: 'Nutella Overload',
     category: 'cookies',
     price: 2.5,
     image: '/images/cookies/chocolate.png',
     description: 'Double chocolate dough loaded with dark and milk chocolate chunks.',
+    featured: false,
+  },
+  {
+    id: 'cookie-og',
+    name: 'The OG Gooey',
+    category: 'cookies',
+    price: 2.5,
+    image: '/images/cookies/og.png',
+    description: 'Our classic brown-butter chocolate chip cookie, crisp at the edges and gooey in the middle.',
+    featured: false,
+  },
+  {
+    id: 'cookie-monster',
+    name: 'Cookie Monster',
+    category: 'cookies',
+    price: 2.5,
+    image: '/images/cookies/cookie-monster.png',
+    imageShape: 'round', // photo has a background, so it is cropped to a circle
+    description: 'A bright blue vanilla cookie packed with Oreo pieces and chocolate chunks.',
     featured: false,
   },
   {
@@ -48,15 +77,6 @@ export const cookies = [
     price: 2.5,
     image: '/images/cookies/oreo.png',
     description: 'Cookies-and-cream dough stuffed with Oreo pieces and white chocolate.',
-    featured: false,
-  },
-  {
-    id: 'cookie-pistachio',
-    name: 'Pistachio Cookie',
-    category: 'cookies',
-    price: 2.5,
-    image: '/images/cookies/pistachio.png',
-    description: 'Gooey pistachio cream centre with roasted pistachios on top.',
     featured: false,
   },
 ];

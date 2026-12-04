@@ -1,0 +1,172 @@
+.story-contact {
+  background: var(--color-cream-deep);
+  padding-block: var(--space-6) var(--space-9);
+}
+
+.story-contact__grid {
+  display: grid;
+  grid-template-columns: 760fr 480fr; /* Figma card widths */
+  gap: clamp(var(--space-5), 2.3vw, 2.125rem);
+  align-items: stretch;
+}
+
+/* ---------- Form card ---------- */
+.story-contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-2), 1.8vh, var(--space-4));
+  padding: clamp(var(--space-4), min(3vw, 4vh), 2.75rem) clamp(var(--space-5), 3vw, 2.75rem);
+  border: 1px solid var(--color-plum);
+  border-radius: var(--radius-card);
+  background: var(--color-cream);
+}
+
+.story-contact__form-title {
+  font-size: clamp(1.6rem, min(1.3rem + 1.3vw, 5vh), 2.5rem); /* 40px */
+  line-height: 1.3;
+}
+
+.story-contact__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.story-contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.story-contact__label {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.story-contact__input {
+  width: 100%;
+  padding: clamp(4px, 1vh, 8px) var(--space-5);
+  border: 1px solid var(--color-plum);
+  border-radius: var(--radius-md);
+  background: rgba(249, 204, 222, 0.55);
+  font-family: var(--font-body);
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.5;
+  color: var(--color-text);
+  transition: background-color var(--transition);
+}
+
+.story-contact__input::placeholder {
+  color: rgba(62, 39, 44, 0.5);
+}
+
+.story-contact__input:focus {
+  background: var(--color-pink);
+}
+
+.story-contact__textarea {
+  min-height: clamp(72px, 12vh, 112px);
+  resize: vertical;
+}
+
+.story-contact__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.story-contact__actions .btn {
+  font-weight: 700;
+}
+
+.story-contact__status {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-pink-deep);
+}
+
+/* ---------- Info card ---------- */
+.story-contact__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: clamp(var(--space-5), 3vw, 2.5rem);
+  border-radius: var(--radius-card);
+  background: var(--color-pink);
+}
+
+.story-contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.story-contact__detail {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.story-contact__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-pink-icon);
+  color: var(--color-text);
+}
+
+.story-contact__icon .story-icon {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.8;
+}
+
+.story-contact__detail-label {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-plum);
+}
+
+.story-contact__detail-value {
+  display: block;
+  font-size: var(--fs-md);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a.story-contact__detail-value:hover {
+  text-decoration: underline;
+}
+
+.story-contact__note {
+  max-width: 360px;
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 500;
+  line-height: 1.47;
+}
+
+@media (max-width: 900px) {
+  .story-contact__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .story-contact__row {
+    grid-template-columns: 1fr;
+  }
+
+  .story-contact__detail-value {
+    font-size: var(--fs-base);
+  }
+}

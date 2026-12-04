@@ -33,6 +33,32 @@
   color: var(--color-pink-soft);
 }
 
+/* Outline variant (Menu): active filled plum, inactive plum outline */
+.tabs--outline {
+  gap: var(--space-4);
+}
+
+.tabs--outline .tabs__tab {
+  min-height: 44px;
+  padding: var(--space-1) var(--space-5);
+  border: 1.5px solid var(--color-plum);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 1.125rem; /* 18px */
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tabs--outline .tabs__tab:hover:not(.is-active) {
+  background: var(--color-pink-soft);
+}
+
+.tabs--outline .tabs__tab.is-active {
+  background: var(--color-plum);
+  color: var(--color-white);
+}
+
 /* Folder variant (Build a Box): pills that tuck behind the top of the white panel */
 .tabs--folder {
   position: relative;
@@ -66,6 +92,25 @@
   }
 
   .tabs--folder .tabs__tab {
+    font-size: var(--fs-base);
+  }
+}
+
+/* Phones: keep the filter buttons on one line */
+@media (max-width: 600px) {
+  .tabs--outline,
+  .tabs--pill {
+    gap: var(--space-2);
+  }
+
+  .tabs--outline .tabs__tab {
+    min-height: 40px;
+    padding-inline: var(--space-4);
+    font-size: var(--fs-sm);
+  }
+
+  .tabs--pill .tabs__tab {
+    padding-inline: var(--space-5);
     font-size: var(--fs-base);
   }
 }

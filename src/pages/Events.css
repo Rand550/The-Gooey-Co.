@@ -1,0 +1,439 @@
+/* Events page styles (hero lives in components/story/StoryHero.css, shared with Our Story) */
+
+/* =========================================================
+   Upcoming Events
+   ========================================================= */
+.upcoming {
+  position: relative;
+  overflow-x: clip; /* doodles poke past the screen edge; clip sideways only so they can still overlap the wave */
+  background-color: var(--color-cream-deep);
+  padding-block: var(--space-5) calc(var(--space-9) + var(--wave-height));
+}
+
+.upcoming .container {
+  position: relative;
+  z-index: 2;
+}
+
+.upcoming .section-title {
+  margin-bottom: var(--space-4);
+}
+
+.upcoming .section-title__heading {
+  font-size: clamp(2.25rem, min(1.4rem + 3.6vw, 7.5vh), 4.5rem); /* 72px */
+}
+
+.upcoming__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: clamp(1rem, 3vh, 2rem);
+}
+
+/* ---------- Cards (Figma: 409 × 616, 3 across) ---------- */
+.upcoming__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6) clamp(var(--space-4), 1.5vw, 1.4rem);
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-2), 1.6vh, var(--space-4));
+  padding: clamp(12px, 1.1vw, 17px) clamp(12px, 1.1vw, 17px) var(--space-5);
+  border: 1px solid var(--color-plum);
+  border-radius: var(--radius-card);
+  background: var(--color-cream);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.event-card__image {
+  width: 100%;
+  aspect-ratio: 374 / 314;
+  /* Shorter on short screens so the date, price and Book button stay in view */
+  max-height: clamp(140px, 26vh, 314px);
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+.event-card__body {
+  flex: 1;
+  padding-inline: var(--space-2);
+  text-align: center;
+}
+
+.event-card__title {
+  font-family: var(--font-body);
+  font-size: clamp(1.15rem, min(1rem + 0.8vw, 3.2vh), 1.5rem); /* 24px */
+  font-weight: 700;
+  line-height: 1.22;
+}
+
+.event-card__text {
+  margin-top: var(--space-1);
+  font-size: clamp(0.875rem, 2vh, 0.9375rem); /* 15px */
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Date + time pill */
+.event-card__when {
+  display: flex;
+  justify-content: space-around;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 19px;
+  background: var(--color-pink-soft);
+  font-size: clamp(0.95rem, min(0.85rem + 0.4vw, 2.6vh), 1.25rem); /* 20px */
+  font-weight: 600;
+  line-height: 1.22;
+  text-align: center;
+}
+
+.event-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-inline: var(--space-2);
+}
+
+.event-card__price {
+  font-family: var(--font-display);
+  font-size: var(--fs-price); /* 40px */
+  line-height: 1.3;
+}
+
+.event-card__book.btn--sm {
+  padding: 6px clamp(28px, 2.6vw, 38px);
+  font-size: var(--fs-md);
+  line-height: 1.22;
+}
+
+.upcoming__empty {
+  padding-block: var(--space-7);
+  text-align: center;
+  font-size: var(--fs-md);
+  font-weight: 500;
+}
+
+/* ---------- Doodles peeking over the wave ---------- */
+.upcoming__rolling-pin {
+  bottom: calc(var(--wave-height) * 0.1);
+  left: -2%;
+  width: min(17vw, 254px);
+  transform: rotate(-31deg);
+  z-index: 1; /* behind the cards so it never covers a price */
+}
+
+.upcoming__whisk {
+  right: -1.5%;
+  bottom: calc(var(--wave-height) * -0.9);
+  width: min(16vw, 240px);
+  z-index: 2;
+}
+
+@media (max-width: 1100px) {
+  .upcoming__rolling-pin,
+  .upcoming__whisk {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .upcoming__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .upcoming__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Host a Cookie Party
+   ========================================================= */
+/* Host a Cookie Party — lavender section with a cream panel (Figma: 1269 × 518) */
+.party {
+  position: relative;
+  background: var(--color-lavender-light);
+  padding-block: var(--space-6) calc(var(--space-8) + var(--wave-height));
+}
+
+.party .section-title {
+  margin-bottom: clamp(0.75rem, 2.4vh, 1.5rem);
+}
+
+.party__panel {
+  display: grid;
+  grid-template-columns: 581fr 529fr;
+  gap: clamp(var(--space-5), 3.5vw, 3.5rem);
+  padding: clamp(var(--space-4), 3.4vh, var(--space-6)) clamp(var(--space-5), 3.6vw, 3.4rem);
+  border: 1px solid var(--color-plum);
+  border-radius: 55px;
+  background: var(--color-cream);
+}
+
+.party__heading {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, min(1.1rem + 1.2vw, 4.2vh), 2rem); /* 32px */
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* ---------- Packages (radio cards) ---------- */
+.party__packages {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-3), 2.4vh, var(--space-5));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.party-package {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: clamp(76px, 12vh, 103px);
+  padding: clamp(6px, 1.2vh, 12px) var(--space-5);
+  border: 1px solid var(--color-plum);
+  border-radius: var(--radius-card);
+  background: #fef5f7;
+  cursor: pointer;
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+.party-package:hover {
+  background: var(--color-pink-soft);
+}
+
+.party-package:has(input:checked) {
+  background: var(--color-pink-soft);
+  box-shadow: 0 0 0 2px var(--color-plum);
+}
+
+.party-package:has(input:focus-visible) {
+  outline: 3px solid var(--color-pink-accent);
+  outline-offset: 3px;
+}
+
+.party-package__icon {
+  flex: none;
+  width: clamp(56px, min(6.8vw, 10vh), 103px);
+  object-fit: contain;
+}
+
+.party-package__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, min(1.1rem + 0.9vw, 3.8vh), 1.875rem); /* 30px */
+  line-height: 1.3;
+}
+
+.party-package__details {
+  display: block;
+  font-size: clamp(1rem, 0.9rem + 0.3vw, 1.1875rem); /* 19px */
+  font-weight: 300;
+  line-height: 1.45;
+}
+
+/* ---------- Request form ---------- */
+.party__request {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-2), 1.8vh, var(--space-4));
+  min-width: 0;
+}
+
+.party__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.party__field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: clamp(1rem, 0.9rem + 0.3vw, 1.1875rem); /* 19px */
+  font-weight: 300;
+}
+
+.party__input {
+  width: 100%;
+  min-height: clamp(44px, 6vh, 52px);
+  padding: var(--space-2) var(--space-4);
+  border: 0.5px solid var(--color-plum);
+  border-radius: 20px;
+  background: #fce8ee;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  color: var(--color-text);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.party__input:focus {
+  outline: none;
+  border-color: var(--color-plum);
+  box-shadow: 0 0 0 2px var(--color-plum);
+  background: var(--color-pink-soft);
+}
+
+.party__textarea {
+  min-height: clamp(64px, 10vh, 91px);
+  resize: vertical;
+}
+
+.party__submit {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+  padding-inline: clamp(28px, 2.6vw, 33px);
+}
+
+@media (max-width: 900px) {
+  .party__panel {
+    grid-template-columns: 1fr;
+    border-radius: var(--radius-card);
+  }
+}
+
+@media (max-width: 480px) {
+  .party__row {
+    grid-template-columns: 1fr;
+  }
+
+  .party-package {
+    padding-inline: var(--space-4);
+  }
+}
+
+/* =========================================================
+   Sweet Moments — pink band: polaroid photos + guest reviews
+   ========================================================= */
+.moments {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-pink);
+  padding-block: var(--space-6) var(--space-9);
+}
+
+.moments__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 356px);
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* ---------- Polaroid photos (already tilted + framed in the PNGs) ---------- */
+.moments__gallery {
+  position: relative;
+  display: grid;
+  grid-template-columns: 310fr 356fr 253fr; /* Figma widths */
+  align-items: center;
+  padding-block: var(--space-5);
+}
+
+.moments__photo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 18px rgba(62, 39, 44, 0.18));
+}
+
+.moments__photo--1 {
+  margin-right: -6%;
+}
+
+.moments__photo--2 {
+  z-index: 2;
+  transform: translateY(-4%);
+}
+
+.moments__photo--3 {
+  margin-left: -6%;
+  transform: translateY(-14%);
+}
+
+.moments__rolling-pin {
+  top: -8%;
+  left: 27%;
+  width: min(12.5vw, 188px);
+  transform: rotate(24deg);
+  z-index: 3;
+}
+
+.moments__whisk {
+  right: 12%;
+  bottom: -6%;
+  width: min(8vw, 119px);
+  z-index: 3;
+}
+
+/* ---------- Review cards: shared ReviewCard (cream on this pink band), stacked ---------- */
+.moments__reviews {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-2), 1.6vh, var(--space-3));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Compact so all three stacked cards fit beside the photos */
+.moments__reviews .review-card {
+  gap: clamp(var(--space-1), 1vh, var(--space-3));
+  padding: clamp(12px, 2vh, 20px) var(--space-5);
+}
+
+.moments__reviews .review-card__stars {
+  font-size: clamp(1rem, 2.6vh, 1.25rem);
+  line-height: 1.2;
+}
+
+.moments__reviews .review-card__quote {
+  font-size: clamp(0.85rem, 2vh, 0.95rem);
+  line-height: 1.45;
+}
+
+.moments__reviews .review-card__avatar {
+  width: 36px;
+  height: 36px;
+  font-size: var(--fs-base);
+}
+
+@media (max-width: 1100px) {
+  .moments__rolling-pin,
+  .moments__whisk {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .moments__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .moments__reviews {
+    flex-direction: row;
+  }
+
+  .moments__reviews .review-card {
+    flex: 1;
+  }
+}
+

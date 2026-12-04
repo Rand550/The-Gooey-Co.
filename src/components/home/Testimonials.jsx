@@ -1,5 +1,6 @@
 import { testimonials } from '../../data/testimonials.js';
 import Decor from '../ui/Decor.jsx';
+import ReviewCard from '../ui/ReviewCard.jsx';
 import SectionTitle from '../ui/SectionTitle.jsx';
 import Wave from '../ui/Wave.jsx';
 import './Testimonials.css';
@@ -17,23 +18,9 @@ export default function Testimonials() {
           What Our Cookie Lovers Say
         </SectionTitle>
 
-        <ul className="reviews__grid">
+        <ul className="reviews__grid swipe-row">
           {testimonials.map((review) => (
-            <li key={review.id} className="reviews__card">
-              <div className="reviews__stars" role="img" aria-label={`${review.rating} out of 5 stars`}>
-                {'★'.repeat(review.rating)}
-              </div>
-              <blockquote className="reviews__quote">“{review.quote}”</blockquote>
-              <div className="reviews__person">
-                <span className="reviews__avatar" aria-hidden="true">
-                  {review.name.charAt(0)}
-                </span>
-                <div>
-                  <p className="reviews__name">{review.name}</p>
-                  <p className="reviews__favorite">Favorite: {review.favorite}</p>
-                </div>
-              </div>
-            </li>
+            <ReviewCard key={review.id} review={review} />
           ))}
         </ul>
       </div>

@@ -1,13 +1,18 @@
 .hero {
-  --treat-size: clamp(260px, 30vw, 500px);
+  /* Treats scale with the smaller of width / height so they always fit in the first screen */
+  --treat-size: clamp(200px, min(30vw, 50vh), 500px);
 
   position: relative;
   overflow: hidden;
-  min-height: clamp(760px, 62vw, 960px);
+  /* Exactly one screen under the sticky navbar (svh = ignores mobile browser bars) */
+  height: calc(100vh - var(--nav-height));
+  height: calc(100svh - var(--nav-height));
+  min-height: 460px;
+  max-height: 960px;
   display: grid;
   place-items: center;
   background: var(--color-pink);
-  padding-block: var(--space-8) calc(var(--space-7) + var(--wave-height));
+  padding-block: var(--space-5) var(--wave-height);
 }
 
 /* ---------- Centre copy ---------- */
@@ -104,7 +109,7 @@
 .hero__label {
   position: absolute;
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 0.9rem + 1vw, 1.75rem);
+  font-size: clamp(1.1rem, min(0.9rem + 1vw, 3.2vh), 1.75rem);
   line-height: 1.3;
   color: var(--color-text);
   white-space: nowrap;
@@ -151,17 +156,17 @@
   transform: rotate(-18deg);
 }
 
-/* Chocolate Brownie: label above */
+/* Chocolate Brownie: label to the right (above would collide with the Bueno cookie on short screens) */
 .hero__treat--bottom-left .hero__label {
-  bottom: 100%;
-  left: 10%;
-  margin-bottom: var(--space-6);
+  top: 26%;
+  left: 100%;
+  margin-left: var(--space-3);
 }
 
 .hero__treat--bottom-left .hero__arrow {
-  top: 120%;
-  left: 70%;
-  transform: rotate(-20deg);
+  top: 105%;
+  left: 0;
+  transform: scaleX(-1) rotate(-20deg);
 }
 
 /* BDAY Cookie: label above-right */
@@ -179,9 +184,11 @@
 
 /* ---------- Decorations ---------- */
 .hero__top-cookie {
-  top: calc(clamp(200px, 22vw, 360px) * -0.45);
+  --size: clamp(160px, min(22vw, 36vh), 360px);
+
+  top: calc(var(--size) * -0.45);
   left: 50%;
-  width: clamp(200px, 22vw, 360px);
+  width: var(--size);
   transform: translateX(-60%) rotate(-88deg);
   z-index: 1;
 }
@@ -189,7 +196,7 @@
 .hero__rolling-pin {
   top: 22%;
   left: 22%;
-  width: clamp(140px, 15vw, 240px);
+  width: clamp(120px, min(15vw, 24vh), 240px);
   transform: rotate(-19deg);
   z-index: 1;
 }
@@ -213,13 +220,28 @@
 /* Medium screens: pull the treats in so labels stay on screen */
 @media (max-width: 1200px) {
   .hero {
-    --treat-size: clamp(220px, 26vw, 320px);
+    --treat-size: clamp(180px, min(26vw, 44vh), 320px);
   }
 
+  /* Top labels sit just under their treat (beside it they would run into the heading) */
   .hero__treat--top-left .hero__label,
   .hero__treat--top-right .hero__label {
-    top: auto;
-    bottom: -12%;
+    top: 100%;
+    bottom: auto;
+    margin: var(--space-1) 0 0;
+  }
+
+  .hero__treat--top-left .hero__label {
+    left: 48%;
+  }
+
+  .hero__treat--top-right .hero__label {
+    right: 36%;
+  }
+
+  .hero__treat--top-left .hero__arrow,
+  .hero__treat--top-right .hero__arrow {
+    display: none;
   }
 
   .hero__rolling-pin {
@@ -230,7 +252,9 @@
 /* Below 900px the treats go into a 2-column grid under the heading */
 @media (max-width: 900px) {
   .hero {
+    height: auto;
     min-height: 0;
+    max-height: none;
     display: flex;
     flex-direction: column;
     gap: var(--space-6);

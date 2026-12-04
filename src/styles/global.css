@@ -34,7 +34,8 @@ svg {
 }
 
 button,
-input {
+input,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -106,6 +107,39 @@ h4 {
 
 .section--lavender-light {
   background: var(--color-lavender-light);
+}
+
+/* Faint pink cookie-doodle pattern (approximation of the Figma background pattern) */
+.doodle-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23FFCFE7' stroke-opacity='0.45' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='50' cy='52' r='26'/%3E%3Cpath d='M42 44h.1M58 48h.1M48 62h.1M62 60h.1'/%3E%3Cpath d='M170 150c-8-10-24-4-20 8 2 8 20 18 20 18s18-10 20-18c4-12-12-18-20-8z'/%3E%3Cpath d='M160 40l10 14M178 36l-4 16M190 48l-14 6'/%3E%3Crect x='30' y='160' width='42' height='42' rx='8'/%3E%3Cpath d='M42 172h.1M58 186h.1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/* Phones: turn a card grid into a sideways swipe row (next card peeks in as a hint).
+   Doubled class so it wins over the section's own grid rules. */
+@media (max-width: 600px) {
+  .swipe-row.swipe-row {
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-4);
+    max-width: none;
+    margin-inline: calc(-1 * var(--space-4));
+    padding: var(--space-1) var(--space-4) var(--space-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--space-4);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .swipe-row.swipe-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .swipe-row.swipe-row > * {
+    flex: 0 0 min(84%, 330px) !important; /* section rules like flex: 1 must not stretch the cards */
+    scroll-snap-align: start;
+  }
 }
 
 .visually-hidden {

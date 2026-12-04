@@ -1,11 +1,40 @@
-.menu__section + .menu__section {
-  margin-top: var(--space-8);
+/* Cream section; the faint doodle pattern comes from .doodle-bg in global.css */
+.menu {
+  position: relative;
+  padding-block: var(--space-5) var(--space-9);
+  background-color: var(--color-cream-deep);
 }
 
+.menu .section-title {
+  margin-bottom: clamp(0.75rem, 2.4vh, 1.5rem);
+}
+
+.menu .section-title__heading {
+  font-size: clamp(2.25rem, min(1.4rem + 3.6vw, 7.5vh), 4.5rem); /* 72px */
+}
+
+/* ---------- Filters + search ---------- */
+.menu__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: clamp(1rem, 3vh, 2rem);
+}
+
+/* ---------- Grid ---------- */
 .menu__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-5);
+  gap: var(--space-6) clamp(var(--space-4), 1.5vw, 1.4rem);
+}
+
+.menu__empty {
+  padding-block: var(--space-7);
+  text-align: center;
+  font-size: var(--fs-md);
+  font-weight: 500;
 }
 
 @media (max-width: 900px) {

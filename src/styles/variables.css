@@ -13,6 +13,7 @@
   --color-pink-soft: #ffeaf0; /* Build a Box tiles */
   --color-pink-accent: #fd87ac; /* active tab */
   --color-pink-deep: #ca5b7d; /* stars, favourites */
+  --color-pink-icon: #f6a4bb; /* icon circles (Our Story) */
   --color-stepper: #ffcadb; /* quantity stepper pill */
   --color-stepper-button: #ffb5cd; /* stepper +/− circles, add buttons */
   --color-cream: #fefaf7; /* page background, cards */
@@ -28,17 +29,18 @@
   --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-footer: 'Fredoka', 'Poppins', system-ui, sans-serif;
 
-  /* Font sizes (desktop sizes from the design, scaled down on small screens) */
+  /* Font sizes: desktop sizes from the design. The big ones scale with whichever is smaller,
+     screen width or screen height, so headings never push content below the fold on laptops. */
   --fs-xs: 0.875rem; /* 14px */
   --fs-sm: 1rem; /* 16px */
   --fs-base: 1.0625rem; /* 17px */
   --fs-md: 1.25rem; /* 20px */
   --fs-lg: clamp(1.25rem, 1rem + 0.8vw, 1.5rem); /* 24px */
   --fs-xl: clamp(1.5rem, 1.1rem + 1.2vw, 2rem); /* 32px */
-  --fs-price: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); /* 40px */
-  --fs-2xl: clamp(2.25rem, 1.4rem + 3vw, 3.75rem); /* 60px */
-  --fs-hero: clamp(2.75rem, 1.4rem + 5vw, 5.625rem); /* 90px */
-  --fs-hero-sub: clamp(2rem, 1rem + 3.4vw, 4rem); /* 64px */
+  --fs-price: clamp(1.5rem, min(1.2rem + 1.6vw, 4.6vh), 2.5rem); /* 40px */
+  --fs-2xl: clamp(2rem, min(1.4rem + 3vw, 6.6vh), 3.75rem); /* 60px */
+  --fs-hero: clamp(2.5rem, min(1.4rem + 5vw, 10vh), 5.625rem); /* 90px */
+  --fs-hero-sub: clamp(1.9rem, min(1rem + 3.4vw, 7vh), 4rem); /* 64px */
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -47,9 +49,10 @@
   --space-4: 1rem;
   --space-5: 1.5rem;
   --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
-  --space-9: 6rem;
+  /* The big gaps also shrink on short (laptop) screens so sections fit in one view */
+  --space-7: clamp(2rem, 5vh, 3rem);
+  --space-8: clamp(2.5rem, 6.5vh, 4rem);
+  --space-9: clamp(3.5rem, 9vh, 6rem);
 
   /* Radius */
   --radius-sm: 8px;
@@ -66,8 +69,8 @@
 
   /* Layout */
   --container-max: 1280px;
-  --nav-height: 110px;
-  --wave-height: 90px;
+  --nav-height: clamp(72px, 11vh, 110px);
+  --wave-height: clamp(48px, 8vh, 90px);
   --transition: 180ms ease;
 }
 

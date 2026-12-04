@@ -1,0 +1,56 @@
+/* Design: pink cards, 29px radius, deep-pink accents */
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-pink);
+  border-radius: 29px;
+}
+
+/* On pink sections (Events) the card flips to cream */
+.review-card--cream {
+  background: var(--color-cream);
+}
+
+.review-card__stars {
+  font-size: var(--fs-lg);
+  letter-spacing: 3px;
+  color: var(--color-pink-deep);
+}
+
+.review-card__quote {
+  flex: 1;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.review-card__person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.review-card__avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-pink-deep);
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+}
+
+.review-card__name {
+  font-weight: 700;
+}
+
+.review-card__favorite {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-pink-deep);
+}

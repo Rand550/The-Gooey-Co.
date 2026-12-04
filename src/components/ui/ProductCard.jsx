@@ -12,7 +12,11 @@ export default function ProductCard({ product }) {
   return (
     <article className="product-card">
       <div className="product-card__media">
-        <ProductImage src={product.image} alt={product.name} className="product-card__image" />
+        <ProductImage
+          src={product.image}
+          alt={product.name}
+          className={`product-card__image${product.imageShape === 'round' ? ' product-card__image--round' : ''}`}
+        />
       </div>
       <h3 className="product-card__name">{product.name}</h3>
       <p className="product-card__description">{product.description}</p>
