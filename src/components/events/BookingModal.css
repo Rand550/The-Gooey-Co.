@@ -1,0 +1,181 @@
+/*
+ * Book Your Spot popup — Figma: 520 × 528 cream (#FEFAF7) card, 32px radius, 40px padding,
+ * on a dark overlay. Fields: pink (#FDE7EF) with a mauve border, 48px tall, 16px radius.
+ */
+.booking {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: rgba(40, 36, 37, 0.75);
+  overflow-y: auto;
+  animation: booking-fade 0.15s ease-out;
+}
+
+@keyframes booking-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.booking__card {
+  position: relative;
+  width: min(520px, 100%);
+  padding: 40px;
+  border-radius: 32px;
+  background: var(--color-cream);
+  color: var(--color-text);
+}
+
+.booking__close {
+  position: absolute;
+  top: 42px;
+  right: 40px;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.booking__close svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.booking__title {
+  margin-top: -4px;
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.booking__intro {
+  margin-top: 8px;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.booking__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+  row-gap: 14px;
+  margin-top: 8px;
+}
+
+.booking__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 300;
+  font-size: 17px;
+}
+
+.booking__field--full {
+  grid-column: 1 / -1;
+}
+
+.booking__field input,
+.booking__people {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #c79fbf;
+  border-radius: 16px;
+  background: #fde7ef;
+  color: var(--color-text);
+}
+
+.booking__field input {
+  padding: 0 18px;
+  font: 300 15px var(--font-body);
+}
+
+.booking__field input::placeholder {
+  color: rgba(62, 39, 44, 0.4);
+}
+
+.booking__field input:focus-visible,
+.booking__people button:focus-visible,
+.booking__close:focus-visible,
+.booking__confirm:focus-visible {
+  outline: 2px solid var(--color-plum);
+  outline-offset: 1px;
+}
+
+.booking__people {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+}
+
+.booking__people span {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.booking__people button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text);
+  font: 700 24px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.booking__people button:disabled {
+  cursor: default;
+}
+
+.booking__confirm {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 240px;
+  height: 46px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 23px;
+  background: var(--color-stepper);
+  color: var(--color-text);
+  font: 600 18px var(--font-body);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.booking__confirm:hover {
+  background: var(--color-stepper-button);
+}
+
+.booking__done {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+  font-size: 16px;
+}
+
+@media (max-width: 480px) {
+  .booking__card {
+    padding: 28px 22px;
+  }
+
+  .booking__close {
+    top: 30px;
+    right: 22px;
+  }
+
+  .booking__title {
+    font-size: 28px;
+  }
+}

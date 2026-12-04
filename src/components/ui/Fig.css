@@ -1,0 +1,75 @@
+/* A section's drawing area on laptops: the 1512px-wide Figma frame scaled to the screen. */
+.stage {
+  position: relative;
+  width: calc(1512 * var(--u));
+  height: calc(var(--stage-h) * var(--u));
+  margin-inline: auto;
+}
+
+.fig {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  transform: var(--t, none);
+}
+
+.fig--box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fig__inner {
+  position: relative;
+  flex: none;
+  width: calc(var(--iw) * var(--u));
+  height: calc(var(--ih) * var(--u));
+  transform: var(--t);
+}
+
+.fig__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.fig__img--cover {
+  object-fit: cover;
+}
+
+.fig__img--contain {
+  object-fit: contain;
+}
+
+.fig__img--fill {
+  object-fit: fill;
+}
+
+/* Laptops: content column of the Figma frame (1512 wide, 120px side margins), scaled. */
+@media (min-width: 1024px) {
+  .stage-container {
+    width: calc(1512 * var(--u));
+    margin-inline: auto;
+    padding-inline: calc(120 * var(--u));
+  }
+}
+
+@media (max-width: 1023px) {
+  .stage-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+  }
+}
+
+@media (min-width: 760px) and (max-width: 1023px) {
+  .stage-container {
+    padding-inline: var(--space-5);
+  }
+}

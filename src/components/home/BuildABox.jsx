@@ -1,38 +1,95 @@
-import { useState } from 'react';
-import { allProducts, productsByCategory } from '../../data/products.js';
-import { useCart } from '../../context/CartContext.jsx';
-import { formatPrice } from '../../utils/format.js';
-import Button from '../ui/Button.jsx';
-import Decor from '../ui/Decor.jsx';
-import ProductImage from '../ui/ProductImage.jsx';
-import QuantityStepper from '../ui/QuantityStepper.jsx';
-import SectionTitle from '../ui/SectionTitle.jsx';
-import Tabs from '../ui/Tabs.jsx';
-import Wave from '../ui/Wave.jsx';
-import './BuildABox.css';
+import { useState } from "react";
+import { allProducts, productsByCategory } from "../../data/products.js";
+import { useCart } from "../../context/CartContext.jsx";
+import { formatPrice } from "../../utils/format.js";
+import Button from "../ui/Button.jsx";
+import Fig, { FigImage } from "../ui/Fig.jsx";
+import ProductImage from "../ui/ProductImage.jsx";
+import QuantityStepper from "../ui/QuantityStepper.jsx";
+import SectionTitle from "../ui/SectionTitle.jsx";
+import Tabs from "../ui/Tabs.jsx";
+import "./BuildABox.css";
 
 const MAX_ITEMS = 12;
 
 const tabs = [
-  { id: 'cookies', label: 'Cookies' },
-  { id: 'brownies', label: 'Brownies' },
+  { id: "cookies", label: "Cookies" },
+  { id: "brownies", label: "Brownies" },
 ];
 
 // Short tile names used in the Build a Box design.
 const tileLabels = {
-  'cookie-birthday': 'BDAY Cookie',
+  "cookie-birthday": "BDAY Cookie",
 };
 
 // Tile order from the Figma design (Build a Box shows cookies in a different order than the menu).
 const tileOrder = {
-  cookies: ['cookie-bueno', 'cookie-chocolate', 'cookie-birthday', 'cookie-oreo', 'cookie-lotus', 'cookie-pistachio'],
+  cookies: [
+    "cookie-bueno",
+    "cookie-chocolate",
+    "cookie-birthday",
+    "cookie-oreo",
+    "cookie-lotus",
+    "cookie-pistachio",
+  ],
 };
+
+// Photo framing inside a 221 × 321 tile, from Figma (tile pixels). Photos not listed use `defaultArt`.
+const tileArt = {
+  "cookie-bueno": { x: 18, y: 15, w: 184.9, h: 178 },
+  "cookie-chocolate": { x: 23, y: 0, w: 173, h: 216.2 },
+  "cookie-birthday": { x: 23, y: 16, w: 175.3, h: 177.7 },
+  "cookie-oreo": {
+    x: 3,
+    y: 22,
+    w: 207.1,
+    h: 166.1,
+    iw: 166.1,
+    ih: 207.1,
+    rotate: -90,
+  },
+  "cookie-lotus": { x: 28, y: -3, w: 164, h: 205 },
+  "cookie-pistachio": { x: 26, y: 0, w: 170, h: 212.6 },
+};
+const defaultArt = { x: 20, y: 12, w: 181, h: 184 };
+
+function TileArt({ product }) {
+  const art = tileArt[product.id] || defaultArt;
+  const box = { "--x": art.x, "--y": art.y, "--w": art.w, "--h": art.h };
+  if (art.iw === undefined) {
+    return (
+      <span className="build__tile-art" style={box}>
+        <ProductImage
+          src={product.image}
+          alt=""
+          className="build__tile-image"
+        />
+      </span>
+    );
+  }
+  return (
+    <span className="build__tile-art build__tile-art--rotated" style={box}>
+      <span
+        className="build__tile-art-inner"
+        style={{ "--iw": art.iw, "--ih": art.ih, "--r": `${art.rotate}deg` }}
+      >
+        <ProductImage
+          src={product.image}
+          alt=""
+          className="build__tile-image"
+        />
+      </span>
+    </span>
+  );
+}
 
 function getTiles(category) {
   const products = productsByCategory[category];
   const order = tileOrder[category];
   if (!order) return products;
-  return order.map((id) => products.find((product) => product.id === id)).filter(Boolean);
+  return order
+    .map((id) => products.find((product) => product.id === id))
+    .filter(Boolean);
 }
 
 function TrashIcon() {
@@ -45,19 +102,22 @@ function TrashIcon() {
 
 export default function BuildABox() {
   const { addBox } = useCart();
-  const [category, setCategory] = useState('cookies');
+  const [category, setCategory] = useState("cookies");
   const [box, setBox] = useState({}); // { [productId]: quantity }
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
 
   const count = Object.values(box).reduce((sum, qty) => sum + qty, 0);
   const remaining = MAX_ITEMS - count;
   const lines = allProducts
     .filter((product) => box[product.id] > 0)
     .map((product) => ({ product, quantity: box[product.id] }));
-  const total = lines.reduce((sum, line) => sum + line.product.price * line.quantity, 0);
+  const total = lines.reduce(
+    (sum, line) => sum + line.product.price * line.quantity,
+    0,
+  );
 
   const setItem = (id, quantity) => {
-    setMessage('');
+    setMessage("");
     setBox((current) => {
       const next = { ...current };
       if (quantity <= 0) delete next[id];
@@ -69,110 +129,165 @@ export default function BuildABox() {
   const handleAddToCart = () => {
     addBox(lines);
     setBox({});
-    setMessage('Your box was added to the cart!');
+    setMessage("Your box was added to the cart!");
   };
 
   return (
-    <section id="build-a-box" className="section section--lavender-light build">
-      <Decor src="/images/decor/whisk-upright.svg" className="build__whisk" />
-
-      <div className="container">
-        <SectionTitle subtitle="Pick your favorites and create your own box!">Build a Box</SectionTitle>
-
-        <Tabs
-          tabs={tabs}
-          active={category}
-          onChange={setCategory}
-          variant="folder"
-          label="Box category"
-          idPrefix="build"
-        />
-
-        <div className="build__panel">
-          <ul
-            className="build__tiles"
-            id="build-panel"
-            role="tabpanel"
-            aria-labelledby={`build-tab-${category}`}
-          >
-            {getTiles(category).map((product) => (
-              <li key={product.id} className="build__tile">
-                <ProductImage src={product.image} alt="" className="build__tile-image" />
-                <span className="build__tile-name">{tileLabels[product.id] || product.name}</span>
-                <span className="build__tile-price">{formatPrice(product.price)}</span>
-                <button
-                  type="button"
-                  className="build__add"
-                  onClick={() => setItem(product.id, (box[product.id] || 0) + 1)}
-                  disabled={remaining <= 0}
-                  aria-label={`Add ${product.name} to your box`}
-                >
-                  +
-                </button>
-              </li>
-            ))}
-          </ul>
-
-          <aside className="build__side" aria-label="Your box">
-            <div className="build__preview">
-              <Decor src="/images/decor/gooey-box.png" className="build__box-image" />
-            </div>
-
-            <div className="build__summary">
-            <div className="build__summary-head">
-              <h3>Your Box</h3>
-              <span className="build__count" aria-live="polite">
-                {count}/{MAX_ITEMS}
-              </span>
-            </div>
-
-            {lines.length === 0 ? (
-              <p className="build__empty">Your box is empty — tap “+” on a treat to add it.</p>
-            ) : (
-              <ul className="build__lines" tabIndex={0} aria-label="Items in your box">
-                {lines.map(({ product, quantity }) => (
-                  <li key={product.id} className="build__line">
-                    <ProductImage src={product.image} alt="" className="build__thumb" />
-                    <span className="build__line-name">{product.name}</span>
-                    <QuantityStepper
-                      size="sm"
-                      value={quantity}
-                      min={1}
-                      max={quantity + remaining}
-                      onChange={(next) => setItem(product.id, next)}
-                      label={product.name}
-                    />
-                    <span className="build__line-price">{formatPrice(product.price * quantity)}</span>
-                    <button
-                      type="button"
-                      className="build__trash"
-                      onClick={() => setItem(product.id, 0)}
-                      aria-label={`Remove ${product.name} from your box`}
-                    >
-                      <TrashIcon />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <div className="build__total">
-              <span>Total</span>
-              <span>{formatPrice(total)}</span>
-            </div>
-
-            <Button className="build__cta" onClick={handleAddToCart} disabled={count === 0}>
-              Add to Cart
-            </Button>
-            <p className="build__message" role="status">
-              {message}
-            </p>
-            </div>
-          </aside>
-        </div>
+    <section id="build-a-box" className="build">
+      {/* Doodles at their Figma positions (Figma y − 2487) */}
+      <div
+        className="stage build__decor"
+        style={{ "--stage-h": 0 }}
+        aria-hidden="true"
+      >
+        <Fig className="build__cookie" x={-129} y={-76} w={258} h={232}>
+          <FigImage src="/images/decor/cookie-doodle-fresh.svg" fit="fill" />
+        </Fig>
+        <Fig
+          className="build__whisk"
+          x={1153.96}
+          y={79.9}
+          w={312.98}
+          h={328.7}
+          iw={234.94}
+          ih={262.381}
+          rotate={-20.83}
+        >
+          <FigImage src="/images/decor/whisk-box.svg" fit="fill" />
+        </Fig>
       </div>
 
-      <Wave color="var(--color-cream)" />
+      <div className="stage-container build__inner">
+        <SectionTitle
+          className="section-title--figma"
+          subtitle="Pick your favorites and create your own box!"
+        >
+          Build a Box
+        </SectionTitle>
+
+        <div className="build__board">
+          <Tabs
+            tabs={tabs}
+            active={category}
+            onChange={setCategory}
+            variant="folder"
+            label="Box category"
+            idPrefix="build"
+          />
+
+          <div className="build__panel">
+            <ul
+              className="build__tiles"
+              id="build-panel"
+              role="tabpanel"
+              aria-labelledby={`build-tab-${category}`}
+            >
+              {getTiles(category).map((product) => (
+                <li key={product.id} className="build__tile">
+                  <TileArt product={product} />
+                  <span className="build__tile-name">
+                    {tileLabels[product.id] || product.name}
+                  </span>
+                  <span className="build__tile-price">
+                    {formatPrice(product.price)}
+                  </span>
+                  <button
+                    type="button"
+                    className="build__add"
+                    onClick={() =>
+                      setItem(product.id, (box[product.id] || 0) + 1)
+                    }
+                    disabled={remaining <= 0}
+                    aria-label={`Add ${product.name} to your box`}
+                  >
+                    +
+                  </button>
+                </li>
+              ))}
+            </ul>
+
+            <aside className="build__side" aria-label="Your box">
+              <div className="build__preview">
+                <img
+                  src="/images/decor/gooey-box.png"
+                  alt=""
+                  className="build__box-image"
+                />
+              </div>
+
+              <div className="build__summary">
+                <h3 className="build__summary-title">
+                  Your Box{" "}
+                  <span className="visually-hidden">
+                    ({count} of {MAX_ITEMS} treats)
+                  </span>
+                </h3>
+
+                {lines.length === 0 ? (
+                  <p className="build__empty">
+                    Your box is empty. Tap “+” on a treat to add it (up to{" "}
+                    {MAX_ITEMS}).
+                  </p>
+                ) : (
+                  <ul
+                    className="build__lines"
+                    tabIndex={0}
+                    aria-label="Items in your box"
+                  >
+                    {lines.map(({ product, quantity }) => (
+                      <li key={product.id} className="build__line">
+                        <ProductImage
+                          src={product.image}
+                          alt=""
+                          className="build__thumb"
+                        />
+                        <span className="build__line-name">{product.name}</span>
+                        <QuantityStepper
+                          size="sm"
+                          value={quantity}
+                          min={1}
+                          max={quantity + remaining}
+                          onChange={(next) => setItem(product.id, next)}
+                          label={product.name}
+                        />
+                        <span className="build__line-price">
+                          {formatPrice(product.price * quantity)}
+                        </span>
+                        <button
+                          type="button"
+                          className="build__trash"
+                          onClick={() => setItem(product.id, 0)}
+                          aria-label={`Remove ${product.name} from your box`}
+                        >
+                          <TrashIcon />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <div className="build__total">
+                  <span className="build__total-label">Total</span>
+                  <span className="build__total-price">
+                    {formatPrice(total)}
+                  </span>
+                </div>
+
+                <Button
+                  className="build__cta"
+                  onClick={handleAddToCart}
+                  disabled={count === 0}
+                >
+                  Add to Cart
+                </Button>
+                <p className="build__message" role="status">
+                  {message}
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

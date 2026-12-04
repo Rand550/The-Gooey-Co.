@@ -1,0 +1,12 @@
+.figma-wave {
+  position: absolute;
+  z-index: 3;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.figma-wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

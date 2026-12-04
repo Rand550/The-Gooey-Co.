@@ -1,5 +1,25 @@
-.fresh .section-title {
+/* Freshly Baked — Figma: pink band 799px tall; title at y 48, tabs at y 174, cards at y 241. */
+.fresh {
+  position: relative;
+  z-index: 2;
+  background: var(--color-pink);
+  padding-block: var(--space-8);
+}
+
+.fresh__decor {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+}
+
+.fresh .section-title:not(.section-title--figma) {
   margin-bottom: var(--space-5);
+}
+
+@media (max-width: 1023px) {
+  .fresh .section-title {
+    margin-bottom: var(--space-5);
+  }
 }
 
 .fresh__toolbar {
@@ -17,24 +37,67 @@
   gap: clamp(var(--space-4), 2vw, var(--space-6));
 }
 
-/* Doodles peeking in from the left edge, as in the design */
-.fresh__pin {
-  top: -3%;
-  left: -13%;
-  width: clamp(200px, 27vw, 407px);
+@media (min-width: 1024px) {
+  .fresh {
+    height: calc(799 * var(--u));
+    padding-block: calc(48 * var(--u)) 0;
+  }
+
+  .fresh__decor {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .fresh__toolbar {
+    margin: calc(17 * var(--u)) calc(3 * var(--u)) 0 0;
+  }
+
+  /* Figma pills: 20px Poppins Medium, 3px × 52px padding, 10px apart */
+  .fresh .tabs--pill {
+    gap: calc(10 * var(--u));
+  }
+
+  .fresh .tabs--pill .tabs__tab {
+    height: calc(36 * var(--u));
+    padding: 0 calc(52 * var(--u));
+    font-size: calc(20 * var(--u));
+  }
+
+  .fresh__all.btn--md {
+    height: calc(42 * var(--u));
+    padding: 0 calc(48 * var(--u));
+    font-size: calc(20 * var(--u));
+  }
+
+  .fresh__grid {
+    margin-top: calc(28 * var(--u));
+    gap: calc(19.5 * var(--u));
+  }
+}
+
+.fresh__inner {
+  position: relative;
   z-index: 1;
 }
 
-.fresh__cookie {
-  bottom: -6%;
-  left: -8.5%;
-  width: clamp(140px, 17vw, 258px);
-  z-index: 1;
+/* Wave: 1608 × 118 at x −48, y 749 (Figma 2437), turned 180° */
+.fresh__wave {
+  z-index: 0;
+  left: calc(-48 / 1512 * 100%);
+  width: calc(1608 / 1512 * 100%);
+  top: calc(749 * var(--u));
+  height: calc(118 * var(--u));
+  transform: rotate(180deg);
 }
 
 @media (max-width: 1023px) {
-  .fresh__pin,
-  .fresh__cookie {
+  .fresh__wave {
+    top: auto;
+    bottom: calc(-1 * var(--wave-height) + 1px);
+    height: var(--wave-height);
+  }
+
+  .fresh__decor {
     display: none;
   }
 }
@@ -45,5 +108,6 @@
     grid-template-columns: 1fr;
     max-width: 420px;
     margin-inline: auto;
+    gap: var(--space-7);
   }
 }

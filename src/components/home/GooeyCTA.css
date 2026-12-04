@@ -1,96 +1,173 @@
+/*
+ * Life's Better with a Little Gooey! — Figma: pink (#F9CCDE) band, 687px tall, above the footer.
+ * Laptops: everything at its Figma position. The cookie stack and the cookie doodle run under the footer.
+ * Tablets and phones: the stack and the text one above the other.
+ */
 .cta {
   position: relative;
-  overflow: hidden;
+  z-index: 3; /* the whisk overlaps the bottom of the reviews section */
   background: var(--color-pink);
-  padding-block: var(--space-7) var(--space-8);
 }
 
-.cta__grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  align-items: center;
-  gap: var(--space-7);
-}
-
-.cta__image {
-  width: min(554px, 100%);
-  justify-self: center;
+.cta__stack-img {
+  display: block;
+  width: 100%;
+  height: 103.63%;
+  margin-top: -0.02%;
+  object-fit: cover;
+  max-width: none;
 }
 
 .cta__copy {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-5);
   text-align: center;
 }
 
 .cta__title {
-  position: relative;
-  max-width: 640px; /* wide enough for the design's two-line break */
-  padding-inline: 0.6em;
-  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4375rem); /* 55px */
+  font-size: calc(55 * var(--u));
   line-height: 1.08;
 }
 
-.cta__line {
-  display: block;
-  white-space: nowrap;
-}
-
-/* Sparks sit right after "Better" and right before "with", as in the design */
-.cta__spark {
-  vertical-align: 0.35em;
-}
-
-.cta__spark--left {
-  margin-right: 0.15em;
-  transform: scaleX(-1);
-}
-
-.cta__spark--right {
-  margin-left: 0.15em;
-}
-
 .cta__text {
-  max-width: 488px;
+  font-weight: 500;
+  font-size: calc(20 * var(--u));
+  line-height: normal;
 }
 
-.cta__doodle {
-  bottom: -60px;
-  left: 28%;
-  width: clamp(160px, 17vw, 258px);
+.cta__button.btn {
+  padding: calc(8 * var(--u)) calc(40 * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: normal;
 }
 
-/* Whisk doodle over the top-left of the cookie stack, as in the design */
-.cta__whisk {
-  top: -4%;
-  left: 0;
-  width: clamp(170px, 22vw, 340px);
-  z-index: 2;
+/* Cream strip under the wave's turned corners, so no pink shows between the two sections */
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--wave-height) * 0.4);
+  background: var(--color-cream);
 }
 
-@media (max-width: 760px) {
-  .cta__grid {
-    grid-template-columns: 1fr;
+/* The cream wave at the bottom of the reviews section flows over the top of this one */
+/* Wave: 1612 × 175 turned −179.35°, in a 1614 × 194 box at x −80, y 576 of the reviews section (−57 here) */
+.cta__wave {
+  left: calc(-80 / 1512 * 100%);
+  width: calc(1614 / 1512 * 100%);
+  top: calc(-57 * var(--u));
+  height: calc(194 * var(--u));
+  z-index: 0;
+}
+
+.cta__wave svg {
+  height: calc(175.39 / 193.72 * 100%);
+  margin-top: calc(9.17 * var(--u));
+  transform: rotate(-179.35deg);
+}
+
+@media (min-width: 1024px) {
+  .cta__stage {
+    position: relative;
+  }
+
+  .cta::before {
+    height: calc(20 * var(--u));
+  }
+
+  /* Text block: title (762, 234) 519 wide; text (778, 385) 488 wide; button at (899, 511) */
+  .cta__copy {
+    position: absolute;
+    z-index: 2;
+    left: calc(762 * var(--u));
+    top: calc(234 * var(--u));
+    width: calc(519 * var(--u));
+  }
+
+  .cta__text {
+    width: calc(488 * var(--u));
+    margin-top: calc(32 * var(--u));
+  }
+
+  .cta__button {
+    position: absolute;
+    left: calc(137 * var(--u));
+    top: calc(277 * var(--u));
+  }
+
+  .cta__stack {
+    z-index: 1;
+  }
+
+  .cta__sparks .fig {
+    z-index: 2;
+  }
+}
+
+@media (max-width: 1023px) {
+  .cta__stage {
+    width: auto;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: var(--space-6);
+    max-width: var(--container-max);
+    padding: var(--space-8) var(--space-5);
+  }
+
+  .cta__wave {
+    top: -1px;
+    height: var(--wave-height);
+  }
+
+  .cta__wave svg {
+    height: 100%;
+    margin: 0;
+  }
+
+  .cta__decor,
+  .cta__sparks {
+    display: none;
+  }
+
+  .cta__stack {
+    position: static;
+    width: min(420px, 100%);
+    height: auto;
+    aspect-ratio: 554 / 640;
+    justify-self: center;
+    overflow: hidden;
+  }
+
+  .cta__copy {
     gap: var(--space-5);
   }
 
-  .cta__image {
-    width: min(280px, 75%);
+  .cta__title {
+    font-size: clamp(1.75rem, 1rem + 3vw, 2.75rem);
+    white-space: nowrap;
   }
 
-  .cta__doodle,
-  .cta__whisk {
-    display: none;
+  .cta__text {
+    max-width: 488px;
+    font-size: var(--fs-md);
+  }
+
+  .cta__button.btn {
+    padding: 6px clamp(28px, 4vw, 48px);
+    font-size: var(--fs-md);
   }
 }
 
-/* Laptops: the Figma 55px title scaled to the screen width */
-@media (min-width: 1024px) {
-  .cta__title {
-    font-size: max(2.25rem, calc(55 * var(--u)));
+@media (max-width: 760px) {
+  .cta__stage {
+    grid-template-columns: 1fr;
+    padding-inline: var(--space-4);
+  }
+
+  .cta__stack {
+    width: min(280px, 75%);
   }
 }

@@ -22,12 +22,10 @@
 
 .spark {
   display: inline-block;
-  width: 0.36em;
+  /* Figma: 23.8 × 43.2 next to 60px titles */
+  width: 0.396em;
   height: 0.72em;
-  fill: none;
-  stroke: var(--color-text);
-  stroke-width: 4;
-  stroke-linecap: round;
+  fill: var(--color-text);
 }
 
 .section-title__spark {
@@ -45,5 +43,34 @@
 @media (max-width: 600px) {
   .section-title__subtitle {
     font-size: var(--fs-base);
+  }
+}
+
+/* Laptops: Figma section titles — 60px Hey Comic in a 67px line, spark 19px below the line top,
+   20px Poppins Medium subtitle 9px under the title. */
+@media (min-width: 1024px) {
+  .section-title--figma {
+    margin-bottom: 0;
+  }
+
+  .section-title--figma .section-title__heading {
+    display: block;
+    font-size: calc(60 * var(--u));
+    line-height: calc(67 * var(--u));
+  }
+
+  .section-title--figma .section-title__spark {
+    position: relative;
+    top: calc(19 * var(--u));
+    width: calc(23.79 * var(--u));
+    height: calc(43.22 * var(--u));
+    margin-left: calc(12 * var(--u));
+    vertical-align: top;
+  }
+
+  .section-title--figma .section-title__subtitle {
+    margin-top: calc(9 * var(--u));
+    font-size: calc(20 * var(--u));
+    line-height: normal;
   }
 }

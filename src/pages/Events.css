@@ -1,0 +1,817 @@
+/*
+ * Events page — Figma "Events" frame (1512 wide).
+ * Pink treats hero → cream "Upcoming Events" (897px) → lavender "Host a Cookie Party" (817px)
+ * → pink "Sweet Moments" (789px) → footer.
+ * Laptops: Figma positions. Tablets and phones: the same content in a simple column.
+ */
+
+.events__nowrap {
+  white-space: nowrap;
+}
+
+/* Faint bakery-doodle pattern (same artwork as the Menu page), 1512 × 1283 Figma px */
+.events__pattern {
+  position: absolute;
+  inset: 0;
+  background: url('/images/decor/menu-pattern.webp') no-repeat;
+  background-size: calc(1512 * var(--u)) calc(1283 * var(--u));
+  pointer-events: none;
+}
+
+/* ---------- Hero: title block centred at x 742, from y 164 ---------- */
+@media (min-width: 1024px) {
+  .events-hero .treats-hero__copy {
+    left: calc(742 * var(--u));
+    top: calc(164 * var(--u));
+    width: calc(688 * var(--u));
+  }
+
+  .events-hero .treats-hero__text {
+    margin-top: calc(12 * var(--u));
+  }
+}
+
+/* ---------- Upcoming Events ---------- */
+.events-upcoming {
+  position: relative;
+  z-index: 2;
+  background: var(--color-cream-deep);
+}
+
+.events-upcoming__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.events-upcoming__decor {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.events-upcoming__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.events-upcoming__empty {
+  margin-top: var(--space-7);
+  font-size: var(--fs-md);
+  text-align: center;
+}
+
+/* Event card 409 × 616: photo (18, 14) 374 × 314; title y 350; text y 392; date pill (21, 482);
+   price (30, 539); Book (242, 548) 137 × 39. Sizes in card pixels (--eu). */
+.event-card {
+  --eu: calc(100cqw / 409);
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 409 / 616;
+  text-align: center;
+}
+
+/* --eu is measured against the card itself, so it is only used inside it (children and ::before) */
+.event-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-plum);
+  border-radius: calc(39 * var(--eu));
+  background: var(--color-cream);
+}
+
+.event-card > * {
+  position: absolute;
+}
+
+.event-card__image {
+  left: calc(18 * var(--eu));
+  top: calc(14 * var(--eu));
+  width: calc(374 * var(--eu));
+  height: calc(314 * var(--eu));
+  border-radius: calc(39 * var(--eu));
+  object-fit: cover;
+}
+
+.event-card__title {
+  left: 0;
+  right: 0;
+  top: calc(350 * var(--eu));
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(24 * var(--eu));
+  line-height: 1.22;
+}
+
+.event-card__text {
+  left: calc(31 * var(--eu));
+  right: calc(31 * var(--eu));
+  top: calc(392 * var(--eu));
+  font-weight: 600;
+  font-size: calc(15 * var(--eu));
+  line-height: normal;
+}
+
+.event-card__when {
+  left: calc(25.5 * var(--eu));
+  top: calc(482 * var(--eu));
+  display: grid;
+  grid-template-columns: calc(139 * var(--eu)) calc(177 * var(--eu));
+  column-gap: calc(26 * var(--eu));
+  align-items: center;
+  width: calc(358 * var(--eu));
+  height: calc(40 * var(--eu));
+  padding-left: calc(9 * var(--eu));
+  border-radius: calc(19 * var(--eu));
+  background: var(--color-pink-soft);
+  font-weight: 600;
+  font-size: calc(20 * var(--eu));
+  line-height: 1.22;
+}
+
+.event-card__price {
+  left: calc(30 * var(--eu));
+  top: calc(539 * var(--eu));
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: calc(40 * var(--eu));
+  line-height: normal;
+}
+
+.event-card__book {
+  left: calc(242 * var(--eu));
+  top: calc(548 * var(--eu));
+  width: calc(137.15 * var(--eu));
+  height: calc(39.4 * var(--eu));
+  border: 0;
+  border-radius: calc(23 * var(--eu));
+  background: var(--color-stepper);
+  color: var(--color-text);
+  font: 600 calc(20 * var(--eu)) / 1.22 var(--font-body);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.event-card__book:hover {
+  background: var(--color-stepper-button);
+}
+
+.event-card__book:focus-visible {
+  outline: 2px solid var(--color-plum);
+  outline-offset: 2px;
+}
+
+/* ---------- Host a Cookie Party ---------- */
+.events-party {
+  position: relative;
+  z-index: 1;
+  background: var(--color-lavender-light);
+}
+
+.events__pattern--party {
+  background-position: center calc(205 * var(--u));
+}
+
+/* Cream wave (Figma "Vector 6", turned over) hanging from the section above */
+.events-party__wave {
+  position: absolute;
+  left: calc(-48 / 1512 * 100%);
+  width: calc(1608 / 1512 * 100%);
+  top: calc(-56 * var(--u));
+  height: calc(118 * var(--u));
+  transform: rotate(180deg);
+  fill: var(--color-cream-deep);
+  pointer-events: none;
+}
+
+.events-party__inner {
+  position: relative;
+}
+
+/* Cream card 1269 × 518, 55px radius, plum border */
+.party {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  border: 1px solid var(--color-plum);
+  border-radius: calc(55 * var(--u));
+  background: var(--color-cream);
+}
+
+.party__packages {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.party__heading {
+  float: left;
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: calc(32 * var(--u));
+  line-height: normal;
+}
+
+.package {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(133 * var(--u)) 1fr;
+  grid-template-rows: auto auto;
+  align-content: start;
+  clear: both;
+  width: calc(581 * var(--u));
+  height: calc(103 * var(--u));
+  border: 1px solid var(--color-plum);
+  border-radius: calc(39 * var(--u));
+  background: #fef5f7;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.package:hover {
+  background: #fdeaf1;
+}
+
+.package.is-selected {
+  box-shadow: inset 0 0 0 1.5px var(--color-plum);
+}
+
+.package:focus-within {
+  outline: 2px solid var(--color-plum);
+  outline-offset: 2px;
+}
+
+.package__icon {
+  grid-row: 1 / 3;
+  position: absolute;
+  object-fit: contain;
+}
+
+.package__title {
+  grid-column: 2;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: calc(30 * var(--u));
+  line-height: normal;
+}
+
+.package__details {
+  grid-column: 2;
+  width: calc(368 * var(--u));
+  font-weight: 300;
+  font-size: calc(19 * var(--u));
+  line-height: normal;
+}
+
+.party__fields {
+  display: grid;
+  grid-template-columns: calc(243.36 * var(--u)) calc(243.36 * var(--u));
+  justify-content: space-between;
+  width: calc(529 * var(--u));
+}
+
+.party__field {
+  display: flex;
+  flex-direction: column;
+  font-weight: 300;
+  font-size: calc(19 * var(--u));
+  line-height: normal;
+}
+
+.party__field--wide {
+  grid-column: 1 / -1;
+}
+
+.party__field input,
+.party__field textarea {
+  width: 100%;
+  height: calc(52 * var(--u));
+  padding: 0 calc(16 * var(--u));
+  border: 0.5px solid var(--color-plum);
+  border-radius: calc(19.69 * var(--u));
+  background: #fce8ee;
+  color: var(--color-text);
+  font: 400 calc(17 * var(--u)) var(--font-body);
+  font-family: var(--font-body);
+}
+
+.party__field textarea {
+  height: calc(91 * var(--u));
+  padding-top: calc(10 * var(--u));
+  resize: vertical;
+}
+
+.party__field input:focus-visible,
+.party__field textarea:focus-visible {
+  outline: 2px solid var(--color-plum);
+  outline-offset: 1px;
+}
+
+.party__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.party__send {
+  width: calc(209 * var(--u));
+  height: calc(38.7 * var(--u));
+  border: 0;
+  border-radius: calc(23 * var(--u));
+  background: var(--color-stepper);
+  color: var(--color-text);
+  font: 600 calc(20 * var(--u)) / 1.22 var(--font-body);
+  cursor: pointer;
+}
+
+.party__send:hover {
+  background: var(--color-stepper-button);
+}
+
+.party__status {
+  font-weight: 600;
+  font-size: calc(16 * var(--u));
+  color: var(--color-plum);
+}
+
+/* ---------- Sweet Moments ---------- */
+.events-moments {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-pink);
+}
+
+.events-moments__title {
+  font-size: calc(60 * var(--u));
+  line-height: normal;
+}
+
+.events-moments__spark {
+  width: calc(23.79 * var(--u));
+  height: calc(43.22 * var(--u));
+  vertical-align: top;
+}
+
+.events-moments__subtitle {
+  font-weight: 500;
+  font-size: calc(20 * var(--u));
+  line-height: normal;
+}
+
+.polaroid .fig__img {
+  filter: drop-shadow(0 calc(4 * var(--u)) calc(8 * var(--u)) rgba(62, 39, 44, 0.08));
+}
+
+.moment-reviews {
+  display: grid;
+  gap: calc(16.9 * var(--u));
+}
+
+/* Review card 356 × 217, cream, text in Fredoka */
+.moment-review {
+  display: flex;
+  flex-direction: column;
+  height: calc(217.1 * var(--u));
+  padding: calc(30 * var(--u)) calc(24 * var(--u)) calc(20 * var(--u)) calc(32 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background: var(--color-cream);
+  font-family: var(--font-footer);
+}
+
+.moment-review__stars {
+  font-size: calc(18 * var(--u));
+  line-height: 1;
+  letter-spacing: calc(5 * var(--u));
+  color: var(--color-pink-deep);
+}
+
+.moment-review__quote {
+  margin-top: calc(13 * var(--u));
+  font-size: calc(17 * var(--u));
+  line-height: calc(21.5 * var(--u));
+}
+
+.moment-review__person {
+  display: flex;
+  align-items: center;
+  gap: calc(28 * var(--u));
+  margin-top: auto;
+  padding-left: calc(14 * var(--u));
+}
+
+.moment-review__avatar {
+  font-weight: 700;
+  font-size: calc(16 * var(--u));
+  color: var(--color-pink-deep);
+}
+
+.moment-review__name {
+  font-weight: 700;
+  font-size: calc(16 * var(--u));
+  line-height: 1.3;
+}
+
+.moment-review__favorite {
+  margin-top: calc(4 * var(--u));
+  font-size: calc(15 * var(--u));
+  line-height: 1.3;
+  color: var(--color-pink-deep);
+}
+
+/* ---------- Laptops: Figma positions ---------- */
+@media (min-width: 1024px) {
+  .events-upcoming {
+    height: calc(897 * var(--u));
+  }
+
+  /* "Upcoming Events" 72.6px at y 0; spark 23.8 × 43.2 at (716, 31); subtitle y 96 */
+  .events-upcoming__title .section-title__heading {
+    font-size: calc(72.587 * var(--u));
+    line-height: calc(81 * var(--u));
+  }
+
+  .events-upcoming__title .section-title__spark {
+    top: calc(31 * var(--u));
+    margin-left: calc(14 * var(--u));
+    transform: rotate(-0.32deg);
+  }
+
+  .events-upcoming__title .section-title__subtitle {
+    margin-top: calc(15 * var(--u));
+  }
+
+  /* Search at y 151, pills at y 156 */
+  .events-upcoming__toolbar {
+    margin-top: calc(25 * var(--u));
+  }
+
+  /* Cards at x 122 / 553 / 981 (409, 408, 409 wide), y 231 */
+  .events-upcoming__grid {
+    grid-template-columns:
+      calc(409 * var(--u)) calc(22 * var(--u)) calc(408 * var(--u))
+      calc(20 * var(--u)) calc(409 * var(--u));
+    column-gap: 0;
+    row-gap: calc(31 * var(--u));
+    margin: calc(31.1 * var(--u)) 0 0 calc(2 * var(--u));
+  }
+
+  .events-upcoming__grid > :nth-child(3n + 1) {
+    grid-column: 1;
+  }
+
+  .events-upcoming__grid > :nth-child(3n + 2) {
+    grid-column: 3;
+  }
+
+  .events-upcoming__grid > :nth-child(3n) {
+    grid-column: 5;
+  }
+
+  /* Host a Cookie Party: lavender 817 tall; title y 87, subtitle y 158, card (122, 212) 1269 × 518 */
+  .events-party {
+    height: calc(817 * var(--u));
+    padding-top: calc(87 * var(--u));
+  }
+
+  .events-party__title .section-title__subtitle {
+    margin-top: calc(4 * var(--u));
+  }
+
+  .party {
+    display: block;
+    width: calc(1269 * var(--u));
+    height: calc(518 * var(--u));
+    margin: calc(24 * var(--u)) 0 0 calc(2 * var(--u));
+  }
+
+  .party__packages,
+  .party__request {
+    position: absolute;
+    inset: 0;
+  }
+
+  .party__packages > *,
+  .party__request > * {
+    position: absolute;
+  }
+
+  .party__heading {
+    float: none;
+    width: auto;
+    left: calc(46 * var(--u));
+    top: calc(30 * var(--u));
+  }
+
+  .party__heading--request {
+    left: calc(684 * var(--u));
+    top: calc(33 * var(--u));
+  }
+
+  /* Package cards (43, 90 / 232 / 374) */
+  .package {
+    left: calc(43 * var(--u));
+  }
+
+  .package:nth-of-type(1) {
+    top: calc(90 * var(--u));
+  }
+
+  .package:nth-of-type(2) {
+    top: calc(232 * var(--u));
+  }
+
+  .package:nth-of-type(3) {
+    top: calc(374 * var(--u));
+  }
+
+  .package__title {
+    margin-top: calc(6 * var(--u));
+  }
+
+  .package__details {
+    margin-top: calc(-3 * var(--u));
+  }
+
+  /* Icons: party hat (23, 16) 93 × 59; chef hat (12, 22) 102 × 60; friends (18, 20) 103 × 51 */
+  .package:nth-of-type(1) .package__icon {
+    left: calc(23 * var(--u));
+    top: calc(16 * var(--u));
+    width: calc(93 * var(--u));
+    height: calc(59 * var(--u));
+  }
+
+  .package:nth-of-type(2) .package__icon {
+    left: calc(12 * var(--u));
+    top: calc(22 * var(--u));
+    width: calc(102 * var(--u));
+    height: calc(60 * var(--u));
+  }
+
+  .package:nth-of-type(3) .package__icon {
+    left: calc(18 * var(--u));
+    top: calc(20 * var(--u));
+    width: calc(103 * var(--u));
+    height: calc(51 * var(--u));
+  }
+
+  /* Request form: labels at y 96 / 194 / 296, fields at 129 / 226 / 328, button at (684, 441) */
+  .party__fields {
+    left: calc(684 * var(--u));
+    top: calc(96 * var(--u));
+    row-gap: calc(13 * var(--u));
+  }
+
+  .party__field span {
+    margin-bottom: calc(5 * var(--u));
+  }
+
+  .party__actions {
+    left: calc(684 * var(--u));
+    top: calc(441.2 * var(--u));
+  }
+
+  /* Sweet Moments: pink from y 2407 (789 tall). The stage is measured from y 2336, so it moves up 71px. */
+  .events-moments {
+    height: calc(789 * var(--u));
+  }
+
+  .events-moments__stage {
+    margin-top: calc(-71 * var(--u));
+  }
+
+  /* Title (120, 119); spark (585, 137); subtitle (120, 190); reviews at x 1033 */
+  .events-moments__head > * {
+    position: absolute;
+    left: calc(120 * var(--u));
+  }
+
+  .events-moments__title {
+    top: calc(119 * var(--u));
+  }
+
+  .events-moments__spark {
+    position: relative;
+    top: calc(18 * var(--u));
+    margin-left: calc(14 * var(--u));
+  }
+
+  .events-moments__subtitle {
+    top: calc(190 * var(--u));
+  }
+
+  .moment-reviews {
+    position: absolute;
+    left: calc(1033 * var(--u));
+    top: calc(129 * var(--u));
+    width: calc(356 * var(--u));
+  }
+}
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 1023px) {
+  .events-upcoming {
+    padding: var(--space-6) 0 var(--space-8);
+  }
+
+  .events__pattern {
+    background-size: 1512px auto;
+    background-repeat: repeat-y;
+    background-position: center top;
+  }
+
+  .events-upcoming__decor,
+  .events-moments__doodle {
+    display: none;
+  }
+
+  .events-upcoming__toolbar {
+    margin-top: var(--space-4);
+  }
+
+  .events-party {
+    padding: var(--space-8) 0;
+  }
+
+  .events-party__wave {
+    top: calc(-1 * var(--wave-height) / 2);
+    height: var(--wave-height);
+  }
+
+  .party {
+    margin-top: var(--space-5);
+    padding: var(--space-6) var(--space-5);
+    border-radius: 32px;
+  }
+
+  .party__heading {
+    margin-bottom: var(--space-4);
+    font-size: var(--fs-xl);
+  }
+
+  .package {
+    grid-template-columns: 84px 1fr;
+    width: 100%;
+    height: auto;
+    min-height: 92px;
+    margin-bottom: var(--space-3);
+    padding: var(--space-3) var(--space-4) var(--space-3) 0;
+    border-radius: 28px;
+  }
+
+  .package__icon {
+    position: static;
+    width: 64px;
+    height: 48px;
+    align-self: center;
+    justify-self: center;
+  }
+
+  .package__title {
+    font-size: var(--fs-lg);
+  }
+
+  .package__details {
+    width: auto;
+    font-size: var(--fs-sm);
+  }
+
+  .party__fields {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .party__field {
+    font-size: var(--fs-sm);
+  }
+
+  .party__field input,
+  .party__field textarea {
+    height: 46px;
+    margin-top: 4px;
+    border-radius: 16px;
+    font-size: var(--fs-base);
+  }
+
+  .party__field textarea {
+    height: 96px;
+  }
+
+  .party__send {
+    width: auto;
+    height: 44px;
+    border-radius: 22px;
+    padding: 0 var(--space-5);
+    font-size: var(--fs-md);
+  }
+
+  .party__status {
+    font-size: var(--fs-sm);
+  }
+
+  .events-moments__stage {
+    width: auto;
+    height: auto;
+    max-width: var(--container-max);
+    padding: var(--space-8) var(--space-5);
+  }
+
+  .events-moments__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .events-moments__spark {
+    width: 0.33em;
+    height: 0.6em;
+    margin-left: 0.2em;
+  }
+
+  .events-moments__subtitle {
+    margin-top: var(--space-2);
+    font-size: var(--fs-md);
+  }
+
+  /* Polaroids keep their Figma layout, scaled into a 1010 × 520 box */
+  .events-moments__photos {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1010 / 530;
+    margin-top: var(--space-6);
+    --u: calc(min(100vw - 2 * var(--space-5), var(--container-max)) / 1010);
+  }
+
+  .events-moments__photos .fig {
+    top: calc((var(--y) - 230) * var(--u));
+  }
+
+  .moment-reviews {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .moment-review {
+    height: auto;
+    padding: var(--space-5);
+    border-radius: 20px;
+  }
+
+  .moment-review__stars {
+    font-size: 17px;
+    letter-spacing: 5px;
+  }
+
+  .moment-review__quote {
+    margin-top: var(--space-3);
+    font-size: var(--fs-base);
+    line-height: 1.4;
+  }
+
+  .moment-review__person {
+    gap: var(--space-5);
+    margin-top: var(--space-4);
+    padding-left: var(--space-2);
+  }
+
+  .moment-review__avatar,
+  .moment-review__name {
+    font-size: var(--fs-base);
+  }
+
+  .moment-review__favorite {
+    font-size: var(--fs-sm);
+  }
+}
+
+@media (max-width: 900px) {
+  .events-upcoming__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .party {
+    grid-template-columns: 1fr;
+  }
+
+  .moment-reviews {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 600px) {
+  .events-upcoming__grid {
+    grid-template-columns: 1fr;
+    max-width: 409px;
+    margin-inline: auto;
+  }
+}
