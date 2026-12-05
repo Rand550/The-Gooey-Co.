@@ -168,3 +168,12 @@ A list of every change made to match the website to the designers' Figma file
 - New floating bar at the bottom of the screen with your box count, the total, "View box"
   and "Add to Cart". It shows while you pick treats and the "Your Box" panel is out of
   view, so you never need to scroll to check the price.
+
+## Header waves
+
+- Our Story, Events and Menu: the wave at the bottom of the pink header now runs from edge
+  to edge on every screen. On screens wider than 1728px it stopped short of both sides, and
+  the Menu wave also left a pink corner on the right at every laptop size (the page's
+  `svg { max-width: 100% }` rule was squeezing it).
+- Menu on tablets and phones: the wave's pointed lower edge is cropped, so the cream meets
+  the products in a straight line instead of leaving pink corners.

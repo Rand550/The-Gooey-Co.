@@ -66,12 +66,10 @@
   --shadow-md: 0 8px 20px rgba(62, 39, 44, 0.12);
   --shadow-lg: 0 16px 40px rgba(62, 39, 44, 0.16);
 
-  /* Design scale: 1 Figma pixel. The Figma frame is a 1512 × 982 screen, so on desktop
-     calc(90 * var(--u)) is 90px on a 1512 × 982 screen and shrinks/grows with the screen.
-     --u-w follows the screen width only; --u-page also shrinks on short screens (laptops
-     with a browser toolbar), so the page never looks bigger than the design's screen.
-     Sections that should fit in one screen use an even smaller --u (see "Fit to screen" in
-     global.css). */
+  /* Design scale: 1 Figma pixel. The Figma frame is 1512px wide, so on desktop
+     calc(90 * var(--u)) is 90px at 1512px wide and grows/shrinks with the screen width
+     (it stops growing at 1728px wide). The home hero uses a smaller --u so it fits the first
+     screen (see the end of global.css). */
   --u-w: calc(min(100vw, 1728px) / 1512);
   --u-page: var(--u-w);
   --u: var(--u-w);

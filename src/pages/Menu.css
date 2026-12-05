@@ -50,8 +50,18 @@
   width: calc(1608 / 1512 * 100%);
   top: calc(372 * var(--u));
   height: calc(118 * var(--u));
+  max-width: none; /* an <svg>: global.css would otherwise cap it at the stage width */
   fill: var(--color-cream-deep);
   pointer-events: none;
+}
+
+/* Laptops: the stage stops growing at 1728px wide, so the wave (1608 of the 1512 Figma px,
+   running past both edges) follows the screen instead, centred on the stage. */
+@media (min-width: 1024px) {
+  .menu-header__wave {
+    left: calc(50% - 1608 / 1512 * 50vw);
+    width: calc(1608 / 1512 * 100vw);
+  }
 }
 
 /* ---------- Products ---------- */
@@ -180,9 +190,11 @@
     font-size: var(--fs-md);
   }
 
+  /* The wave's lower edge dips in a V (y 68 → 118 of 118); hang that part below the header,
+     where it is cropped, so the cream meets the section below in a straight line. */
   .menu-header__wave {
     top: auto;
-    bottom: -1px;
+    bottom: calc(var(--wave-height) * -50 / 118 - 1px);
     height: var(--wave-height);
   }
 

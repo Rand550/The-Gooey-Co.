@@ -42,7 +42,17 @@
   width: 100%;
   top: calc(var(--wave-top) * var(--u));
   height: calc(103 * var(--u));
+  max-width: none; /* an <svg>: global.css would otherwise cap it at the stage width */
   pointer-events: none;
+}
+
+/* Laptops: the stage stops growing at 1728px wide, so the wave follows the screen instead and
+   always covers the whole bottom of the pink, edge to edge (the header crops the overflow). */
+@media (min-width: 1024px) {
+  .treats-hero__wave {
+    left: calc(50% - 50vw);
+    width: 100vw;
+  }
 }
 
 /* Laptops: the page sets left / top / width of the title block (left = its centre) */
