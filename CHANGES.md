@@ -129,3 +129,26 @@ A list of every change made to match the website to the designers' Figma file
 - "Sweet Moments" polaroids and reviews.
 - The design's placeholder text (event descriptions, dates, "7.5$" prices and the three
   "Birthday cake" packages) is kept and marked with TODO in `src/data/events.js`.
+
+## Fit to screen
+
+### Whole site
+- Every section now fits in one screen under the navbar on laptops and desktops, so
+  nothing needs scrolling to be seen in full (the Menu product grid, the cart list and the
+  footer are long lists and still scroll).
+- The design scale (`--u` in `src/styles/variables.css`) used to follow only the screen
+  width, so on a laptop with a browser toolbar each section was taller than the screen. It
+  now also shrinks on short screens: the page never looks bigger than the Figma screen
+  (1512 × 982), and each section shrinks further if it would not fit under the navbar.
+- The design height of each section is listed under "Fit to screen" in
+  `src/styles/global.css`; update the number there if a section's height changes in Figma.
+- On short screens the sections are centred and their backgrounds and waves still run edge
+  to edge.
+
+### Home hero
+- Restored the hero styles that match the Figma layout (the hero had an older stylesheet
+  that no longer matched the page, so the cookies and title were out of place).
+- Tablets and phones: tighter spacing, and the treat photos shrink on short screens so the
+  whole hero fits in one screen. Landscape tablets show the four treats in one row.
+- Tablets and phones: the wave at the bottom of the hero ends in a straight line (its
+  pointed lower edge used to leave pink corners).

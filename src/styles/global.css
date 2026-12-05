@@ -161,6 +161,64 @@ h4 {
   }
 }
 
+/* ---------- Fit to screen (laptops) ----------
+   Each section below fits in one screen under the navbar: its design scale --u becomes the
+   smaller of the page scale and (screen height − navbar) ÷ the section's height in the Figma
+   design (--fit-h, in Figma px). On short screens the section shrinks and is centred, and its
+   background still runs edge to edge. Long lists (the Menu grid, the cart) and the footer
+   just follow the page scale. If a section's design height changes, update its number here. */
+@media (min-width: 1024px) {
+  .hero { --fit-h: 981; }
+  .mystery { --fit-h: 584; }
+  .fresh { --fit-h: 799; }
+  .build { --fit-h: 1059; }
+  .reviews { --fit-h: 633; }
+  .cta { --fit-h: 687; }
+  .story-hero { --fit-h: 577; }
+  .story-about { --fit-h: 1086; }
+  .story-contact { --fit-h: 718; }
+  .menu-header { --fit-h: 433; }
+  .events-hero { --fit-h: 570; }
+  .events-upcoming { --fit-h: 897; }
+  .events-party { --fit-h: 817; }
+  .events-moments { --fit-h: 789; }
+  .cart-hero { --fit-h: 334; }
+
+  .hero,
+  .mystery,
+  .fresh,
+  .build,
+  .reviews,
+  .cta,
+  .story-hero,
+  .story-about,
+  .story-contact,
+  .menu-header,
+  .events-hero,
+  .events-upcoming,
+  .events-party,
+  .events-moments,
+  .cart-hero {
+    --u: min(var(--u-page), calc((100vh - var(--nav-height)) / var(--fit-h)));
+  }
+
+  /* Waves always run past both screen edges, even when their section is narrower than the screen */
+  .layout__main .figma-wave,
+  .layout__main .treats-hero__wave {
+    left: calc(50% - var(--wave-w, 1608) / 1512 * 50vw);
+    width: calc(var(--wave-w, 1608) / 1512 * 100vw);
+  }
+
+  .layout__main .treats-hero__wave {
+    --wave-w: 1512;
+    max-width: none; /* an <svg>, which is otherwise capped at its container's width */
+  }
+
+  .layout__main .cta__wave {
+    --wave-w: 1614;
+  }
+}
+
 /* Laptops: side margins follow the design (120px at the 1512px Figma width) */
 @media (min-width: 1024px) {
   .container {

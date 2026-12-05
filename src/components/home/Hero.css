@@ -1,312 +1,217 @@
+/*
+ * Hero — built from the Figma "FINAL WEBSITE" frame.
+ * Laptops (1024px and up): a 1512 × 981 stage (scaled with var(--u)); every layer sits at its
+ * Figma position (see Hero.jsx).
+ * Tablets and phones: the heading first, then the four treats in a 2-column grid.
+ */
 .hero {
-  /* Treats scale with the smaller of width / height so they always fit in the first screen */
-  --treat-size: clamp(200px, min(30vw, 50vh), 500px);
-
   position: relative;
   overflow: hidden;
-  /* Exactly one screen under the sticky navbar (svh = ignores mobile browser bars) */
-  height: calc(100vh - var(--nav-height));
-  height: calc(100svh - var(--nav-height));
-  min-height: 460px;
-  max-height: 960px;
-  display: grid;
-  place-items: center;
   background: var(--color-pink);
-  padding-block: var(--space-5) var(--wave-height);
 }
 
-/* ---------- Centre copy ---------- */
+.hero__circle {
+  border-radius: 50%;
+  background: var(--color-cream-deep);
+}
+
+.hero__photo .fig__img {
+  object-fit: cover;
+}
+
+/* ---------- Heading (Figma: 90px Hey Comic, 64px Poppins Bold, 20px Poppins Medium) ---------- */
 .hero__copy {
-  position: relative;
+  position: absolute;
   z-index: 2;
+  left: calc(334 * var(--u));
+  top: calc(341 * var(--u));
+  width: calc(845 * var(--u));
   text-align: center;
 }
 
 .hero__title {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: block;
+}
+
+.hero__title-script,
+.hero__title-bold {
+  display: block;
+  line-height: normal;
+  white-space: nowrap;
 }
 
 .hero__title-script {
-  font-family: var(--font-display);
-  font-weight: 1000;
-  font-size: var(--fs-hero);
-  line-height: 1.3;
-  font-style: bold;
+  font-size: calc(90 * var(--u));
+  height: calc(97 * var(--u));
 }
 
 .hero__title-bold {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: var(--fs-hero-sub);
-  line-height: 1.5;
-  font-style: bold;
+  font-size: calc(64 * var(--u));
+  height: calc(84 * var(--u));
 }
 
 .hero__tagline {
-  font-size: var(--fs-md);
+  font-size: calc(20 * var(--u));
   font-weight: 500;
+  line-height: normal;
 }
 
-/* ---------- Floating treats (desktop) ---------- */
+/* ---------- Treats ---------- */
 .hero__treats {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+  display: contents;
 }
 
-.hero__treat {
-  position: absolute;
-  width: var(--treat-size);
+.hero__treat,
+.hero__media {
+  display: contents;
 }
 
-.hero__blob {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--color-cream-deep);
-  animation: hero-float 7s ease-in-out infinite;
-}
-
-.hero__treat-image {
-  width: 95%;
-}
-
-.hero__treat--top-left {
-  top: 4%;
-  left: calc(var(--treat-size) * -0.42);
-}
-
-.hero__treat--top-right {
-  top: -2%;
-  right: calc(var(--treat-size) * -0.32);
-}
-
-.hero__treat--top-right .hero__blob {
-  animation-delay: -2s;
-}
-
-.hero__treat--bottom-left {
-  bottom: calc(var(--treat-size) * -0.28);
-  left: 3%;
-}
-
-.hero__treat--bottom-left .hero__blob {
-  animation-delay: -4s;
-}
-
-.hero__treat--bottom-right {
-  bottom: calc(var(--treat-size) * -0.36);
-  right: 10%;
-}
-
-.hero__treat--bottom-right .hero__blob {
-  animation-delay: -5.5s;
-}
-
-/* Handwritten label + little arrow pointing at the treat */
 .hero__label {
-  position: absolute;
+  z-index: 2;
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, min(0.9rem + 1vw, 3.2vh), 1.75rem);
-  line-height: 1.3;
+  font-weight: var(--fw-display);
+  font-size: calc(28 * var(--u));
+  line-height: normal;
+  text-align: center;
   color: var(--color-text);
-  white-space: nowrap;
 }
 
 .hero__label-accent {
   color: var(--color-pink-deep);
 }
 
-.hero__arrow {
-  position: absolute;
-  width: 34px;
-  height: 40px;
-  fill: none;
-  stroke: var(--color-text);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Bueno: label to the right of the cookie, arrow pointing back at it */
-.hero__treat--top-left .hero__label {
-  top: 8%;
-  left: 100%;
-  margin-left: var(--space-4);
-}
-
-.hero__treat--top-left .hero__arrow {
-  top: 110%;
-  left: -6px;
-  transform: scaleX(-1);
-}
-
-/* Lotus Brownie: label to the left */
-.hero__treat--top-right .hero__label {
-  top: 22%;
-  right: 100%;
-  margin-right: var(--space-3);
-}
-
-.hero__treat--top-right .hero__arrow {
-  top: 105%;
-  right: -8px;
-  transform: rotate(-18deg);
-}
-
-/* Chocolate Brownie: label to the right (above would collide with the Bueno cookie on short screens) */
-.hero__treat--bottom-left .hero__label {
-  top: 26%;
-  left: 100%;
-  margin-left: var(--space-3);
-}
-
-.hero__treat--bottom-left .hero__arrow {
-  top: 105%;
-  left: 0;
-  transform: scaleX(-1) rotate(-20deg);
-}
-
-/* BDAY Cookie: label above-right */
-.hero__treat--bottom-right .hero__label {
-  bottom: 100%;
-  right: -5%;
-  margin-bottom: var(--space-6);
-}
-
-.hero__treat--bottom-right .hero__arrow {
-  top: 120%;
-  left: -10px;
-  transform: scaleX(-1) rotate(-20deg);
-}
-
-/* ---------- Decorations ---------- */
-.hero__top-cookie {
-  --size: clamp(160px, min(22vw, 36vh), 360px);
-
-  top: calc(var(--size) * -0.45);
-  left: 50%;
-  width: var(--size);
-  transform: translateX(-60%) rotate(-88deg);
+.hero__arrow,
+.hero__deco {
   z-index: 1;
 }
 
-.hero__rolling-pin {
-  top: 22%;
-  left: 22%;
-  width: clamp(120px, min(15vw, 24vh), 240px);
-  transform: rotate(-19deg);
-  z-index: 1;
+/* Figma wave "Vector 4": 1608 × 118 at x −32, y 927 (it runs past both edges of the frame) */
+.hero__wave {
+  left: calc(-32 / 1512 * 100%);
+  width: calc(1608 / 1512 * 100%);
+  top: calc(927 * var(--u));
+  height: calc(118 * var(--u));
 }
 
-@keyframes hero-float {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -10px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__blob {
-    animation: none;
-  }
-}
-
-/* Medium screens: pull the treats in so labels stay on screen */
-@media (max-width: 1200px) {
-  .hero {
-    --treat-size: clamp(180px, min(26vw, 44vh), 320px);
-  }
-
-  /* Top labels sit just under their treat (beside it they would run into the heading) */
-  .hero__treat--top-left .hero__label,
-  .hero__treat--top-right .hero__label {
-    top: 100%;
-    bottom: auto;
-    margin: var(--space-1) 0 0;
-  }
-
-  .hero__treat--top-left .hero__label {
-    left: 48%;
-  }
-
-  .hero__treat--top-right .hero__label {
-    right: 36%;
-  }
-
-  .hero__treat--top-left .hero__arrow,
-  .hero__treat--top-right .hero__arrow {
-    display: none;
-  }
-
-  .hero__rolling-pin {
-    display: none;
-  }
-}
-
-/* Below 900px the treats go into a 2-column grid under the heading */
-@media (max-width: 900px) {
-  .hero {
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 1023px) {
+  .hero__stage {
+    width: auto;
     height: auto;
-    min-height: 0;
-    max-height: none;
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
-    padding-top: calc(var(--space-8) + 40px);
+    gap: var(--space-5);
+    /* Fits in one screen under the navbar: tight padding, and the treats shrink on short screens */
+    padding: var(--space-6) var(--space-4) calc(var(--space-4) + var(--wave-height));
   }
 
   .hero__copy {
-    order: 0;
-  }
-
-  .hero__treats {
-    position: relative;
-    order: 1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6) var(--space-4);
-    width: 100%;
-    max-width: 520px;
-    margin-inline: auto;
-    padding-inline: var(--space-4);
-  }
-
-  .hero__treat {
     position: static;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-2);
     width: auto;
   }
 
-  .hero__blob {
-    width: min(170px, 100%);
-    animation: none;
-  }
-
-  .hero__label {
-    position: static;
-    margin: 0 !important;
-    font-size: var(--fs-md);
+  .hero__title-script,
+  .hero__title-bold {
+    height: auto;
     white-space: normal;
-    text-align: center;
   }
 
-  .hero__arrow {
+  .hero__title-script {
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 4rem);
+    line-height: 1.15;
+  }
+
+  .hero__title-bold {
+    font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem);
+    line-height: 1.3;
+  }
+
+  .hero__tagline {
+    font-size: var(--fs-md);
+  }
+
+  .hero__treats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .hero__treat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .hero__media {
+    position: relative;
+    display: grid;
+    /* 440px = navbar + heading + labels + gaps; the two rows of treats share what is left */
+    width: min(200px, 100%, max(110px, (100vh - 440px) / 2));
+    width: min(200px, 100%, max(110px, (100svh - 440px) / 2));
+    aspect-ratio: 1;
+  }
+
+  .hero__treat .fig {
+    position: static;
+    width: auto;
+    height: auto;
+    transform: none;
+  }
+
+  .hero__treat .fig__inner {
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+
+  .hero__media > .fig {
+    grid-area: 1 / 1;
+  }
+
+  .hero__media .hero__backdrop:not(.hero__circle) {
     display: none;
   }
 
-  .hero__top-cookie {
-    width: 150px;
-    top: -70px;
+  .hero__photo .fig__img {
+    object-fit: contain;
+  }
+
+  .hero__treat--lotus-brownie .hero__photo,
+  .hero__treat--chocolate-brownie .hero__photo {
+    padding: 8%;
+    border-radius: var(--radius-md);
+    background: var(--color-cream-deep);
+    transform: rotate(-4deg);
+  }
+
+  .hero__label {
+    order: -1;
+    font-size: var(--fs-md);
+  }
+
+  .hero__deco {
+    display: none;
+  }
+
+  /* The wave's lower edge dips in a V (Figma y 68 → 118 of 118); hang that part below the
+     hero, where it is cropped, so the hero ends in a straight cream line. */
+  .hero__wave {
+    top: auto;
+    bottom: calc(var(--wave-height) * -50 / 118 - 1px);
+    height: var(--wave-height);
+  }
+}
+
+/* Landscape tablets: the four treats in one row, so the hero still fits in one screen */
+@media (min-width: 700px) and (max-width: 1023px) and (orientation: landscape) {
+  .hero__treats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 960px;
   }
 }
