@@ -232,3 +232,62 @@
     justify-self: center;
   }
 }
+
+/* ---------- Laptops: spread out and bigger ----------
+   The text block starts at the navbar's 90px margin instead of x 123 and is --grow times
+   bigger; the paper drawing is --art-grow times bigger and moves towards the right edge. The
+   section is 680 Figma px tall instead of 584 to hold the bigger text. */
+@media (min-width: 1024px) {
+  .mystery {
+    --grow: 1.2;
+    --art-grow: 1.15;
+  }
+
+  .mystery .mystery__stage {
+    height: calc(680 * var(--u));
+  }
+
+  .mystery__copy {
+    left: calc(90 * var(--u));
+    top: calc(44 * var(--u));
+    width: calc(600 * var(--grow) * var(--u));
+  }
+
+  .mystery__title {
+    font-size: calc(60 * var(--grow) * var(--u));
+    line-height: calc(67 * var(--grow) * var(--u));
+  }
+
+  .mystery__text {
+    margin-top: calc(31 * var(--grow) * var(--u));
+    font-size: calc(20 * var(--grow) * var(--u));
+  }
+
+  .mystery__question {
+    width: calc(384 * var(--grow) * var(--u));
+    margin-top: calc(22 * var(--grow) * var(--u));
+    font-size: calc(32 * var(--grow) * var(--u));
+    line-height: calc(42.5 * var(--grow) * var(--u));
+  }
+
+  .mystery__actions {
+    margin-top: calc(27 * var(--grow) * var(--u));
+  }
+
+  .mystery__actions .btn--md {
+    padding: calc(6 * var(--grow) * var(--u)) calc(48 * var(--grow) * var(--u));
+    font-size: calc(20 * var(--grow) * var(--u));
+  }
+
+  /* The drawing (paper, cookie, "?" marks, rolling pin, whisk) as one group, scaled around the
+     paper's centre (x 1097, y 270), moved 70px right and down to the middle of the taller band */
+  .mystery__visual {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transform-origin: calc(1097 * var(--u)) calc(270 * var(--u));
+    translate: calc(70 * var(--u)) calc(70 * var(--u));
+    scale: var(--art-grow);
+    pointer-events: none;
+  }
+}

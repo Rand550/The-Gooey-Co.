@@ -111,3 +111,65 @@
     gap: var(--space-7);
   }
 }
+
+/* ---------- Laptops: spread out and bigger ----------
+   The content runs to the navbar's 90px side margins instead of 120, so the three cards (which
+   scale with their width) get bigger; the title, tabs and button are --grow times bigger. The
+   band grows with its content instead of being a fixed 799 Figma px, and the wave stays 50px
+   above its bottom edge, as in the design. */
+@media (min-width: 1024px) {
+  .fresh {
+    --grow: 1.2;
+    height: auto;
+    padding-bottom: calc(40 * var(--u));
+  }
+
+  .fresh .stage-container {
+    padding-inline: calc(90 * var(--u));
+  }
+
+  .fresh .section-title--figma .section-title__heading {
+    font-size: calc(60 * var(--grow) * var(--u));
+    line-height: calc(67 * var(--grow) * var(--u));
+  }
+
+  .fresh .section-title--figma .section-title__spark {
+    top: calc(19 * var(--grow) * var(--u));
+    width: calc(23.79 * var(--grow) * var(--u));
+    height: calc(43.22 * var(--grow) * var(--u));
+  }
+
+  .fresh .section-title--figma .section-title__subtitle {
+    margin-top: calc(9 * var(--grow) * var(--u));
+    font-size: calc(20 * var(--grow) * var(--u));
+  }
+
+  .fresh__toolbar {
+    margin-top: calc(22 * var(--u));
+  }
+
+  .fresh .tabs--pill {
+    gap: calc(10 * var(--grow) * var(--u));
+  }
+
+  .fresh .tabs--pill .tabs__tab {
+    height: calc(36 * var(--grow) * var(--u));
+    padding: 0 calc(52 * var(--grow) * var(--u));
+    font-size: calc(20 * var(--grow) * var(--u));
+  }
+
+  .fresh__all.btn--md {
+    height: calc(42 * var(--grow) * var(--u));
+    padding: 0 calc(48 * var(--grow) * var(--u));
+    font-size: calc(20 * var(--grow) * var(--u));
+  }
+
+  .fresh__grid {
+    margin-top: calc(32 * var(--u));
+  }
+
+  .fresh__wave {
+    top: auto;
+    bottom: calc((799 - 749 - 118) * var(--u));
+  }
+}

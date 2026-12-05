@@ -225,3 +225,16 @@ phone layout and looked small in the middle with wide gaps at the sides.
 - The bigger treat names no longer touch the treats: each name and its arrow move towards
   the middle, into the empty pink (`--lx` / `--ax` per treat in `Hero.css`), more the bigger
   the names are.
+
+## Home sections: spread out and bigger (laptops)
+
+### Mystery Cookie of the Week
+- The text starts at the navbar's 90px margin and is 20% bigger (title, text, question and
+  button); the drawing (paper, cookie, "?" marks, rolling pin and whisk) is 15% bigger and
+  sits further right. The band is 680 Figma px tall instead of 584 to hold the bigger text.
+  Numbers: `--grow` and `--art-grow` in `MysteryCookie.css`.
+
+### Freshly Baked
+- The content runs to the navbar's 90px margins, so the three cards are a little wider and
+  bigger; the title, subtitle, tabs and "View All" are 20% bigger (`--grow` in
+  `FreshlyBaked.css`). The band grows with its content.
