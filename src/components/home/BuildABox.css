@@ -639,3 +639,96 @@
   border-radius: 25px;
   background: #b1b1b1;
 }
+
+/* ---------- Floating box bar ----------
+   Shows at the bottom of the screen while you pick treats and "Your Box" is out of view
+   (on short laptop screens and on phones, where the summary is below the tiles). */
+.build__bar {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 8px 8px 8px 24px;
+  border-radius: 40px;
+  background: var(--color-plum);
+  color: var(--color-white);
+  box-shadow: var(--shadow-lg);
+  font-weight: 600;
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.build__bar.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.build__bar-total {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: 22px;
+}
+
+.build__bar-view,
+.build__bar-add {
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 20px;
+  font: 600 15px var(--font-body);
+  cursor: pointer;
+}
+
+.build__bar-view {
+  background: transparent;
+  color: var(--color-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.build__bar-add {
+  background: var(--color-stepper-button);
+  color: var(--color-white);
+  transition: background-color var(--transition);
+}
+
+.build__bar-add:hover {
+  background: var(--color-pink-accent);
+}
+
+.build__bar-view:focus-visible,
+.build__bar-add:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .build__bar {
+    gap: 10px;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+
+  .build__bar-view {
+    display: none;
+  }
+
+  .build__bar-add {
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .build__bar {
+    transition: none;
+  }
+}

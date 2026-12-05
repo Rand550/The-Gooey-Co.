@@ -73,8 +73,8 @@
      Sections that should fit in one screen use an even smaller --u (see "Fit to screen" in
      global.css). */
   --u-w: calc(min(100vw, 1728px) / 1512);
-  --u-page: min(var(--u-w), calc(100vh / 982));
-  --u: var(--u-page);
+  --u-page: var(--u-w);
+  --u: var(--u-w);
 
   /* Layout */
   --container-max: 1280px;

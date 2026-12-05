@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { allProducts, productsByCategory } from "../../data/products.js";
 import { useCart } from "../../context/CartContext.jsx";
 import { formatPrice } from "../../utils/format.js";
@@ -105,6 +105,29 @@ export default function BuildABox() {
   const [category, setCategory] = useState("cookies");
   const [box, setBox] = useState({}); // { [productId]: quantity }
   const [message, setMessage] = useState("");
+  const sectionRef = useRef(null);
+  const summaryRef = useRef(null);
+  const [inSection, setInSection] = useState(false);
+  const [summaryVisible, setSummaryVisible] = useState(false);
+
+  // Watch whether the section is on screen and whether "Your Box" is fully visible, so the
+  // floating box bar shows only while you pick treats and the summary is out of view.
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return undefined;
+    const sectionObserver = new IntersectionObserver(([entry]) =>
+      setInSection(entry.isIntersecting),
+    );
+    const summaryObserver = new IntersectionObserver(
+      ([entry]) => setSummaryVisible(entry.intersectionRatio > 0.9),
+      { threshold: [0, 0.9, 1] },
+    );
+    sectionObserver.observe(sectionRef.current);
+    summaryObserver.observe(summaryRef.current);
+    return () => {
+      sectionObserver.disconnect();
+      summaryObserver.disconnect();
+    };
+  }, []);
 
   const count = Object.values(box).reduce((sum, qty) => sum + qty, 0);
   const remaining = MAX_ITEMS - count;
@@ -126,6 +149,8 @@ export default function BuildABox() {
     });
   };
 
+  const showBar = inSection && !summaryVisible && count > 0;
+
   const handleAddToCart = () => {
     addBox(lines);
     setBox({});
@@ -133,7 +158,7 @@ export default function BuildABox() {
   };
 
   return (
-    <section id="build-a-box" className="build">
+    <section id="build-a-box" className="build" ref={sectionRef}>
       {/* Doodles at their Figma positions (Figma y − 2487) */}
       <div
         className="stage build__decor"
@@ -215,7 +240,7 @@ export default function BuildABox() {
                 />
               </div>
 
-              <div className="build__summary">
+              <div className="build__summary" ref={summaryRef}>
                 <h3 className="build__summary-title">
                   Your Box{" "}
                   <span className="visually-hidden">
@@ -287,6 +312,38 @@ export default function BuildABox() {
             </aside>
           </div>
         </div>
+      </div>
+
+      {/* Floating box bar: your count and total stay in sight while you scroll the tiles */}
+      <div
+        className={`build__bar${showBar ? " is-visible" : ""}`}
+        aria-hidden={!showBar}
+      >
+        <span className="build__bar-count">
+          Your Box: {count} of {MAX_ITEMS}
+        </span>
+        <span className="build__bar-total">{formatPrice(total)}</span>
+        <button
+          type="button"
+          className="build__bar-view"
+          tabIndex={showBar ? 0 : -1}
+          onClick={() =>
+            summaryRef.current.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            })
+          }
+        >
+          View box
+        </button>
+        <button
+          type="button"
+          className="build__bar-add"
+          tabIndex={showBar ? 0 : -1}
+          onClick={handleAddToCart}
+        >
+          Add to Cart
+        </button>
       </div>
     </section>
   );

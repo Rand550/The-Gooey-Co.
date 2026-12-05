@@ -152,3 +152,19 @@ A list of every change made to match the website to the designers' Figma file
   whole hero fits in one screen. Landscape tablets show the four treats in one row.
 - Tablets and phones: the wave at the bottom of the hero ends in a straight line (its
   pointed lower edge used to leave pink corners).
+
+## Full width on laptops
+
+### Whole site
+- Fitting every section to the screen height made the sections narrower than the screen on
+  laptops (empty strips at the sides, and each section a different width). Sections now
+  follow the screen width again, and the page scrolls.
+
+### Home hero
+- The hero still fits in the first screen under the navbar on laptops; its pink background
+  and wave run edge to edge.
+
+### Build a Box
+- New floating bar at the bottom of the screen with your box count, the total, "View box"
+  and "Add to Cart". It shows while you pick treats and the "Your Box" panel is out of
+  view, so you never need to scroll to check the price.
