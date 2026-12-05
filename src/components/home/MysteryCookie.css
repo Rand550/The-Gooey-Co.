@@ -162,3 +162,73 @@
     width: min(360px, 80%);
   }
 }
+
+/* Tablets and narrow windows (760–1023px): much bigger text and paper, so the section fills
+   the width. The title runs across the top; the text and button sit left of the paper. */
+@media (min-width: 760px) and (max-width: 1023px) {
+  .mystery__stage {
+    grid-template-columns: 1.1fr 1fr;
+    grid-template-areas:
+      'title title'
+      'text visual'
+      'question visual'
+      'actions visual';
+    grid-template-rows: auto auto auto 1fr;
+    align-items: start;
+    column-gap: var(--space-6);
+    row-gap: 0;
+    padding-inline: var(--space-5);
+  }
+
+  .mystery__copy {
+    display: contents;
+  }
+
+  .mystery__title {
+    grid-area: title;
+    font-size: clamp(3.5rem, 7.4vw, 4.5rem);
+    line-height: 1.15;
+  }
+
+  .mystery__text {
+    grid-area: text;
+    margin-top: var(--space-5);
+    font-size: clamp(1.25rem, 2.45vw, 1.5rem);
+  }
+
+  .mystery__question {
+    grid-area: question;
+    max-width: 520px;
+    font-size: clamp(1.75rem, 3.6vw, 2.25rem);
+  }
+
+  .mystery__actions {
+    grid-area: actions;
+  }
+
+  .mystery__actions .btn--md {
+    padding: 10px 56px;
+    font-size: clamp(1.25rem, 2.3vw, 1.5rem);
+  }
+
+  .mystery__visual {
+    grid-area: visual;
+    align-self: center;
+    width: 100%;
+    margin-top: var(--space-5);
+  }
+}
+
+/* Narrow tablets: title, text, then the paper */
+@media (min-width: 760px) and (max-width: 860px) {
+  .mystery__stage {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'title' 'text' 'question' 'actions' 'visual';
+    grid-template-rows: none;
+  }
+
+  .mystery__visual {
+    width: min(460px, 80%);
+    justify-self: center;
+  }
+}

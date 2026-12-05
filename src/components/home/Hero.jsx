@@ -103,10 +103,10 @@ export default function Hero() {
           <FigImage src="/images/cookies/lotus.webp" />
         </Fig>
 
-        <Fig className="hero__deco" x={322} y={231} w={248.123} h={144.204} iw={238.307} ih={70.09} rotate={-19.1}>
+        <Fig className="hero__deco hero__pin" x={322} y={231} w={248.123} h={144.204} iw={238.307} ih={70.09} rotate={-19.1}>
           <FigImage src="/images/decor/rolling-pin-hero.svg" fit="fill" />
         </Fig>
-        <Fig className="hero__deco" x={973.88} y={448.75} w={210.5} h={217.1} iw={167.146} ih={176.672} rotate={16.48}>
+        <Fig className="hero__deco hero__whisk" x={973.88} y={448.75} w={210.5} h={217.1} iw={167.146} ih={176.672} rotate={16.48}>
           <FigImage src="/images/decor/whisk-hero.svg" fit="fill" />
         </Fig>
 

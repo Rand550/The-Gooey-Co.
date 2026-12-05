@@ -177,3 +177,51 @@ A list of every change made to match the website to the designers' Figma file
   `svg { max-width: 100% }` rule was squeezing it).
 - Menu on tablets and phones: the wave's pointed lower edge is cropped, so the cream meets
   the products in a straight line instead of leaving pink corners.
+
+## Tablets and narrow windows (760–1023px wide)
+
+A browser window snapped to half of a 1920px screen is about 958px wide, which used to get the
+phone layout and looked small in the middle with wide gaps at the sides.
+
+### Hero
+- Uses the Figma layout (as on laptops) from 760px wide instead of 1024px, so the treats are
+  spread around the heading and run off the edges.
+- The heading is 35% bigger than the scaled design and the labels 25% bigger (on one line).
+  To make room, the treats sit 90 Figma px further out, the rolling pin moves up and the whisk
+  moves down and right (`--big` and `--spread` in `Hero.css`).
+- Still fits in the first screen.
+
+### Mystery Cookie of the Week
+- Much bigger title (across the top), text, question and button, and a bigger paper
+  drawing beside the text. Below 860px the paper goes under the text.
+
+## Hero on wide, short windows
+
+- The hero fits the first screen, so on a wide but short window (for example 1496 × 609, a
+  laptop browser with toolbars) it used to shrink to about half the window's width, with
+  empty pink on both sides. Now the treats move out to the window edges, the rolling pin and
+  whisk move with them, and the heading grows to fill the middle: 1.3× on windows wider than
+  8:5, 1.6× wider than 2:1, 1.8× wider than 12:5. Labels grow a little too.
+- The same mechanism drives the tablet layout (760–1023px) from the previous change; all the
+  numbers are at the end of `src/components/home/Hero.css`.
+
+## Navbar (laptops)
+
+- Bigger logo (108 → 132 Figma px), links (20 → 24px) and "View Cart" button (195 × 42 →
+  215 × 50, 24px text). The bar is 140 Figma px tall instead of 123 to hold the bigger logo
+  (`--nav-height` in `variables.css`; the hero's fit-to-screen uses it, so it still fits).
+- More space between the links (48 → 56px); "Events" to "View Cart" is 72px instead of 91px.
+- The logo sits at the far left and the links and "View Cart" at the far right of the window
+  (90 Figma px margins instead of the page's 120).
+- The shop name "The Gooey & Co." is written beside the logo in the navbar (Fredoka Bold,
+  as in the footer). Hidden on tablets (761–1023px), where the links fill the bar.
+
+## Hero: bigger labels and whisk
+
+- The treat names are bigger (1.45× on laptops, 1.75× on wide windows, 2× on very wide ones,
+  1.4× on tablets). They grow upwards so they don't cover their arrows.
+- The whisk-and-bowl doodle is 1.5× bigger (1.2× on tablets) and sits a little further right.
+- Numbers: `--label-big`, `--whisk-scale` and `--whisk-dx` at the end of `Hero.css`.
+- The bigger treat names no longer touch the treats: each name and its arrow move towards
+  the middle, into the empty pink (`--lx` / `--ax` per treat in `Hero.css`), more the bigger
+  the names are.

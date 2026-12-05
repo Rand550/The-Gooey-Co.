@@ -27,6 +27,7 @@
 
 .navbar__link {
   position: relative;
+  white-space: nowrap;
   padding-block: var(--space-1);
   font-size: var(--fs-md);
   font-weight: 600;
@@ -135,29 +136,43 @@
   }
 }
 
-/* Laptops: exact Figma navbar — 123px tall, 108px logo at x 120, links 48px apart starting at
-   x 686, "View Cart" 195 × 42 ending 120px from the right edge. */
+/* Laptops: the Figma navbar (123px tall, 108px logo, 20px links 48px apart, 195 × 42
+   "View Cart", 120px side margins), made bigger to read better: 140px tall (--nav-height in
+   variables.css), 132px logo, 24px links 56px apart, 50px-tall button. */
 @media (min-width: 1024px) {
   .navbar__inner {
-    min-height: calc(123 * var(--u));
+    min-height: var(--nav-height);
+  }
+
+  /* The logo sits near the left edge and the links near the right edge of the window (90 Figma
+     px margins instead of the page's 120), with the whole width between them */
+  .navbar .container {
+    max-width: none;
+    padding-inline: calc(90 * var(--u));
+  }
+
+  /* Shop name beside the logo */
+  .navbar .logo__name {
+    margin-left: calc(14 * var(--u));
+    font-size: calc(30 * var(--u));
   }
 
   .navbar .logo__image {
-    width: calc(108 * var(--u));
-    height: calc(108 * var(--u));
+    width: calc(132 * var(--u));
+    height: calc(132 * var(--u));
   }
 
   .navbar__menu {
-    gap: calc(91 * var(--u));
+    gap: calc(72 * var(--u));
   }
 
   .navbar__links {
-    gap: calc(48 * var(--u));
+    gap: calc(56 * var(--u));
   }
 
   .navbar__link {
     padding-block: 0;
-    font-size: calc(20 * var(--u));
+    font-size: calc(24 * var(--u));
     line-height: 1.5;
   }
 
@@ -166,9 +181,9 @@
   }
 
   .navbar__cart.btn--md {
-    min-width: calc(195 * var(--u));
-    height: calc(42 * var(--u));
+    min-width: calc(215 * var(--u));
+    height: calc(50 * var(--u));
     padding: 0 calc(48 * var(--u));
-    font-size: calc(20 * var(--u));
+    font-size: calc(24 * var(--u));
   }
 }

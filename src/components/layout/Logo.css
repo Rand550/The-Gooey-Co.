@@ -11,6 +11,31 @@
   border-radius: 40px;
 }
 
+/* Shop name beside the picture (navbar): the footer's Fredoka Bold */
+.logo__name {
+  margin-left: var(--space-3);
+  font-family: var(--font-footer);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* Tablets: the links and button fill the bar, so the name only shows on laptops and phones */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .logo__name {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .logo__name {
+    margin-left: var(--space-2);
+    font-size: 1.125rem;
+  }
+}
+
 .logo__text {
   font-family: var(--font-footer);
   font-weight: 700;

@@ -19,7 +19,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar__inner">
-        <Logo />
+        <Logo showName />
 
         <button
           type="button"

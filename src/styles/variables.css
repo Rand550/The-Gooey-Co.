@@ -85,7 +85,7 @@
    so text never gets too small to read. */
 @media (min-width: 1024px) {
   :root {
-    --nav-height: calc(123 * var(--u-page)); /* the Figma navbar, see Navbar.css */
+    --nav-height: calc(140 * var(--u-page)); /* navbar height (Figma: 123), see Navbar.css */
     --fs-sm: max(0.875rem, calc(16 * var(--u)));
     --fs-md: max(1rem, calc(20 * var(--u)));
     --fs-lg: max(1.125rem, calc(24 * var(--u)));
