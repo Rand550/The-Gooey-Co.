@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar.jsx';
 import Footer from './Footer.jsx';
+import CartDrawer from './CartDrawer.jsx';
 import './Layout.css';
 
 /** Scrolls to the top on page change, or to the element named in the #hash (e.g. /#build-a-box). */
@@ -33,6 +34,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <CartDrawer />
     </>
   );
 }

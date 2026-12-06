@@ -1,0 +1,377 @@
+/*
+ * Cart sidebar — from the Figma "Cart sidebar" (cream, rounded on the left, shadow
+ * −12 0 40 rgba(61, 38, 43, 0.2)), drawn at about 82% of the design size: 380px wide.
+ * Slides in from the right over a dimmed page.
+ */
+.cart-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 100; /* above the navbar (50) and the Build a Box bar */
+  visibility: hidden;
+  transition: visibility 0s linear 0.3s;
+}
+
+.cart-drawer.is-open {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.cart-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(62, 39, 44, 0.35);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cart-drawer.is-open .cart-drawer__backdrop {
+  opacity: 1;
+}
+
+.cart-drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, 100vw);
+  height: 100vh;
+  height: 100dvh;
+  border-radius: 32px 0 0 32px;
+  background: var(--color-cream);
+  box-shadow: -12px 0 40px rgba(61, 38, 43, 0.2);
+  color: var(--color-text);
+  translate: 100% 0;
+  transition: translate 0.3s ease;
+}
+
+.cart-drawer.is-open .cart-drawer__panel {
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-drawer,
+  .cart-drawer__backdrop,
+  .cart-drawer__panel {
+    transition: none;
+  }
+}
+
+/* ---------- Header: trash, title, close; dashed line under it ---------- */
+.cart-drawer__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 84px;
+  padding: 0 20px;
+  border-bottom: 2px dashed rgba(202, 91, 125, 0.35);
+}
+
+.cart-drawer__round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-stepper);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cart-drawer__round svg {
+  width: 18px;
+  height: 20px;
+}
+
+.cart-drawer__close svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cart-drawer__round:hover:not(:disabled) {
+  background: var(--color-stepper-button);
+}
+
+.cart-drawer__round:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cart-drawer__round:focus-visible,
+.cart-item__qty button:focus-visible,
+.cart-drawer__order:focus-visible {
+  outline: 2px solid var(--color-plum);
+  outline-offset: 2px;
+}
+
+.cart-drawer__title {
+  font-family: var(--font-footer);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 34px;
+}
+
+/* ---------- Items: one under the other, 22px apart; the list scrolls when it is long.
+   Each row is as tall as its text (never squeezed), so long names and box contents push
+   the next item down instead of running into it. ---------- */
+.cart-drawer__items {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
+  overscroll-behavior: contain;
+}
+
+.cart-item {
+  display: grid;
+  flex: none;
+  grid-template-columns: 68px minmax(0, 1fr) auto;
+  column-gap: 14px;
+  align-items: start;
+}
+
+.cart-item__media {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--color-pink);
+}
+
+.cart-item__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cart-item__info {
+  padding-top: 8px;
+}
+
+.cart-item__name {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.cart-item__category {
+  margin-top: 2px;
+  font-weight: 500;
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(62, 39, 44, 0.6);
+}
+
+.cart-item__contents {
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(62, 39, 44, 0.75);
+}
+
+.cart-item__side {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+/* Quantity pill; − and + in deep pink, the number in brown */
+.cart-item__qty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100px;
+  height: 34px;
+  padding: 0 3px;
+  border-radius: 17px;
+  background: var(--color-stepper);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.cart-item__qty button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-pink-deep);
+  font: 600 17px / 1 var(--font-body);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cart-item__qty button:hover:not(:disabled) {
+  background: var(--color-stepper-button);
+}
+
+.cart-item__qty button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cart-item__price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Small round delete button left of the price */
+.cart-item__remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-pink-deep);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cart-item__remove svg {
+  width: 15px;
+  height: 16px;
+}
+
+.cart-item__remove:hover {
+  background: var(--color-stepper);
+  color: var(--color-text);
+}
+
+.cart-item__remove:focus-visible {
+  outline: 2px solid var(--color-plum);
+  outline-offset: 2px;
+}
+
+.cart-item__price {
+  font-family: var(--font-footer);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+/* ---------- Empty cart ---------- */
+.cart-drawer__empty {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.cart-drawer__empty-title {
+  font-family: var(--font-footer);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.cart-drawer__empty-text {
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: rgba(62, 39, 44, 0.75);
+}
+
+/* ---------- Total and order button ---------- */
+.cart-drawer__foot {
+  flex: none;
+  padding: 16px 20px 20px;
+  border-top: 2px dashed rgba(202, 91, 125, 0.35);
+}
+
+.cart-drawer__total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.cart-drawer__total-price {
+  font-family: var(--font-footer);
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.cart-drawer__order {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  margin-top: 14px;
+  border-radius: 24px;
+  background: var(--color-plum);
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.cart-drawer__order svg {
+  width: 21px;
+  height: 21px;
+}
+
+.cart-drawer__order:hover {
+  background: var(--color-plum-dark);
+}
+
+.cart-drawer__order.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cart-drawer__note {
+  margin-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-align: center;
+  color: rgba(62, 39, 44, 0.6);
+}
+
+/* Phones: the sidebar fills the screen width; slightly smaller corners */
+@media (max-width: 480px) {
+  .cart-drawer__panel {
+    border-radius: 24px 0 0 24px;
+  }
+
+  .cart-drawer__head,
+  .cart-drawer__items,
+  .cart-drawer__foot {
+    padding-inline: 16px;
+  }
+
+  .cart-item {
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+
+  .cart-item__media {
+    width: 60px;
+    height: 60px;
+  }
+}

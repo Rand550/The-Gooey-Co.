@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState } from 'react';
 
 const STORAGE_KEY = 'gooey-cart';
 const CartContext = createContext(null);
@@ -56,6 +56,7 @@ function productLine(product, quantity) {
     key: product.id,
     type: 'product',
     name: product.name,
+    category: product.category,
     price: product.price,
     image: product.image,
     quantity,
@@ -64,6 +65,10 @@ function productLine(product, quantity) {
 
 export function CartProvider({ children }) {
   const [lines, dispatch] = useReducer(cartReducer, undefined, loadCart);
+  // The cart sidebar (CartDrawer) is open or closed
+  const [isOpen, setIsOpen] = useState(false);
+  const openCart = useCallback(() => setIsOpen(true), []);
+  const closeCart = useCallback(() => setIsOpen(false), []);
 
   useEffect(() => {
     saveCart(lines);
@@ -143,8 +148,11 @@ export function CartProvider({ children }) {
       setQuantity,
       remove,
       clear,
+      isOpen,
+      openCart,
+      closeCart,
     };
-  }, [lines, addProduct, addBox, setProductQuantity, getQuantity, setQuantity, remove, clear]);
+  }, [lines, addProduct, addBox, setProductQuantity, getQuantity, setQuantity, remove, clear, isOpen, openCart, closeCart]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

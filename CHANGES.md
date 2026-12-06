@@ -353,3 +353,22 @@ looked too big. Sizes were reworked at 100% zoom.
   date pill and price / Book row. On laptops the three cards fill the row 30 Figma px apart;
   the band is 108 Figma px shorter than the design. Tablets and phones get the same card shape.
 - Sweet Moments: the rolling pin and cookie doodles on the photos are 1.5 × bigger (laptops).
+
+## Cart sidebar (replaces the cart page)
+
+- The cart is now a sidebar (`src/components/layout/CartDrawer.jsx` / `.css`, from the Figma
+  "Cart sidebar": 460px wide, cream, rounded on the left, soft shadow) that slides in from the
+  right over a dimmed page. The old Cart page (`src/pages/Cart.jsx` / `.css`) is removed.
+- Opened by "View Cart" in the navbar, "Cart" in the footer, or an old `/cart` link (which goes
+  to the homepage with the sidebar open). Closed by the × button, Escape or a click on the
+  dimmed page; keyboard focus stays inside while it is open and returns to "View Cart" after.
+- Header: trash button (clears the cart), "Your Cart", close button. Each item: photo on a pink
+  square, name, category (COOKIE / BROWNIE / BOX, plus the contents of a Build-a-Box), a pink
+  − n + pill (− at 1 removes the item) and the line price. Each row is as tall as its text, so
+  long names and box contents push the next item down instead of overlapping it. Bottom: the
+  total and "Order on WhatsApp" (sends the order with the total), with "We’ll confirm your
+  order on WhatsApp" under it. No delivery line or fee (orders may be picked up). An empty
+  cart shows a "Shop the Goodies" button to the Menu.
+- Sizes: about 82% of the Figma design (380px wide instead of 460, smaller text, photos,
+  buttons and quantity pills).
+- Each cart item has a small pink trash button left of its price that removes it.

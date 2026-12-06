@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useCart } from '../../context/CartContext.jsx';
 import { contact } from '../../data/site.js';
 import './Footer.css';
 
@@ -8,7 +9,6 @@ const quickLinks = [
   { label: 'Menu', to: '/menu' },
   { label: 'Build Your Box', to: '/#build-a-box' },
   { label: 'About Us', to: '/our-story' },
-  { label: 'Cart', to: '/cart' },
 ];
 
 function FooterLogo() {
@@ -27,6 +27,7 @@ function FooterLogo() {
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const { openCart } = useCart();
 
   return (
     <footer className="footer">
@@ -52,6 +53,11 @@ export default function Footer() {
                   <Link to={link.to}>{link.label}</Link>
                 </li>
               ))}
+              <li>
+                <button type="button" className="footer__link-button" onClick={openCart} aria-haspopup="dialog">
+                  Cart
+                </button>
+              </li>
             </ul>
           </nav>
 

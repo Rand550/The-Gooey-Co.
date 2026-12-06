@@ -7,7 +7,7 @@ import Button from '../ui/Button.jsx';
 import './Navbar.css';
 
 export default function Navbar() {
-  const { count } = useCart();
+  const { count, openCart, isOpen } = useCart();
   const [open, setOpen] = useState(false);
   const location = useLocation();
 
@@ -48,7 +48,16 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <Button to="/cart" className="navbar__cart" aria-label={`View cart, ${count} items`}>
+          <Button
+            className="navbar__cart"
+            onClick={() => {
+              setOpen(false);
+              openCart();
+            }}
+            aria-label={`View cart, ${count} items`}
+            aria-haspopup="dialog"
+            aria-expanded={isOpen}
+          >
             View Cart
             {count > 0 && (
               <span className="navbar__count" aria-hidden="true">
