@@ -40,24 +40,52 @@ export const events = [
 ];
 
 // "Host a Cookie Party" packages.
-// TODO: the design shows "Birthday cake" with the same details on all three — replace with the real packages.
+// TODO: these descriptions are suggestions (the design repeated "Birthday cake" three times) —
+// check the guest numbers and what's included with the shop before launch.
 export const partyPackages = [
   {
     id: 'package-party',
-    title: 'Birthday cake',
-    details: '8-15 guests , Custom sprinkle & frosting session',
+    title: 'Birthday Bash',
+    details: '8–15 guests · Decorate your own cookies at a sprinkle & frosting bar',
     icon: '/images/events/icon-party-hat.webp',
   },
   {
     id: 'package-chef',
-    title: 'Birthday cake',
-    details: '8-15 guests , Custom sprinkle & frosting session',
+    title: 'Little Chefs Class',
+    details: '6–12 kids · Mix, scoop and bake with our team, chef hats to keep',
     icon: '/images/events/icon-chef-hat.webp',
   },
   {
     id: 'package-friends',
-    title: 'Birthday cake',
-    details: '8-15 guests , Custom sprinkle & frosting session',
+    title: 'Friends Get-Together',
+    details: '4–10 guests · Cookie tasting, stuffing station and a box each to take home',
     icon: '/images/events/icon-friends.webp',
+  },
+];
+
+// Sweet Moments reviews (Events page), about workshops and parties.
+// TODO: sample text written for the mock-up, not real customers — replace with real reviews
+// (and real names) before the site goes live.
+export const eventReviews = [
+  {
+    id: 'nour',
+    rating: 5,
+    quote: 'My daughter’s birthday party was a hit. The kids decorated their own cookies and still talk about it!',
+    name: 'Nour A.',
+    detail: 'Booked: Birthday Bash',
+  },
+  {
+    id: 'karim',
+    rating: 5,
+    quote: 'Small group, lots of tips, and we went home with a box of stuffed cookies we baked ourselves.',
+    name: 'Karim D.',
+    detail: 'Joined: Stuffed Cookie Workshop',
+  },
+  {
+    id: 'yara',
+    rating: 5,
+    quote: 'Everything was set up when we arrived and the team was so lovely. Perfect girls’ afternoon.',
+    name: 'Yara M.',
+    detail: 'Booked: Friends Get-Together',
   },
 ];

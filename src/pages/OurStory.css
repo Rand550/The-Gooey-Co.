@@ -121,7 +121,7 @@
 /* ---------- Cream band: Get in Touch ---------- */
 .story-contact {
   position: relative;
-  background: var(--color-cream-deep);
+  background: var(--color-pink);
 }
 
 /* Form card 761 × 491, cream with a 1px plum border */
@@ -211,7 +211,7 @@
 /* Pink contact card 480 × 490 */
 .contact-card {
   border-radius: calc(39 * var(--u));
-  background: var(--color-pink);
+  background: var(--color-cream);
 }
 
 .contact-card__list {
@@ -266,6 +266,71 @@ a.contact-card__value:hover {
 @media (min-width: 1024px) {
   .lines__line {
     display: block;
+  }
+
+  /* Who Are We: paragraphs 17px instead of the design's 20. The design's hand-made line
+     breaks are dropped (they were set for 20px), the second paragraph and the button move up
+     to keep the design's spacing. The .story-about prefix lets these win over the Figma
+     positions further down. */
+  .story-about .story-who__text {
+    font-size: calc(17 * var(--u));
+    width: calc(600 * var(--u));
+  }
+
+  .story-about .story-who__text .lines__line {
+    display: inline;
+  }
+
+  .story-about .story-who__text--2 {
+    top: calc(240 * var(--u));
+  }
+
+  .story-about .story-who__button {
+    top: calc(372 * var(--u));
+  }
+
+  /* Rolling pin and whisk 80% of the design size, each around its own centre */
+  .story-who__pin,
+  .story-who__whisk {
+    scale: 0.8;
+  }
+
+  /* What Makes Us Gooey: the whole block (title, subtitle, cards) 85% of the design size,
+     shrinking towards its top left corner (x 122, y 534), so the band is 71 Figma px shorter.
+     The card row is widened by 1 / 0.85 so after shrinking it still ends at the right margin. */
+  .story-values {
+    scale: 0.85;
+    transform-origin: calc(122 * var(--u)) calc(534 * var(--u));
+  }
+
+  .story-about .story-values__list {
+    width: calc(1271 / 0.85 * var(--u));
+  }
+
+  .story-about__stage {
+    height: calc(1015 * var(--u));
+  }
+
+  /* Get in Touch: the whole block 85% of the design size, shrinking towards its left edge
+     (x 103) so the title stays in line with the others; the band shrinks with it. The form is
+     widened (and the details card moved right) so after shrinking the cards still reach the
+     right margin (x 1377). */
+  .story-contact__stage {
+    scale: 0.85;
+    transform-origin: calc(103 * var(--u)) 0;
+    margin-bottom: calc(-718 * 0.15 * var(--u));
+  }
+
+  .story-contact .contact-form {
+    width: calc(986 * var(--u));
+  }
+
+  .story-contact .contact-form__fields {
+    grid-template-columns: calc(441 * var(--u)) calc(441 * var(--u));
+  }
+
+  .story-contact .contact-card {
+    left: calc(1122 * var(--u));
   }
 
 

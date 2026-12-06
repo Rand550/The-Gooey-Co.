@@ -299,3 +299,57 @@ looked too big. Sizes were reworked at 100% zoom.
   stays on two lines; "Shop the Goodies" now sits centred under the text instead of at a
   fixed spot; the two sparks moved with the title. The whisk and bowl are 75% of the design
   size, shrinking towards the top left.
+
+## Our Story (laptops)
+
+- Who Are We: the paragraphs are 17px instead of 20 and wrap on their own (the design's
+  hand-made line breaks were set for 20px); the second paragraph and "Explore the Menu" move
+  up to keep the spacing.
+- What Makes Us Gooey: title, subtitle and cards are 85% of the design size; the cards still
+  run from the left margin to the right one. The lavender band is 71 Figma px shorter.
+- Get in Touch: the whole block (title, form and contact card) is 85% of the design size,
+  still lined up with the other titles on the left and reaching the right margin. The band
+  is white instead of cream and shrinks with its content.
+- Who Are We: the rolling pin and the whisk-and-bowl are 80% of the design size.
+- Get in Touch: the band is pink (was white); the "Send us a message" form and the contact
+  details card are both cream (the card was pink).
+
+## Menu (laptops)
+
+- Smaller cards: four a row instead of three, from the title's left edge to the search box's
+  right edge.
+- Every menu card works like the homepage cards: the picker starts at 0, and once it is 1 or
+  more an "Add to Cart" button appears that adds that many to the cart (it used to change
+  the cart directly, with no button).
+- Trial on the first menu card only (`inlineAdd` in `Menu.jsx`): price, then the − / +
+  picker (centred between the price and the button, equal gaps on both sides), then a round
+  plum cart-icon button on the same bottom row. The button always
+  shows; it is greyed out and does nothing while the quantity is 0, and shows a tick for a
+  moment after adding. Screen readers hear "Add Bueno Cookie to cart".
+- The trial layout is now on every card (Menu and homepage Freshly Baked): price on the
+  left, the − / + picker centred between price and button, and a round cart-icon button on
+  the right that is always shown (greyed out at 0, tick after adding). This replaces the
+  wide "Add to Cart" button that appeared under the card, so cards no longer change height.
+
+## Events (laptops)
+
+- Upcoming Events: title 62px (was 72.6); the three event cards are 345 Figma px wide
+  instead of 409 (everything inside shrinks with them), spread from the left margin to the
+  right one. The band is 110 Figma px shorter.
+- Host a Cookie Party: title, subtitle and the package / date card are 85% of the design
+  size, still from the left margin to the right one. The band is 92 Figma px shorter.
+- Choose a Package: each package has its own name and description (suggestions to check
+  with the shop, in `src/data/events.js`): Birthday Bash, Little Chefs Class, Friends
+  Get-Together.
+- Sweet Moments: title and photos are 85% of the design size (the review cards keep their
+  design size and place); the kids-decorating photo moves right so it overlaps the middle
+  photo. The band is 775 Figma px tall (design 789).
+- Sweet Moments reviews: new sample reviews about workshops and parties (`eventReviews` in
+  `src/data/events.js`, marked TODO: replace with real reviews before launch), each showing
+  what the person booked or joined. The first letter of the name sits in a pink-outlined
+  circle, as on the homepage.
+- Event cards are wider and a little shorter (480 × 565 card px instead of 409 × 616, same
+  text sizes): a slightly shorter photo, with some breathing room between the title, text,
+  date pill and price / Book row. On laptops the three cards fill the row 30 Figma px apart;
+  the band is 108 Figma px shorter than the design. Tablets and phones get the same card shape.
+- Sweet Moments: the rolling pin and cookie doodles on the photos are 1.5 × bigger (laptops).

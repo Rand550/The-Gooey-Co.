@@ -107,22 +107,36 @@
   font-size: calc(20 * var(--cu));
 }
 
-/* ---------- Homepage card (Freshly Baked) ----------
-   Once a quantity is picked, the card grows 66 card px (411 × 590) to show "Add to Cart". */
-.product-card--with-add {
-  aspect-ratio: 411 / 590;
+/* Bottom row from x 21 to 390: price on the left, 46px round cart button on the right, and the
+   stepper centred in the space between them (equal gaps on both sides, whatever the price) */
+.product-card__row {
+  position: absolute;
+  left: calc(21 * var(--cu));
+  right: calc(21 * var(--cu));
+  height: calc(46 * var(--cu));
+  display: flex;
+  align-items: center;
+}
+
+.product-card__row .product-card__stepper {
+  position: static;
+  margin-inline: auto;
+}
+
+.product-card__row .product-card__price {
+  position: static;
 }
 
 .product-card .product-card__add {
-  position: absolute;
-  left: calc(26 * var(--cu));
-  right: calc(26 * var(--cu));
-  top: calc(526 * var(--cu));
-  height: calc(44 * var(--cu));
+  flex: none;
+  width: calc(46 * var(--cu));
+  height: calc(46 * var(--cu));
   padding: 0;
-  font-size: calc(20 * var(--cu));
+  border-radius: 50%;
+  font-size: calc(24 * var(--cu));
 }
 
+/* ---------- Homepage card (Freshly Baked) ---------- */
 .product-card--home .product-card__name {
   top: calc(340 * var(--cu));
 }
@@ -133,14 +147,8 @@
   font-weight: 500;
 }
 
-.product-card--home .product-card__price {
-  left: calc(26 * var(--cu));
-  top: calc(461 * var(--cu));
-}
-
-.product-card--home .product-card__stepper {
-  left: calc(259 * var(--cu));
-  top: calc(470 * var(--cu));
+.product-card--home .product-card__row {
+  top: calc(458 * var(--cu));
 }
 
 /* ---------- Menu card ---------- */
@@ -154,12 +162,6 @@
   font-weight: 600;
 }
 
-.product-card--menu .product-card__price {
-  left: calc(21 * var(--cu));
-  top: calc(451 * var(--cu));
-}
-
-.product-card--menu .product-card__stepper {
-  left: calc(254 * var(--cu));
-  top: calc(461 * var(--cu));
+.product-card--menu .product-card__row {
+  top: calc(457 * var(--cu));
 }

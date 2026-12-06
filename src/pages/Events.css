@@ -65,13 +65,14 @@
   text-align: center;
 }
 
-/* Event card 409 × 616: photo (18, 14) 374 × 314; title y 350; text y 392; date pill (21, 482);
-   price (30, 539); Book (242, 548) 137 × 39. Sizes in card pixels (--eu). */
+/* Event card 480 × 565 (wider and shorter than the design's 409 × 616, same text sizes):
+   photo (18, 14) 444 × 290; title y 324; text y 366; date pill (25.5, 432) 429 wide;
+   price (30, 490); Book (313, 499) 137 × 39. Sizes in card pixels (--eu). */
 .event-card {
-  --eu: calc(100cqw / 409);
+  --eu: calc(100cqw / 480);
   position: relative;
   container-type: inline-size;
-  aspect-ratio: 409 / 616;
+  aspect-ratio: 480 / 565;
   text-align: center;
 }
 
@@ -92,8 +93,8 @@
 .event-card__image {
   left: calc(18 * var(--eu));
   top: calc(14 * var(--eu));
-  width: calc(374 * var(--eu));
-  height: calc(314 * var(--eu));
+  width: calc(444 * var(--eu));
+  height: calc(290 * var(--eu));
   border-radius: calc(39 * var(--eu));
   object-fit: cover;
 }
@@ -101,7 +102,7 @@
 .event-card__title {
   left: 0;
   right: 0;
-  top: calc(350 * var(--eu));
+  top: calc(324 * var(--eu));
   font-family: var(--font-body);
   font-weight: 700;
   font-size: calc(24 * var(--eu));
@@ -111,7 +112,7 @@
 .event-card__text {
   left: calc(31 * var(--eu));
   right: calc(31 * var(--eu));
-  top: calc(392 * var(--eu));
+  top: calc(366 * var(--eu));
   font-weight: 600;
   font-size: calc(15 * var(--eu));
   line-height: normal;
@@ -119,14 +120,12 @@
 
 .event-card__when {
   left: calc(25.5 * var(--eu));
-  top: calc(482 * var(--eu));
-  display: grid;
-  grid-template-columns: calc(139 * var(--eu)) calc(177 * var(--eu));
-  column-gap: calc(26 * var(--eu));
+  top: calc(432 * var(--eu));
+  display: flex;
+  justify-content: space-around;
   align-items: center;
-  width: calc(358 * var(--eu));
+  width: calc(429 * var(--eu));
   height: calc(40 * var(--eu));
-  padding-left: calc(9 * var(--eu));
   border-radius: calc(19 * var(--eu));
   background: var(--color-pink-soft);
   font-weight: 600;
@@ -136,7 +135,7 @@
 
 .event-card__price {
   left: calc(30 * var(--eu));
-  top: calc(539 * var(--eu));
+  top: calc(490 * var(--eu));
   font-family: var(--font-display);
   font-weight: var(--fw-display);
   font-size: calc(40 * var(--eu));
@@ -144,8 +143,8 @@
 }
 
 .event-card__book {
-  left: calc(242 * var(--eu));
-  top: calc(548 * var(--eu));
+  left: calc(313 * var(--eu));
+  top: calc(499 * var(--eu));
   width: calc(137.15 * var(--eu));
   height: calc(39.4 * var(--eu));
   border: 0;
@@ -409,8 +408,17 @@
 }
 
 .moment-review__avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--color-pink-deep);
+  border-radius: 50%;
   font-weight: 700;
   font-size: calc(16 * var(--u));
+  line-height: 1;
   color: var(--color-pink-deep);
 }
 
@@ -813,5 +821,116 @@
     grid-template-columns: 1fr;
     max-width: 409px;
     margin-inline: auto;
+  }
+}
+
+/* ---------- Laptops: smaller than the design ---------- */
+@media (min-width: 1024px) {
+  /* Upcoming Events: title 62px (design 72.6); the three wide, short cards fill the row from
+     the left margin to the right one, 30 Figma px apart. The band is 108 Figma px shorter and
+     the doodles at its bottom move up with it. */
+  .events-upcoming {
+    height: calc(789 * var(--u));
+  }
+
+  .events-upcoming__title .section-title__heading {
+    font-size: calc(62 * var(--u));
+    line-height: calc(70 * var(--u));
+  }
+
+  .events-upcoming__title .section-title__spark {
+    top: calc(24 * var(--u));
+  }
+
+  .events-upcoming__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: calc(30 * var(--u));
+  }
+
+  .events-upcoming__grid > * {
+    grid-column: auto !important;
+  }
+
+  .events-upcoming__decor {
+    translate: 0 calc(-108 * var(--u));
+  }
+
+  /* Host a Cookie Party: title, subtitle and card 85% of the design size, shrinking towards the
+     left margin. The card is widened by 1 / 0.85 (packages and form each 112 Figma px wider) so
+     after shrinking it still reaches the right margin. The band is 92 Figma px shorter. */
+  .events-party {
+    height: calc(725 * var(--u));
+  }
+
+  .events-party__inner {
+    scale: 0.85;
+    transform-origin: calc(120 * var(--u)) 0;
+  }
+
+  .events-party .party {
+    width: calc(1493 * var(--u));
+  }
+
+  .events-party .package {
+    width: calc(693 * var(--u));
+  }
+
+  .events-party .package__details {
+    width: calc(480 * var(--u));
+  }
+
+  .events-party .party__heading--request,
+  .events-party .party__fields,
+  .events-party .party__actions {
+    left: calc(796 * var(--u));
+  }
+
+  .events-party .party__fields {
+    grid-template-columns: calc(299.36 * var(--u)) calc(299.36 * var(--u));
+    width: calc(641 * var(--u));
+  }
+
+  /* Sweet Moments: title and photos 85% of the design size (the reviews keep theirs). The title
+     shrinks towards its top left, the photos towards the left edge. The kids-decorating photo
+     moves 70 Figma px right so it overlaps the middle photo. The band is 775 Figma px tall
+     (design 789), enough for the full-size reviews. */
+  .events-moments {
+    height: calc(775 * var(--u));
+  }
+
+  .events-moments__head {
+    position: absolute;
+    inset: 0;
+    scale: 0.85;
+    transform-origin: calc(120 * var(--u)) calc(119 * var(--u));
+  }
+
+  .events-moments__photos {
+    position: absolute;
+    inset: 0;
+    scale: 0.85;
+    transform-origin: 0 calc(230 * var(--u));
+  }
+
+  .events-moments__photos .polaroid:first-child {
+    translate: calc(70 * var(--u)) 0;
+  }
+
+  /* The reviewer's first letter sits in a see-through circle with a pink outline (as on the homepage) */
+  .moment-review__avatar {
+    width: calc(34 * var(--u));
+    height: calc(34 * var(--u));
+  }
+
+  .moment-review__person {
+    gap: calc(14 * var(--u));
+    padding-left: 0;
+  }
+}
+
+/* Sweet Moments: the rolling pin and cookie doodles on the photos are 1.5 × bigger (laptops) */
+@media (min-width: 1024px) {
+  .events-moments__photos .events-moments__doodle {
+    scale: 1.5;
   }
 }

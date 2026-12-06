@@ -149,10 +149,10 @@ export default function OurStory() {
             <Fig className="story-who__stack" x={887} y={-46} w={450} h={519}>
               <img src="/images/decor/cookie-stack.webp" alt="" className="story-who__stack-img" loading="lazy" />
             </Fig>
-            <Fig x={768} y={-46} w={328.96} h={170.27} iw={316.59} ih={89.39} rotate={-15.4}>
+            <Fig className="story-who__pin" x={768} y={-46} w={328.96} h={170.27} iw={316.59} ih={89.39} rotate={-15.4}>
               <FigImage src="/images/decor/rolling-pin-reviews.svg" fit="fill" />
             </Fig>
-            <Fig x={1210.1} y={286.9} w={264.9} h={281.8} iw={201.3} ih={228.5} rotate={-19.09}>
+            <Fig className="story-who__whisk" x={1210.1} y={286.9} w={264.9} h={281.8} iw={201.3} ih={228.5} rotate={-19.09}>
               <FigImage src="/images/decor/whisk-cta.svg" fit="fill" />
             </Fig>
           </div>

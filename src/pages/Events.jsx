@@ -4,8 +4,7 @@ import Fig, { FigImage } from '../components/ui/Fig.jsx';
 import FilterBar from '../components/ui/FilterBar.jsx';
 import SectionTitle, { Spark } from '../components/ui/SectionTitle.jsx';
 import TreatsHero from '../components/ui/TreatsHero.jsx';
-import { events, partyPackages } from '../data/events.js';
-import { testimonials } from '../data/testimonials.js';
+import { eventReviews, events, partyPackages } from '../data/events.js';
 import { formatPrice } from '../utils/format.js';
 import './Events.css';
 
@@ -16,9 +15,6 @@ const filters = [
   { id: 'workshops', label: 'Workshops', width: 123 },
   { id: 'events', label: 'Events', width: 122 },
 ];
-
-// Sweet Moments reviews, in the design's order.
-const momentReviews = ['rami', 'lea', 'maya'].map((id) => testimonials.find((review) => review.id === id));
 
 function EventCard({ event, onBook }) {
   return (
@@ -232,7 +228,7 @@ export default function Events() {
           </div>
 
           <ul className="moment-reviews">
-            {momentReviews.map((review) => (
+            {eventReviews.map((review) => (
               <li key={review.id} className="moment-review">
                 <div className="moment-review__stars" role="img" aria-label={`${review.rating} out of 5 stars`}>
                   {'★'.repeat(review.rating)}
@@ -244,7 +240,7 @@ export default function Events() {
                   </span>
                   <div>
                     <p className="moment-review__name">{review.name}</p>
-                    <p className="moment-review__favorite">Favorite: {review.favorite}</p>
+                    <p className="moment-review__favorite">{review.detail}</p>
                   </div>
                 </div>
               </li>

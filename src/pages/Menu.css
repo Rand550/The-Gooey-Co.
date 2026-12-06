@@ -90,6 +90,7 @@
 
 .menu__grid {
   display: grid;
+  align-items: start; /* a card that grows for its button doesn't stretch the others */
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-5);
   margin-top: var(--space-6);
@@ -134,26 +135,12 @@
     margin-top: calc(9 * var(--u));
   }
 
-  /* Cards 411 × 524 at x 121 / 549.95 / 984.05, rows 556 apart, from y 233 */
+  /* Smaller cards than the design (411 px, three a row): four a row, from the title's left
+     edge to the search box's right edge */
   .menu__grid {
-    grid-template-columns:
-      calc(411 * var(--u)) calc(17.95 * var(--u)) calc(411 * var(--u))
-      calc(23.1 * var(--u)) calc(411 * var(--u));
-    column-gap: 0;
-    row-gap: calc(31 * var(--u));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(31 * var(--u)) calc(28 * var(--u));
     margin: calc(30 * var(--u)) 0 0 calc(1 * var(--u));
-  }
-
-  .menu__grid > :nth-child(3n + 1) {
-    grid-column: 1;
-  }
-
-  .menu__grid > :nth-child(3n + 2) {
-    grid-column: 3;
-  }
-
-  .menu__grid > :nth-child(3n) {
-    grid-column: 5;
   }
 }
 
