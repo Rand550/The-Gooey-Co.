@@ -236,6 +236,8 @@
     --whisk-dx: 0;
     --whisk-dy: 0;
     --whisk-scale: 1.5;
+    --treat-scale: 1;
+    --copy-y: 446;
   }
 
   /* Which way each treat moves: left-hand treats to the left, right-hand ones to the right.
@@ -270,11 +272,11 @@
     --side: calc(max(0px, (100cqw - 1512 * var(--u)) / 2) + var(--spread) * var(--u));
   }
 
-  /* Centred where the design centres it (x 756, y 446), whatever its size */
+  /* Centred at x 756 and y --copy-y (the design: 446), whatever its size */
   .hero__copy {
     left: calc((756 - 845 * var(--big) / 2) * var(--u));
     width: calc(845 * var(--big) * var(--u));
-    top: calc(446 * var(--u));
+    top: calc(var(--copy-y) * var(--u));
     translate: 0 -50%;
   }
 
@@ -296,6 +298,19 @@
   .hero__treat .fig {
     translate: calc(var(--dir) * var(--side)) 0;
   }
+
+  /* Treat photos and their backdrops are --treat-scale times bigger, each around its centre */
+  .hero__treat .hero__backdrop,
+  .hero__treat .hero__photo {
+    scale: var(--treat-scale);
+    transform-origin: var(--grow-from, 50% 50%);
+  }
+
+  /* Each treat grows towards the window edge it sits against, away from the labels */
+  .hero__treat--bueno { --grow-from: 100% 100%; }
+  .hero__treat--chocolate-brownie { --grow-from: 100% 0%; }
+  .hero__treat--lotus-brownie { --grow-from: 0% 100%; }
+  .hero__treat--bday { --grow-from: 0% 0%; }
 
   /* Labels stay on one line (their box grows by 240 Figma px, 120 on each side, so they stay
      centred) and grow upwards: the extra height moves them up off their arrows. */
@@ -341,27 +356,36 @@
 }
 
 /* Laptops: the wider and shorter the window, the more room in the middle, the bigger the heading */
+@media (min-width: 1024px) {
+  .hero {
+    --treat-scale: 1.15;
+    --whisk-scale: 1.5;
+    --whisk-dx: -170;
+    --whisk-dy: 190;
+    --copy-y: 470;
+  }
+}
+
 @media (min-width: 1024px) and (min-aspect-ratio: 8/5) {
   .hero {
-    --big: 1.3;
+    --big: 1.4;
     --label-big: 1.45;
-    --whisk-dx: 40;
     --pin-dy: -110;
+    --whisk-dx: -230; /* the whisk moves half as far out as the treats, so pull it back to the middle */
   }
 }
 
 @media (min-width: 1024px) and (min-aspect-ratio: 2/1) {
   .hero {
-    --big: 1.6;
+    --big: 1.75;
     --label-big: 1.75;
-    --whisk-dx: 60;
     --pin-dy: -130;
   }
 }
 
 @media (min-width: 1024px) and (min-aspect-ratio: 12/5) {
   .hero {
-    --big: 1.8;
+    --big: 1.95;
     --label-big: 2;
   }
 }

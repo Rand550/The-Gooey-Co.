@@ -114,12 +114,13 @@
 
 /* ---------- Laptops: spread out and bigger ----------
    The content runs to the navbar's 90px side margins instead of 120, so the three cards (which
-   scale with their width) get bigger; the title, tabs and button are --grow times bigger. The
+   scale with their width) get a little bigger; the title, tabs and button are --grow times the
+   design size (1 = as designed). The
    band grows with its content instead of being a fixed 799 Figma px, and the wave stays 50px
    above its bottom edge, as in the design. */
 @media (min-width: 1024px) {
   .fresh {
-    --grow: 1.2;
+    --grow: 1;
     height: auto;
     padding-bottom: calc(40 * var(--u));
   }
@@ -164,8 +165,11 @@
     font-size: calc(20 * var(--grow) * var(--u));
   }
 
+  /* Smaller cards: wider gaps and 70 Figma px of space at each end of the row */
   .fresh__grid {
     margin-top: calc(32 * var(--u));
+    gap: calc(48 * var(--u));
+    padding-inline: calc(70 * var(--u));
   }
 
   .fresh__wave {

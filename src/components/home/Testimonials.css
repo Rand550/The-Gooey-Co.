@@ -92,9 +92,11 @@
 }
 
 @media (min-width: 1024px) {
+  /* The title sits higher (y 80 instead of 147) and the cards are --rs times the design size */
   .reviews {
-    height: calc(633 * var(--u));
-    padding-block: calc(147 * var(--u)) 0;
+    --rs: 0.88;
+    height: calc(520 * var(--u));
+    padding-block: calc(80 * var(--u)) 0;
   }
 
   .reviews .section-title--figma .section-title__subtitle {
@@ -102,44 +104,46 @@
   }
 
   .reviews__grid {
-    grid-template-columns: repeat(3, calc(405.5 * var(--u)));
-    gap: calc(27.73 * var(--u));
-    margin: calc(54.8 * var(--u)) 0 0 calc(1 * var(--u));
+    grid-template-columns: repeat(3, calc(405.5 * var(--rs) * var(--u)));
+    justify-content: center;
+    gap: calc(36 * var(--u));
+    margin: calc(44 * var(--u)) 0 0;
   }
 
   .reviews__card {
-    height: calc(247.3 * var(--u));
-    padding: calc(37 * var(--u)) calc(30 * var(--u)) calc(30 * var(--u)) calc(32 * var(--u));
+    height: calc(247.3 * var(--rs) * var(--u));
+    padding: calc(37 * var(--rs) * var(--u)) calc(30 * var(--rs) * var(--u)) calc(30 * var(--rs) * var(--u))
+      calc(32 * var(--rs) * var(--u));
     border-radius: calc(28 * var(--u));
   }
 
   .reviews__stars {
-    font-size: calc(22 * var(--u));
-    letter-spacing: calc(6 * var(--u));
+    font-size: calc(22 * var(--rs) * var(--u));
+    letter-spacing: calc(6 * var(--rs) * var(--u));
   }
 
   .reviews__quote {
-    margin-top: calc(16 * var(--u));
-    font-size: calc(20 * var(--u));
-    line-height: calc(23.5 * var(--u));
+    margin-top: calc(16 * var(--rs) * var(--u));
+    font-size: calc(20 * var(--rs) * var(--u));
+    line-height: calc(23.5 * var(--rs) * var(--u));
   }
 
   .reviews__person {
-    gap: calc(31 * var(--u));
-    padding: calc(12 * var(--u)) 0 0 calc(18 * var(--u));
+    gap: calc(31 * var(--rs) * var(--u));
+    padding: calc(12 * var(--rs) * var(--u)) 0 0 calc(18 * var(--rs) * var(--u));
   }
 
   .reviews__avatar {
-    font-size: calc(18 * var(--u));
+    font-size: calc(18 * var(--rs) * var(--u));
   }
 
   .reviews__name {
-    font-size: calc(19 * var(--u));
+    font-size: calc(19 * var(--rs) * var(--u));
   }
 
   .reviews__favorite {
-    margin-top: calc(6 * var(--u));
-    font-size: calc(17 * var(--u));
+    margin-top: calc(6 * var(--rs) * var(--u));
+    font-size: calc(17 * var(--rs) * var(--u));
   }
 }
 

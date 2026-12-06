@@ -233,8 +233,40 @@ phone layout and looked small in the middle with wide gaps at the sides.
   button); the drawing (paper, cookie, "?" marks, rolling pin and whisk) is 15% bigger and
   sits further right. The band is 680 Figma px tall instead of 584 to hold the bigger text.
   Numbers: `--grow` and `--art-grow` in `MysteryCookie.css`.
+- Pushed further: the text starts at x 60 (was 90) and is 30% bigger (was 20%); the drawing
+  is 25% bigger (was 15%) and sits 80px right (was 70px). The band is 720 Figma px tall.
+- More space between the two halves: the text starts at x 30 and wraps narrower (540 Figma
+  px × 1.3 instead of 600 × 1.3); the drawing sits 105px right, so the paper touches the
+  right edge. The band is 770 Figma px tall to hold the extra line of text.
+- Spacing taken from the newer 1440px Figma frame, sizes kept bigger: the drawing sits fully
+  on screen with the paper about 44 Figma px from the right edge (moved 53px right instead of
+  105px), and the text wraps narrower (470 × 1.3 Figma px) to leave a wide gap between them.
 
 ### Freshly Baked
 - The content runs to the navbar's 90px margins, so the three cards are a little wider and
   bigger; the title, subtitle, tabs and "View All" are 20% bigger (`--grow` in
   `FreshlyBaked.css`). The band grows with its content.
+
+## Sizes at 100% zoom (laptops)
+
+The earlier "bigger" changes were judged with the browser zoomed out, so at 100% zoom they
+looked too big. Sizes were reworked at 100% zoom.
+
+- Navbar: slimmer than the design: 96 Figma px tall (was 140; design 123), 80px logo,
+  20px shop name, 17px links 40px apart, 160 × 36 "View Cart" (`--nav-height` in
+  `variables.css`). The hero gets the freed height, so it shows bigger.
+- Hero: the heading is bigger (1.4× on 16:10 windows, 1.75× on wider ones, 1.95× on very
+  wide ones) and centred a little lower in the pink (y 470). The treats are 1.15× bigger,
+  each growing towards its window edge so they stay clear of the labels (`--treat-scale`).
+  The whisk-and-bowl is 1.5× bigger and sits in the empty pink under the heading, between
+  the brownie and the BDAY cookie (beside the heading it ran into the text and labels).
+- Mystery Cookie: text at the design size from the 90px margin; the paper drawing 88% of the
+  design size (`--art-grow`), its paper ending near the right edge; band 584 Figma px tall.
+- Freshly Baked: title and tabs at the design size; smaller cards (48 Figma px gaps and 70px
+  of space at each end of the row).
+- Build a Box: the board (tabs, tiles, box picture, "Your Box") is 82% of the design size and
+  centred; the title stays as it was. The band is 918 Figma px tall instead of 1059.
+- What Our Cookie Lovers Say: the title sits higher (y 80 instead of 147); the cards are 88%
+  of the design size (`--rs`) and centred; the band is 520 Figma px tall instead of 633, and
+  the two hands move up with it.
+- Life's Better: the cookie stack is 85% of the design size, shrinking towards its bottom.

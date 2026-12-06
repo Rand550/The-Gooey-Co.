@@ -298,7 +298,7 @@
    board pixel. Tiles are 221 × 321; the right column holds the box picture and "Your Box". */
 @media (min-width: 1024px) {
   .build {
-    height: calc(1059 * var(--u));
+    height: calc(918 * var(--u)); /* design 1059, less the smaller board */
     padding-block: calc(121 * var(--u)) 0;
   }
 
@@ -311,9 +311,9 @@
     --bu: calc(100cqw / 1270);
     position: relative;
     container-type: inline-size;
-    width: calc(1270 * var(--u));
+    width: calc(1270 * 0.82 * var(--u)); /* 82% of the design board */
     aspect-ratio: 1270 / 783;
-    margin: calc(27 * var(--u)) 0 0 calc(1 * var(--u));
+    margin: calc(27 * var(--u)) auto 0;
   }
 
   .build__board .tabs--folder {
