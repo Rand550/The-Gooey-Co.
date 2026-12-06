@@ -59,9 +59,18 @@
 }
 
 .reviews__avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--color-pink-deep);
+  border-radius: 50%;
   color: var(--color-pink-deep);
   font-weight: 700;
   font-size: 18px;
+  line-height: 1;
 }
 
 .reviews__name {
@@ -104,7 +113,8 @@
   }
 
   .reviews__grid {
-    grid-template-columns: repeat(3, calc(405.5 * var(--rs) * var(--u)));
+    /* Cards wide enough that the hands' fingertips just overlap the outer cards' edges */
+    grid-template-columns: repeat(3, calc(377 * var(--u)));
     justify-content: center;
     gap: calc(36 * var(--u));
     margin: calc(44 * var(--u)) 0 0;
@@ -115,6 +125,15 @@
     padding: calc(37 * var(--rs) * var(--u)) calc(30 * var(--rs) * var(--u)) calc(30 * var(--rs) * var(--u))
       calc(32 * var(--rs) * var(--u));
     border-radius: calc(28 * var(--u));
+  }
+
+  /* Room for the fingers: the outer cards' text starts after the hand */
+  .reviews__card:first-child {
+    padding-left: calc(56 * var(--u));
+  }
+
+  .reviews__card:last-child {
+    padding-right: calc(56 * var(--u));
   }
 
   .reviews__stars {
@@ -129,11 +148,13 @@
   }
 
   .reviews__person {
-    gap: calc(31 * var(--rs) * var(--u));
-    padding: calc(12 * var(--rs) * var(--u)) 0 0 calc(18 * var(--rs) * var(--u));
+    gap: calc(16 * var(--rs) * var(--u));
+    padding: calc(12 * var(--rs) * var(--u)) 0 0 calc(4 * var(--rs) * var(--u));
   }
 
   .reviews__avatar {
+    width: calc(38 * var(--rs) * var(--u));
+    height: calc(38 * var(--rs) * var(--u));
     font-size: calc(18 * var(--rs) * var(--u));
   }
 

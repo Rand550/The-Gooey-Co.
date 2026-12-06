@@ -12,10 +12,10 @@ export default function Testimonials() {
           <FigImage src="/images/decor/rolling-pin-reviews.svg" fit="fill" />
         </Fig>
         {/* One picture holds both hands; each box shows the left hand (the right one is mirrored) */}
-        <Fig className="reviews__hand" x={-68} y={250} w={241} h={240}>
+        <Fig className="reviews__hand" x={-30} y={250} w={241} h={240}>
           <img src="/images/decor/hands.webp" alt="" className="reviews__hand-img" draggable="false" />
         </Fig>
-        <Fig className="reviews__hand" x={1332} y={250} w={241} h={240} flipX>
+        <Fig className="reviews__hand" x={1301} y={250} w={241} h={240} flipX>
           <img src="/images/decor/hands.webp" alt="" className="reviews__hand-img" draggable="false" />
         </Fig>
       </div>

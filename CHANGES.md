@@ -288,3 +288,14 @@ looked too big. Sizes were reworked at 100% zoom.
   tall (was 918); the title is unchanged.
 - Build a Box: a rolling-pin doodle at the bottom left beside the board. Not in the
   design; hidden on tablets and phones like the other doodles.
+- What Our Cookie Lovers Say: the two hands move in (x −30 and 1301 instead of −68 and
+  1332) so their fingertips touch the outer review cards. The name's first letter sits in a
+  small see-through circle with a pink outline (the letter's colour).
+- The review cards are a little wider (377 Figma px each), so the hands' fingertips just
+  overlap the outer cards' edges, as if holding them. Those two cards have 56px of padding
+  on the hand side so the fingers don't cover their text.
+- Life's Better: the title is bigger (64px instead of 55) and its top lines up with the
+  top cookie of the stack. The text block is wider (660 Figma px, same centre) so the title
+  stays on two lines; "Shop the Goodies" now sits centred under the text instead of at a
+  fixed spot; the two sparks moved with the title. The whisk and bowl are 75% of the design
+  size, shrinking towards the top left.

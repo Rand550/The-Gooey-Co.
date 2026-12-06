@@ -80,9 +80,10 @@
   .cta__copy {
     position: absolute;
     z-index: 2;
-    left: calc(762 * var(--u));
-    top: calc(234 * var(--u));
-    width: calc(519 * var(--u));
+    /* Wider than the design (519) so the bigger title stays on two lines; same centre (x 1021.5) */
+    left: calc(691.5 * var(--u));
+    top: calc(240 * var(--u)); /* design 234; the title's top lines up with the top cookie */
+    width: calc(660 * var(--u));
   }
 
   .cta__text {
@@ -90,13 +91,23 @@
     margin-top: calc(32 * var(--u));
   }
 
+  /* Under the text, centred (the design pins it at x 899, y 511; the bigger title pushes the text down) */
   .cta__button {
-    position: absolute;
-    left: calc(137 * var(--u));
-    top: calc(277 * var(--u));
+    margin-top: calc(36 * var(--u));
   }
 
   /* The cookie stack is 85% of the design size, shrinking towards its bottom centre */
+  /* Bigger title than the design (64px instead of 55) */
+  .cta__title {
+    font-size: calc(64 * var(--u));
+  }
+
+  /* Whisk and bowl 75% of the design size, shrinking towards the top left corner */
+  .cta__whisk {
+    scale: 0.75;
+    transform-origin: 0 0;
+  }
+
   .cta__stack {
     z-index: 1;
     scale: 0.85;
@@ -105,6 +116,15 @@
 
   .cta__sparks .fig {
     z-index: 2;
+  }
+
+  /* The sparks follow the bigger title: after "Better" and before "with" */
+  .cta__sparks .fig:nth-child(1) {
+    translate: calc(35 * var(--u)) calc(12 * var(--u));
+  }
+
+  .cta__sparks .fig:nth-child(2) {
+    translate: calc(-42 * var(--u)) calc(2 * var(--u));
   }
 }
 
