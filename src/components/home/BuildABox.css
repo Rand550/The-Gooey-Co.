@@ -21,6 +21,10 @@
   z-index: 3;
 }
 
+.build__pin {
+  z-index: 3;
+}
+
 .build__inner {
   position: relative;
 }
@@ -298,7 +302,7 @@
    board pixel. Tiles are 221 × 321; the right column holds the box picture and "Your Box". */
 @media (min-width: 1024px) {
   .build {
-    height: calc(918 * var(--u)); /* design 1059, less the smaller board */
+    height: calc(840 * var(--u)); /* design 1059, less the smaller board */
     padding-block: calc(121 * var(--u)) 0;
   }
 
@@ -311,7 +315,7 @@
     --bu: calc(100cqw / 1270);
     position: relative;
     container-type: inline-size;
-    width: calc(1270 * 0.82 * var(--u)); /* 82% of the design board */
+    width: calc(1270 * 0.72 * var(--u)); /* 72% of the design board */
     aspect-ratio: 1270 / 783;
     margin: calc(27 * var(--u)) auto 0;
   }

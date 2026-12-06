@@ -31,8 +31,14 @@
   margin-bottom: var(--space-6);
 }
 
+/* Cookies / Brownies filter: the cards' 1px plum border */
+.fresh .tabs--pill .tabs__tab {
+  border: 1px solid var(--color-plum);
+}
+
 .fresh__grid {
   display: grid;
+  align-items: start; /* a card that grows for its button doesn't stretch the others */
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(var(--space-4), 2vw, var(--space-6));
 }
@@ -102,7 +108,16 @@
   }
 }
 
-/* Three cards stay in one row down to 700px (no lonely third card), then stack */
+/* Tablets and narrow windows: two rows of two cards */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .fresh__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 760px;
+    margin-inline: auto;
+  }
+}
+
+/* Phones: one card per row */
 @media (max-width: 699px) {
   .fresh__grid {
     grid-template-columns: 1fr;
@@ -165,11 +180,11 @@
     font-size: calc(20 * var(--grow) * var(--u));
   }
 
-  /* Smaller cards: wider gaps and 70 Figma px of space at each end of the row */
+  /* Four cards in a row, from the title's left edge to the "View All" button's right edge */
   .fresh__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-top: calc(32 * var(--u));
-    gap: calc(48 * var(--u));
-    padding-inline: calc(70 * var(--u));
+    gap: calc(32 * var(--u));
   }
 
   .fresh__wave {

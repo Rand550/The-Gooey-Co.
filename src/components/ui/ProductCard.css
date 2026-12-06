@@ -107,7 +107,22 @@
   font-size: calc(20 * var(--cu));
 }
 
-/* ---------- Homepage card (Freshly Baked) ---------- */
+/* ---------- Homepage card (Freshly Baked) ----------
+   Once a quantity is picked, the card grows 66 card px (411 × 590) to show "Add to Cart". */
+.product-card--with-add {
+  aspect-ratio: 411 / 590;
+}
+
+.product-card .product-card__add {
+  position: absolute;
+  left: calc(26 * var(--cu));
+  right: calc(26 * var(--cu));
+  top: calc(526 * var(--cu));
+  height: calc(44 * var(--cu));
+  padding: 0;
+  font-size: calc(20 * var(--cu));
+}
+
 .product-card--home .product-card__name {
   top: calc(340 * var(--cu));
 }

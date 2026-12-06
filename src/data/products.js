@@ -125,8 +125,11 @@ export const cookies = [
     price: 2.5,
     image: '/images/cookies/pistachio.webp',
     description: 'Gooey pistachio cream centre with roasted pistachios on top.',
-    featured: false,
-    art: { menu: { x: 55, y: -11, w: 294, h: 347, position: 'top', textY: 14 } },
+    featured: true,
+    art: {
+      home: { x: 63, y: 4, w: 280, h: 326, position: 'top' },
+      menu: { x: 55, y: -11, w: 294, h: 347, position: 'top', textY: 14 },
+    },
   },
 ];
 

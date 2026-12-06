@@ -180,6 +180,19 @@ export default function BuildABox() {
         >
           <FigImage src="/images/decor/whisk-box.svg" fit="fill" />
         </Fig>
+        {/* Rolling pin at the bottom left beside the board (not in the design) */}
+        <Fig
+          className="build__pin"
+          x={10}
+          y={620}
+          w={268}
+          h={179}
+          iw={260}
+          ih={76.5}
+          rotate={-25}
+        >
+          <FigImage src="/images/decor/rolling-pin-fresh.svg" fit="fill" />
+        </Fig>
       </div>
 
       <div className="stage-container build__inner">

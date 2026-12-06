@@ -270,3 +270,21 @@ looked too big. Sizes were reworked at 100% zoom.
   of the design size (`--rs`) and centred; the band is 520 Figma px tall instead of 633, and
   the two hands move up with it.
 - Life's Better: the cookie stack is 85% of the design size, shrinking towards its bottom.
+
+## Freshly Baked cards and filter
+
+- Smaller cards: 140 Figma px of space at each end of the row (was 70).
+- Each homepage card has a full-width "Add to Cart" button under the price. The − / +
+  picker now chooses how many to add (from 1); the button adds that many to the cart and
+  shows "Added!" for a moment. The card is 66 card px taller (411 × 590) to hold it. Menu
+  page cards are unchanged (their picker still changes the cart directly).
+- The Cookies / Brownies filter pills have the cards' 1px plum border.
+- Four cards in a row, lined up with the title on the left and "View All" on the right
+  (two rows of two on tablets). New card: Pistachio Cookie (`featured: true` and a `home`
+  photo framing in `src/data/products.js`).
+- The picker starts at 0. "Add to Cart" only appears (and the card grows to hold it) once
+  the picker is 1 or more; after adding, it says "Added!" and the picker goes back to 0.
+- Build a Box: the board is now 72% of the design size (was 82%) and the band 840 Figma px
+  tall (was 918); the title is unchanged.
+- Build a Box: a rolling-pin doodle at the bottom left beside the board. Not in the
+  design; hidden on tablets and phones like the other doodles.
