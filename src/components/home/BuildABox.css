@@ -379,64 +379,6 @@
   .build__tile:nth-child(-n + 3) { top: calc(32 * var(--bu)); }
   .build__tile:nth-child(n + 4) { top: calc(372 * var(--bu)); }
 
-  .build__tile-art {
-    position: absolute;
-    left: calc(var(--x) * var(--bu));
-    top: calc(var(--y) * var(--bu));
-    width: calc(var(--w) * var(--bu));
-    height: calc(var(--h) * var(--bu));
-  }
-
-  .build__tile-art--rotated {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .build__tile-art-inner {
-    flex: none;
-    width: calc(var(--iw) * var(--bu));
-    height: calc(var(--ih) * var(--bu));
-    transform: rotate(var(--r));
-  }
-
-  .build__tile .build__tile-image {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    aspect-ratio: auto;
-    object-fit: cover;
-  }
-
-  .build__tile-name,
-  .build__tile-price {
-    position: absolute;
-    left: 0;
-    right: 0;
-    font-size: calc(20 * var(--bu));
-    line-height: 1.22;
-    white-space: nowrap;
-  }
-
-  .build__tile-name {
-    top: calc(207 * var(--bu));
-  }
-
-  .build__tile-price {
-    top: calc(233 * var(--bu));
-  }
-
-  .build__add {
-    position: absolute;
-    left: calc(87 * var(--bu));
-    top: calc(270 * var(--bu));
-    width: calc(47 * var(--bu));
-    height: calc(38 * var(--bu));
-    margin: 0;
-    border-radius: calc(19 * var(--bu));
-    font-size: calc(24 * var(--bu));
-  }
-
   .build__side {
     display: contents;
   }
@@ -739,5 +681,159 @@
 @media (prefers-reduced-motion: reduce) {
   .build__bar {
     transition: none;
+  }
+}
+
+/* ---------- Tiles: the Figma tile (221 × 321) at every screen size ----------
+   Each tile scales the design tile to its own width: --tu is one tile pixel (on laptops this
+   equals --bu). So every tile has its photo framed the same way (per product, see tileArt in
+   BuildABox.jsx), and its name, price and "+" at the same heights, whatever the screen. */
+.build__tile {
+  container-type: inline-size;
+  --tu: calc(100cqw / 221);
+}
+
+@media (max-width: 1023px) {
+  .build__tile {
+    position: relative;
+    display: block;
+    aspect-ratio: 221 / 321;
+    padding: 0;
+  }
+}
+
+.build__tile-art {
+  position: absolute;
+  left: calc(var(--x) * var(--tu));
+  top: calc(var(--y) * var(--tu));
+  width: calc(var(--w) * var(--tu));
+  height: calc(var(--h) * var(--tu));
+}
+
+.build__tile-art--rotated {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.build__tile-art-inner {
+  flex: none;
+  width: calc(var(--iw) * var(--tu));
+  height: calc(var(--ih) * var(--tu));
+  transform: rotate(var(--r));
+}
+
+.build__tile .build__tile-image {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.build__tile .build__tile-name,
+.build__tile .build__tile-price {
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-size: max(0.75rem, calc(20 * var(--tu)));
+  line-height: 1.22;
+  white-space: nowrap;
+}
+
+.build__tile .build__tile-name {
+  top: calc(207 * var(--tu));
+}
+
+/* Just under the name (one line of text below it, at least the design's 28 tile px) */
+.build__tile .build__tile-price {
+  top: calc(207 * var(--tu) + max(28 * var(--tu), 1.22em));
+}
+
+/* "+" centred at the bottom */
+.build__tile .build__add {
+  position: absolute;
+  left: 50%;
+  top: calc(270 * var(--tu));
+  width: calc(47 * var(--tu));
+  height: calc(38 * var(--tu));
+  margin: 0;
+  translate: -50% 0;
+  border-radius: 999px;
+  font-size: calc(24 * var(--tu));
+}
+
+/* Phones and tablets: never smaller than an easy tap */
+@media (max-width: 1023px) {
+  .build__tile .build__add {
+    width: max(44px, calc(47 * var(--tu)));
+    height: max(34px, calc(38 * var(--tu)));
+    font-size: max(1.125rem, calc(24 * var(--tu)));
+  }
+}
+
+/* ---------- Box size: Box of 3 / 6 / 9 ---------- */
+/* Three equal pills in one row */
+.build__sizes {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.build__size {
+  flex: 1 1 0;
+  height: 38px;
+  padding: 0 var(--space-2);
+  white-space: nowrap;
+  border: 1px solid var(--color-plum);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-plum);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.build__size:hover:not(:disabled) {
+  background: var(--color-lavender-light);
+}
+
+.build__size.is-active {
+  background: var(--color-plum);
+  color: var(--color-white);
+}
+
+.build__size:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Laptops: the three pills sit to the right of "Your Box" */
+@media (min-width: 1024px) {
+  .build__summary .build__sizes {
+    right: calc(12 * var(--bu));
+    top: calc(10 * var(--bu));
+    gap: calc(8 * var(--bu));
+  }
+
+  /* Round pills showing just the number ("Your Box" beside them says what it is) */
+  .build__size {
+    flex: none;
+    width: calc(40 * var(--bu));
+    height: calc(40 * var(--bu));
+    padding: 0;
+    font-size: calc(18 * var(--bu));
+  }
+
+  .build__size-prefix {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .build__message {
+    font-size: max(0.75rem, calc(13 * var(--bu)));
   }
 }

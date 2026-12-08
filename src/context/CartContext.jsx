@@ -99,7 +99,7 @@ export function CartProvider({ children }) {
       line: {
         key: `box-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         type: 'box',
-        name: `Build-a-Box (${pieces} pieces)`,
+        name: `Build-a-Box: Box of ${pieces}`,
         price,
         quantity: 1,
         image: '/images/decor/box.jpg',

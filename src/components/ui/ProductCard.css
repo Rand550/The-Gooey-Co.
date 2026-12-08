@@ -136,13 +136,16 @@
   font-size: calc(24 * var(--cu));
 }
 
+/* Name, description and bottom row sit at the same height on every card, so a row of cards
+   lines up; a 3-line description still ends clear of the price row. */
+
 /* ---------- Homepage card (Freshly Baked) ---------- */
 .product-card--home .product-card__name {
-  top: calc(340 * var(--cu));
+  top: calc(328 * var(--cu));
 }
 
 .product-card--home .product-card__description {
-  top: calc(383 * var(--cu));
+  top: calc(370 * var(--cu));
   font-size: calc(16 * var(--cu));
   font-weight: 500;
 }
@@ -153,11 +156,11 @@
 
 /* ---------- Menu card ---------- */
 .product-card--menu .product-card__name {
-  top: calc((315 + var(--text-y)) * var(--cu));
+  top: calc(326 * var(--cu));
 }
 
 .product-card--menu .product-card__description {
-  top: calc((369 + var(--text-y)) * var(--cu));
+  top: calc(371 * var(--cu));
   font-size: calc(15 * var(--cu));
   font-weight: 600;
 }

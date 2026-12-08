@@ -10,7 +10,8 @@ import SectionTitle from "../ui/SectionTitle.jsx";
 import Tabs from "../ui/Tabs.jsx";
 import "./BuildABox.css";
 
-const MAX_ITEMS = 12;
+// A box holds exactly 3, 6 or 9 treats.
+const BOX_SIZES = [3, 6, 9];
 
 const tabs = [
   { id: "cookies", label: "Cookies" },
@@ -103,6 +104,7 @@ function TrashIcon() {
 export default function BuildABox() {
   const { addBox } = useCart();
   const [category, setCategory] = useState("cookies");
+  const [size, setSize] = useState(6); // how many treats the box holds
   const [box, setBox] = useState({}); // { [productId]: quantity }
   const [message, setMessage] = useState("");
   const sectionRef = useRef(null);
@@ -130,7 +132,8 @@ export default function BuildABox() {
   }, []);
 
   const count = Object.values(box).reduce((sum, qty) => sum + qty, 0);
-  const remaining = MAX_ITEMS - count;
+  const remaining = size - count;
+  const isFull = remaining === 0;
   const lines = allProducts
     .filter((product) => box[product.id] > 0)
     .map((product) => ({ product, quantity: box[product.id] }));
@@ -152,6 +155,7 @@ export default function BuildABox() {
   const showBar = inSection && !summaryVisible && count > 0;
 
   const handleAddToCart = () => {
+    if (!isFull) return;
     addBox(lines);
     setBox({});
     setMessage("Your box was added to the cart!");
@@ -257,14 +261,42 @@ export default function BuildABox() {
                 <h3 className="build__summary-title">
                   Your Box{" "}
                   <span className="visually-hidden">
-                    ({count} of {MAX_ITEMS} treats)
+                    ({count} of {size} treats)
                   </span>
                 </h3>
 
+                <div
+                  className="build__sizes"
+                  role="radiogroup"
+                  aria-label="Box size"
+                >
+                  {BOX_SIZES.map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      role="radio"
+                      aria-checked={size === option}
+                      className={`build__size${size === option ? " is-active" : ""}`}
+                      onClick={() => {
+                        setMessage("");
+                        setSize(option);
+                      }}
+                      disabled={count > option}
+                      title={
+                        count > option
+                          ? `Remove some treats to pick a box of ${option}`
+                          : undefined
+                      }
+                    >
+                      <span className="build__size-prefix">Box of </span>
+                      {option}
+                    </button>
+                  ))}
+                </div>
+
                 {lines.length === 0 ? (
                   <p className="build__empty">
-                    Your box is empty. Tap “+” on a treat to add it (up to{" "}
-                    {MAX_ITEMS}).
+                    Your box of {size} is empty. Tap “+” on a treat to add it.
                   </p>
                 ) : (
                   <ul
@@ -314,12 +346,17 @@ export default function BuildABox() {
                 <Button
                   className="build__cta"
                   onClick={handleAddToCart}
-                  disabled={count === 0}
+                  disabled={!isFull}
                 >
                   Add to Cart
                 </Button>
                 <p className="build__message" role="status">
-                  {message}
+                  {message ||
+                    (isFull
+                      ? `Your box of ${size} is full!`
+                      : count > 0
+                        ? `Add ${remaining} more to fill your box of ${size}.`
+                        : "")}
                 </p>
               </div>
             </aside>
@@ -333,7 +370,7 @@ export default function BuildABox() {
         aria-hidden={!showBar}
       >
         <span className="build__bar-count">
-          Your Box: {count} of {MAX_ITEMS}
+          Your Box: {count} of {size}
         </span>
         <span className="build__bar-total">{formatPrice(total)}</span>
         <button
@@ -354,6 +391,7 @@ export default function BuildABox() {
           className="build__bar-add"
           tabIndex={showBar ? 0 : -1}
           onClick={handleAddToCart}
+          disabled={!isFull}
         >
           Add to Cart
         </button>
