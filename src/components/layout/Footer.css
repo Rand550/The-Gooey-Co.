@@ -2,6 +2,7 @@
 .footer {
   position: relative;
   z-index: 4;
+  overflow-x: clip; /* the divider below runs the full window width */
   background: var(--color-lavender);
   color: var(--color-text);
 }
@@ -34,8 +35,10 @@
   line-height: 1.2;
 }
 
+/* Starts where the shop name starts (logo 90px + the 8px gap), not under the logo */
 .footer__tagline {
   margin-top: var(--space-2);
+  margin-left: calc(90px + var(--space-2));
   font-family: var(--font-footer);
   font-size: var(--fs-base);
   line-height: 1.5;
@@ -86,13 +89,13 @@
   opacity: 0.5;
 }
 
-/* Divider: the design uses the text colour at 25% opacity */
+/* Divider: the text colour at 25% opacity, across the whole footer from edge to edge */
 .footer__bottom::before {
   content: '';
   position: absolute;
   top: 0;
-  left: 0;
-  right: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
   height: 1.5px;
   background: var(--color-text);
   opacity: 0.5;
@@ -120,10 +123,16 @@
     display: contents;
   }
 
-  /* Logo 90 × 100 at (102, 58); name 26px at x 198 */
+  /* Logo 90 × 100 at (72, 58), 30px left of the design; name 26px at x 168.
+     --name-x: where the name starts, so the tagline lines up with it */
+  .footer__inner {
+    --brand-x: 72;
+    --name-x: calc(var(--brand-x) + 90 + 6);
+  }
+
   .footer__brand-link {
     position: absolute;
-    left: calc(102 * var(--u));
+    left: calc(var(--brand-x) * var(--u));
     top: calc(58 * var(--u));
     gap: calc(6 * var(--u));
   }
@@ -140,7 +149,7 @@
 
   .footer__tagline {
     position: absolute;
-    left: calc(97 * var(--u));
+    left: calc(var(--name-x) * var(--u));
     top: calc(162 * var(--u));
     width: calc(300 * var(--u));
     margin: 0;
@@ -162,12 +171,13 @@
     line-height: 1.6;
   }
 
+  /* Quick Links 60px left of the design */
   .footer__col--links .footer__heading {
-    left: calc(739 * var(--u));
+    left: calc(679 * var(--u));
   }
 
   .footer__col--links .footer__list {
-    left: calc(737 * var(--u));
+    left: calc(677 * var(--u));
   }
 
   .footer__col--contact .footer__heading {
@@ -178,12 +188,12 @@
     left: calc(1051.3 * var(--u));
   }
 
-  /* Divider 1200 wide at y 263 (25% text colour); copyright 14px at y 279 */
+  /* Divider at y 263 (25% text colour), edge to edge; copyright 14px at y 279, centred */
   .footer__bottom {
     position: absolute;
-    left: calc(124 * var(--u));
+    left: 0;
     top: calc(279 * var(--u));
-    width: calc(1200 * var(--u));
+    width: 100%;
     padding: 0;
     font-size: calc(14 * var(--u));
     line-height: normal;
