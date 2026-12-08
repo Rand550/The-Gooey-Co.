@@ -366,6 +366,25 @@
   line-height: normal;
 }
 
+/* The kids-decorating photo slides under the happy-kids photo next to it
+   (--tuck: how far it moves right, in Figma px; set per screen size below) */
+.events-moments__photos .polaroid:first-child {
+  z-index: 1;
+  translate: calc(var(--tuck, 0) * var(--u)) 0;
+}
+
+.events-moments__photos .polaroid:nth-child(2) {
+  z-index: 2;
+}
+
+.events-moments__photos .polaroid:nth-child(3) {
+  z-index: 3;
+}
+
+.events-moments__photos .events-moments__doodle {
+  z-index: 4;
+}
+
 .polaroid .fig__img {
   filter: drop-shadow(0 calc(4 * var(--u)) calc(8 * var(--u)) rgba(62, 39, 44, 0.08));
 }
@@ -758,8 +777,14 @@
     --u: calc(min(100vw - 2 * var(--space-5), var(--container-max)) / 1010);
   }
 
+  /* The whole group moves 55 Figma px left (half the tuck) so it stays centred */
   .events-moments__photos .fig {
+    left: calc((var(--x) - 55) * var(--u));
     top: calc((var(--y) - 230) * var(--u));
+  }
+
+  .events-moments__photos {
+    --tuck: 110;
   }
 
   .moment-reviews {
@@ -892,7 +917,7 @@
 
   /* Sweet Moments: title and photos 85% of the design size (the reviews keep theirs). The title
      shrinks towards its top left, the photos towards the left edge. The kids-decorating photo
-     moves 70 Figma px right so it overlaps the middle photo. The band is 775 Figma px tall
+     moves 150 Figma px right so it tucks under the middle photo. The band is 775 Figma px tall
      (design 789), enough for the full-size reviews. */
   .events-moments {
     height: calc(775 * var(--u));
@@ -912,8 +937,8 @@
     transform-origin: 0 calc(230 * var(--u));
   }
 
-  .events-moments__photos .polaroid:first-child {
-    translate: calc(70 * var(--u)) 0;
+  .events-moments__photos {
+    --tuck: 150;
   }
 
   /* The reviewer's first letter sits in a see-through circle with a pink outline (as on the homepage) */

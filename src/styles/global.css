@@ -39,7 +39,19 @@ input {
   color: inherit;
 }
 
-button {
+/* The pointing hand over everything that can be clicked */
+a[href],
+button:not(:disabled),
+summary,
+select,
+label[for],
+input[type='checkbox'],
+input[type='radio'],
+input[type='submit'],
+input[type='button'],
+[role='button'],
+[role='tab'],
+[role='link'] {
   cursor: pointer;
 }
 
