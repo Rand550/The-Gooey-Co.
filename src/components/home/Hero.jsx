@@ -88,9 +88,9 @@ export default function Hero() {
     <section className="hero">
       <div className="stage hero__stage" style={{ '--stage-h': 981 }}>
         {/* Lotus cookie peeking in at the top */}
-        <Fig className="hero__circle hero__deco" x={480.47} y={-339} w={512} h={501} aria-hidden="true" />
+        <Fig className="hero__circle hero__deco hero__peek" x={480.47} y={-339} w={512} h={501} aria-hidden="true" />
         <Fig
-          className="hero__deco"
+          className="hero__deco hero__peek"
           x={477}
           y={-307.13}
           w={558.06}

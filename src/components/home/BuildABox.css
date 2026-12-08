@@ -33,6 +33,11 @@
   .build__decor {
     display: none;
   }
+
+  /* Room for the pink Freshly Baked wave that hangs over the top of this band */
+  .build {
+    padding-top: calc(var(--space-6) + var(--wave-height));
+  }
 }
 
 /* Design: white panel (52px radius) with folder-style pill tabs tucked behind its top edge */

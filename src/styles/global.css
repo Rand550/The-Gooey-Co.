@@ -174,7 +174,7 @@ h4 {
    the page scale and (screen height − navbar) ÷ 981, so the whole hero shows without
    scrolling. The pink background and the wave still run edge to edge. Every other section
    follows the screen width and the page scrolls. */
-@media (min-width: 760px) {
+@media (min-width: 760px), (orientation: landscape) {
   .hero {
     --u: min(var(--u-w), calc((100vh - var(--nav-height)) / 981));
   }

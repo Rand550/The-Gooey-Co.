@@ -96,11 +96,15 @@
   transform: rotate(180deg);
 }
 
+/* The wave is turned over, so its V-shaped edge is on top: the sides of the V sit 50/118 of
+   the way down. The wave is raised by that much so the V's sides meet the pink band's bottom
+   edge and the wave reads as part of the band (the V's middle hides in the pink). Below the
+   band it still shows --wave-height of pink curve. */
 @media (max-width: 1023px) {
   .fresh__wave {
     top: auto;
     bottom: calc(-1 * var(--wave-height) + 1px);
-    height: var(--wave-height);
+    height: calc(var(--wave-height) * 118 / 68);
   }
 
   .fresh__decor {
