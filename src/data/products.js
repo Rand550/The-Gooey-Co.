@@ -1,6 +1,6 @@
 // Prices are in USD. Change a price here and it updates everywhere on the site.
 // Names and descriptions come from the Figma design.
-// TODO: in the design, Dubai Royale, Nutella Overload, The OG Gooey and Cookie Monster reuse the
+// TODO: in the design, Dubai Royale, Nutella Overload and The OG Gooey reuse the
 // Bueno / Birthday / Lotus descriptions (placeholders) — replace them with the real copy.
 // TODO: the menu design shows "7.5$" on every card as a placeholder; the prices below are used instead.
 //
@@ -83,17 +83,6 @@ export const cookies = [
       'A soft, gooey cookie topped with crunchy Lotus Biscoff biscuits and rich caramelized cookie butter.',
     featured: false,
     art: { menu: { x: 67, y: -8, w: 273, h: 342, textY: 14 } },
-  },
-  {
-    id: 'cookie-monster',
-    name: 'Cookie Monster',
-    category: 'cookies',
-    price: 2.5,
-    image: '/images/cookies/cookie-monster.webp',
-    description:
-      'A soft, chewy chocolate chip cookie topped with creamy Kinder Bueno chocolate and a drizzle of melted chocolate.',
-    featured: false,
-    art: { menu: { x: 60, y: 28, w: 307, h: 288, textY: 14 } },
   },
   // Not on the Menu design, but kept (they are in Build a Box). Their menu cards reuse the framing
   // of the cookie photos above that have the same shape.

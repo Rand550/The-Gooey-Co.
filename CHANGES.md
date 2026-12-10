@@ -394,3 +394,8 @@ looked too big. Sizes were reworked at 100% zoom.
   height that isn't a whole number of pixels let a thin line of the background show at the
   seam. Each of these now overlaps by 1px: hero → Mystery Cookie, reviews → Life's Better
   (home), the header → products (Menu), and the header → the first band (Our Story, Events).
+
+## Menu
+
+- Removed the Cookie Monster cookie (and its picture, `public/images/cookies/cookie-monster.webp`):
+  it isn't a real product.
