@@ -5,6 +5,11 @@
   background: var(--color-pink);
 }
 
+/* The band after the header overlaps it by 1px, so no pink line shows under its wave */
+.treats-hero + section {
+  margin-top: -1px;
+}
+
 .treats-hero__sticker {
   border-radius: 50%;
   background: var(--color-cream-deep);

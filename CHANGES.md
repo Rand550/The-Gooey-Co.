@@ -373,6 +373,12 @@ looked too big. Sizes were reworked at 100% zoom.
   buttons and quantity pills).
 - Each cart item has a small pink trash button left of its price that removes it.
 
+## Mystery Cookie on phones
+
+- On phones (under 760px wide) the section is a bit smaller: less space above, below and
+  between its parts, the text 17px instead of 20px, the question about 20px instead of 24px,
+  and the paper drawing at most 270px wide (70% of the screen) instead of 360px (80%).
+
 ## Build a Box on phones and tablets
 
 - When the board is one column (1000px wide or less), the order is: "Your Box" (size, list,
@@ -381,3 +387,10 @@ looked too big. Sizes were reworked at 100% zoom.
   the tabs tucked behind its top edge, as before).
 - The box picture is smaller there (at most 240px wide, 60% of the card), so the treats
   come sooner.
+
+## Thin lines between sections
+
+- Where a section's top is drawn in the colour of the section above (a wave or strip), a
+  height that isn't a whole number of pixels let a thin line of the background show at the
+  seam. Each of these now overlaps by 1px: hero → Mystery Cookie, reviews → Life's Better
+  (home), the header → products (Menu), and the header → the first band (Our Story, Events).

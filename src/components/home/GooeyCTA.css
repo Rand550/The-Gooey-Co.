@@ -46,8 +46,8 @@
 .cta::before {
   content: '';
   position: absolute;
-  inset: 0 0 auto;
-  height: calc(var(--wave-height) * 0.4);
+  inset: -1px 0 auto; /* 1px over the reviews section, so no pink line shows at the seam */
+  height: calc(var(--wave-height) * 0.4 + 1px);
   background: var(--color-cream);
 }
 
@@ -73,7 +73,7 @@
   }
 
   .cta::before {
-    height: calc(20 * var(--u));
+    height: calc(20 * var(--u) + 1px);
   }
 
   /* Text block: title (762, 234) 519 wide; text (778, 385) 488 wide; button at (899, 511) */

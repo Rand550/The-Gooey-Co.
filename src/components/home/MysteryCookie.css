@@ -5,6 +5,7 @@
 .mystery {
   position: relative;
   z-index: 1;
+  margin-top: -1px; /* overlap the hero by 1px, so no thin line shows between them */
   background: var(--color-cream);
   overflow-x: clip;
 }
@@ -160,6 +161,31 @@
 
   .mystery__visual {
     width: min(360px, 80%);
+  }
+}
+
+/* Phones: a bit smaller, with less space, smaller text and a smaller paper drawing */
+@media (max-width: 759px) {
+  .mystery__stage {
+    gap: var(--space-5);
+    padding-block: var(--space-6);
+  }
+
+  .mystery__text {
+    font-size: var(--fs-base);
+  }
+
+  .mystery__question {
+    margin-top: var(--space-4);
+    font-size: var(--fs-lg);
+  }
+
+  .mystery__actions {
+    margin-top: var(--space-4);
+  }
+
+  .mystery__visual {
+    width: min(270px, 70%);
   }
 }
 

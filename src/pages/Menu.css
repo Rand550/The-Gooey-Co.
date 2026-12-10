@@ -68,6 +68,7 @@
 .menu {
   position: relative;
   overflow: hidden;
+  margin-top: -1px; /* overlap the header by 1px, so no pink line shows under its wave */
   background: var(--color-cream-deep);
   padding-bottom: calc(80 * var(--u));
 }
