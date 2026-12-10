@@ -250,10 +250,56 @@
     grid-template-columns: 1fr;
     border-radius: var(--radius-card);
   }
+
+  /* One column: "Your Box" first, the box picture under it, then the Cookies / Brownies tabs
+     right above the treats. The white panel splits into two white cards (your box, and the
+     treats with the tabs tucked behind its top edge). */
+  .build__board {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .build__panel {
+    display: contents;
+  }
+
+  .build__side,
+  .build__tiles {
+    padding: var(--space-5);
+    background: var(--color-white);
+    border-radius: var(--radius-card);
+  }
+
+  .build__side {
+    order: 1;
+    flex-direction: column-reverse; /* summary above the picture */
+    margin-bottom: var(--space-6);
+  }
+
+  /* Smaller box picture, so the treats come sooner */
+  .build__preview {
+    min-height: 0;
+    padding: var(--space-3);
+  }
+
+  .build__box-image {
+    width: min(240px, 60%);
+  }
+
+  .build__board .tabs--folder {
+    order: 2;
+  }
+
+  .build__tiles {
+    order: 3;
+    position: relative;
+    z-index: 1;
+  }
 }
 
 @media (max-width: 600px) {
-  .build__panel {
+  .build__side,
+  .build__tiles {
     padding: var(--space-3);
     border-radius: 28px;
   }

@@ -372,3 +372,12 @@ looked too big. Sizes were reworked at 100% zoom.
 - Sizes: about 82% of the Figma design (380px wide instead of 460, smaller text, photos,
   buttons and quantity pills).
 - Each cart item has a small pink trash button left of its price that removes it.
+
+## Build a Box on phones and tablets
+
+- When the board is one column (1000px wide or less), the order is: "Your Box" (size, list,
+  total, Add to Cart), the box picture under it, then the Cookies / Brownies tabs, then the
+  treats. The white panel becomes two white cards: one for your box, one for the treats (with
+  the tabs tucked behind its top edge, as before).
+- The box picture is smaller there (at most 240px wide, 60% of the card), so the treats
+  come sooner.
