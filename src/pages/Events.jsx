@@ -124,11 +124,12 @@ export default function Events() {
         title="Workshops & Events"
         text="From cookie decorating to private baking parties, join us for sweet, hands-on experiences made for cookie lovers of all ages."
       >
-        <Fig x={292} y={87} w={177} h={151}>
-          <FigImage src="/images/decor/rolling-pin-menu.svg" fit="fill" />
+        {/* Cookie tray where the Figma rolling pin was, oven mitt where the whisk and bowl were */}
+        <Fig x={270} y={82} w={165} h={106}>
+          <FigImage src="/images/events/cookie-tray.webp" />
         </Fig>
-        <Fig x={1036.9} y={194} w={149} h={163}>
-          <FigImage src="/images/decor/whisk-menu.svg" fit="fill" />
+        <Fig x={1051} y={198} w={120} h={155}>
+          <FigImage src="/images/events/oven-mitt.webp" />
         </Fig>
         <Fig x={1042} y={154} w={39.83} h={49.22} iw={23.79} ih={43.22} rotate={-25.01}>
           <Spark className="treats-hero__spark" />
