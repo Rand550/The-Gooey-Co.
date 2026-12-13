@@ -207,10 +207,17 @@
     top: calc(760 * var(--u));
   }
 
-  /* Whisk a little lower and to the left, to make room for the oven mitt */
+  /* Cookie tray centred above the heading, whisk and bowl centred under the tagline */
+  .hero__tray {
+    left: calc(50% - 120 * var(--u));
+    top: calc(50% - 425 * var(--u));
+  }
+
+  /* A little right of centre and below the Chocolate Brownie name, so it stays clear of it */
   .hero__whisk {
-    left: calc(100% - 470 * var(--u));
-    top: calc(100% - 700 * var(--u));
+    left: calc(50% - 20 * var(--u));
+    top: calc(50% + 250 * var(--u));
+    scale: 1.1;
   }
 
   /* Oven mitt diagonally across the heading from the rolling pin: right, under the tagline */
