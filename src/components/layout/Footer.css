@@ -104,6 +104,11 @@
   .footer__grid {
     grid-template-columns: 1fr;
   }
+
+  /* One column: the tagline sits straight under the logo, on the same left edge as the links */
+  .footer__tagline {
+    margin-left: 0;
+  }
 }
 
 /* Laptops: Figma footer, 328px tall, every item at its Figma position (x from the frame's left edge). */

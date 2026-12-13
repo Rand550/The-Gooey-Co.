@@ -11,9 +11,9 @@ import './ProductCard.css';
  * The card scales as one piece: every size inside is a Figma card pixel (var(--cu)), so it keeps the
  * design's proportions at any width. `variant` picks the homepage ("home") or Menu ("menu") layout;
  * the photo is framed with the product's `art` data (see src/data/products.js).
- * Bottom row: price, a quantity stepper (from 0) and a round cart-icon "Add to Cart" button. The
+ * Bottom row: price, a quantity stepper (from 1) and a round cart-icon "Add to Cart" button. The
  * button is greyed out at 0; it adds the picked amount to the cart, shows a tick for a moment and
- * resets the stepper to 0.
+ * resets the stepper to its starting amount.
  */
 
 function CartIcon() {
@@ -57,7 +57,9 @@ function TickIcon() {
 
 export default function ProductCard({ product, variant = 'home' }) {
   const { addProduct } = useCart();
-  const [pick, setPick] = useState(0);
+  // Every card starts at 1 so "Add to Cart" works straight away
+  const startQty = 1;
+  const [pick, setPick] = useState(startQty);
   const [added, setAdded] = useState(false);
   const addedTimer = useRef();
 
@@ -69,7 +71,7 @@ export default function ProductCard({ product, variant = 'home' }) {
     window.clearTimeout(addedTimer.current);
     addedTimer.current = window.setTimeout(() => {
       setAdded(false);
-      setPick(0);
+      setPick(startQty);
     }, 1500);
   };
 
@@ -102,7 +104,13 @@ export default function ProductCard({ product, variant = 'home' }) {
       <p className="product-card__description">{description}</p>
       <div className="product-card__row">
         <span className="product-card__price">{formatPrice(product.price)}</span>
-        <QuantityStepper className="product-card__stepper" value={pick} onChange={setPick} label={product.name} />
+        <QuantityStepper
+          className="product-card__stepper"
+          value={pick}
+          onChange={setPick}
+          min={startQty}
+          label={product.name}
+        />
         <Button
           className="product-card__add"
           onClick={handleAdd}
