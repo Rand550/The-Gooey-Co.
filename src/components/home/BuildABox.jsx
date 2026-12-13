@@ -5,6 +5,7 @@ import { formatPrice } from "../../utils/format.js";
 import Button from "../ui/Button.jsx";
 import Fig, { FigImage } from "../ui/Fig.jsx";
 import ProductImage from "../ui/ProductImage.jsx";
+import SkeletonImage from "../ui/SkeletonImage.jsx";
 import QuantityStepper from "../ui/QuantityStepper.jsx";
 import SectionTitle from "../ui/SectionTitle.jsx";
 import Tabs from "../ui/Tabs.jsx";
@@ -250,7 +251,7 @@ export default function BuildABox() {
 
             <aside className="build__side" aria-label="Your box">
               <div className="build__preview">
-                <img
+                <SkeletonImage
                   src="/images/decor/gooey-box.png"
                   alt=""
                   className="build__box-image"

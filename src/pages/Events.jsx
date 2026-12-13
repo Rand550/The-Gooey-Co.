@@ -3,6 +3,7 @@ import BookingModal from '../components/events/BookingModal.jsx';
 import Fig, { FigImage } from '../components/ui/Fig.jsx';
 import FilterBar from '../components/ui/FilterBar.jsx';
 import SectionTitle, { Spark } from '../components/ui/SectionTitle.jsx';
+import SkeletonImage from '../components/ui/SkeletonImage.jsx';
 import TreatsHero from '../components/ui/TreatsHero.jsx';
 import { eventReviews, events, partyPackages } from '../data/events.js';
 import { formatPrice } from '../utils/format.js';
@@ -19,7 +20,7 @@ const filters = [
 function EventCard({ event, onBook }) {
   return (
     <article className="event-card">
-      <img src={event.image} alt="" className="event-card__image" loading="lazy" />
+      <SkeletonImage src={event.image} alt="" className="event-card__image" loading="lazy" />
       <h3 className="event-card__title">{event.title}</h3>
       <p className="event-card__text">{event.description}</p>
       <p className="event-card__when">

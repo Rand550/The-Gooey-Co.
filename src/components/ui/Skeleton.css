@@ -1,0 +1,39 @@
+/* Loading skeleton: a soft pink shimmer shown where a picture is still loading. */
+.skeleton {
+  background-color: var(--color-pink-soft);
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.75) 50%,
+    transparent 80%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  /* hides the browser's alt text / broken-image icon while loading */
+  color: transparent;
+}
+
+/* :where() keeps this weak, so an image's own rounded corners win */
+:where(.skeleton--box) {
+  border-radius: var(--radius-md);
+}
+
+.skeleton--round {
+  border-radius: 50%;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Button from '../components/ui/Button.jsx';
 import Fig, { FigImage } from '../components/ui/Fig.jsx';
+import SkeletonImage from '../components/ui/SkeletonImage.jsx';
 import TreatsHero from '../components/ui/TreatsHero.jsx';
 import { Spark } from '../components/ui/SectionTitle.jsx';
 import { contact } from '../data/site.js';
@@ -147,7 +148,7 @@ export default function OurStory() {
           <div className="story-who__visual" aria-hidden="true">
             <div className="story-who__box" />
             <Fig className="story-who__stack" x={887} y={-46} w={450} h={519}>
-              <img src="/images/decor/cookie-stack.webp" alt="" className="story-who__stack-img" loading="lazy" />
+              <SkeletonImage src="/images/decor/cookie-stack.webp" alt="" className="story-who__stack-img" loading="lazy" />
             </Fig>
             <Fig className="story-who__pin" x={768} y={-46} w={328.96} h={170.27} iw={316.59} ih={89.39} rotate={-15.4}>
               <FigImage src="/images/decor/rolling-pin-reviews.svg" fit="fill" />

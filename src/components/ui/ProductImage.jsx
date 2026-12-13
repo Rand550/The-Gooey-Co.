@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
+import SkeletonImage from './SkeletonImage.jsx';
 import './ProductImage.css';
 
-/** Product photo that falls back to a round cookie-coloured 🍪 placeholder if the file is missing. */
+/** Product photo with a round loading skeleton; falls back to a round cookie-coloured 🍪 placeholder if the file is missing. */
 export default function ProductImage({ src, alt, className = '' }) {
   const [failed, setFailed] = useState(!src);
 
@@ -18,9 +19,10 @@ export default function ProductImage({ src, alt, className = '' }) {
   }
 
   return (
-    <img
+    <SkeletonImage
       src={src}
       alt={alt}
+      shape="round"
       className={`product-image ${className}`}
       loading="lazy"
       onError={() => setFailed(true)}
