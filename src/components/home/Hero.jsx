@@ -109,6 +109,13 @@ export default function Hero() {
         <Fig className="hero__deco hero__whisk" x={973.88} y={448.75} w={210.5} h={217.1} iw={167.146} ih={176.672} rotate={16.48}>
           <FigImage src="/images/decor/whisk-hero.svg" fit="fill" />
         </Fig>
+        {/* Cookie tray to the right of the lotus cookie, oven mitt left of the whisk under the heading */}
+        <Fig className="hero__deco hero__tray" x={835} y={122} w={240} h={155}>
+          <FigImage src="/images/events/cookie-tray.webp" />
+        </Fig>
+        <Fig className="hero__deco hero__mitt" x={522} y={630} w={165} h={213}>
+          <FigImage src="/images/events/oven-mitt.webp" />
+        </Fig>
 
         <ul className="hero__treats">
           {treats.map((treat) => (

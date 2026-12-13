@@ -33,8 +33,9 @@ function MenuHeader() {
           <Fig x={350} y={21} w={177} h={151}>
             <FigImage src="/images/decor/rolling-pin-menu.svg" fit="fill" />
           </Fig>
-          <Fig x={962} y={225.8} w={149} h={163}>
-            <FigImage src="/images/decor/whisk-menu.svg" fit="fill" />
+          {/* Cookie tray where the Figma whisk and bowl were */}
+          <Fig x={980} y={258} w={150} h={97}>
+            <FigImage src="/images/events/cookie-tray.webp" />
           </Fig>
         </div>
 

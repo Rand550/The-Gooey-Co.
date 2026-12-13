@@ -207,9 +207,16 @@
     top: calc(760 * var(--u));
   }
 
+  /* Whisk a little lower and to the left, to make room for the oven mitt */
   .hero__whisk {
-    left: calc(100% - 330 * var(--u));
-    top: calc(100% - 800 * var(--u));
+    left: calc(100% - 470 * var(--u));
+    top: calc(100% - 700 * var(--u));
+  }
+
+  /* Oven mitt diagonally across the heading from the rolling pin: right, under the tagline */
+  .hero__mitt {
+    left: calc(100% - 270 * var(--u));
+    top: calc(50% + 125 * var(--u));
   }
 
   /* The wave's lower edge dips in a V (Figma y 68 → 118 of 118); hang that part below the
@@ -340,6 +347,15 @@
     translate: calc(0.5 * var(--side) + var(--whisk-dx) * var(--u)) calc(var(--whisk-dy) * var(--u));
     scale: var(--whisk-scale);
   }
+
+  /* Cookie tray (right) and oven mitt (left) move out half as far as the treats, like the pin */
+  .hero__tray {
+    translate: calc(0.5 * var(--side)) 0;
+  }
+
+  .hero__mitt {
+    translate: calc(-0.5 * var(--side)) 0;
+  }
 }
 
 /* Tablets and narrow windows (760–1023px) */
@@ -357,6 +373,11 @@
 
   .hero__tagline {
     font-size: calc(20 * var(--big) * 1.2 * var(--u));
+  }
+
+  /* Oven mitt back towards the middle, clear of the Chocolate Brownie */
+  .hero__mitt {
+    translate: calc(-0.5 * var(--side) + 80 * var(--u)) 0;
   }
 }
 
