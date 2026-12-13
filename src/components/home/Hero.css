@@ -129,12 +129,18 @@
   .hero__treat--bueno {
     --dx: 80;
     --dy: 110;
+    --lx: 60; /* its name and arrow move right and up, clear of the cookie */
+    --ly: -25;
+    --ay: -15;
     translate: calc(var(--dx) * var(--u)) calc(var(--dy) * var(--u));
   }
 
   .hero__treat--lotus-brownie {
     --dx: -60;
-    --dy: 250;
+    --dy: 130;
+    --lx: -30; /* its name and arrow sit beside the middle of the brownie's left side */
+    --ly: 200;
+    --ay: 200;
     translate: calc(100% - 1512 * var(--u) + var(--dx) * var(--u)) calc(var(--dy) * var(--u));
   }
 
@@ -142,6 +148,8 @@
     --dx: -120;
     --dy: -405;
     --lx: 130; /* its name and arrow move back onto the screen */
+    --ly: -35;
+    --ay: 25; /* arrow closer to the brownie */
     translate: calc(var(--dx) * var(--u)) calc(100% - 981 * var(--u) + var(--dy) * var(--u));
   }
 
@@ -159,11 +167,11 @@
     white-space: nowrap;
     width: calc((var(--w) + 240) * var(--u));
     margin-left: calc(-120 * var(--u));
-    translate: calc(var(--lx, 0) * var(--u)) calc(-34 * (var(--label-big) - 1) * var(--u));
+    translate: calc(var(--lx, 0) * var(--u)) calc((var(--ly, 0) - 34 * (var(--label-big) - 1)) * var(--u));
   }
 
   .hero__treat .hero__arrow {
-    translate: calc(var(--lx, 0) * var(--u)) 0;
+    translate: calc(var(--lx, 0) * var(--u)) calc(var(--ay, 0) * var(--u));
   }
 
   /* Heading in the middle of the screen */
@@ -209,14 +217,14 @@
 
   /* Cookie tray centred above the heading, whisk and bowl centred under the tagline */
   .hero__tray {
-    left: calc(50% - 120 * var(--u));
-    top: calc(50% - 425 * var(--u));
+    left: calc(50% + 110 * var(--u));
+    top: calc(50% - 325 * var(--u));
   }
 
   /* A little right of centre and below the Chocolate Brownie name, so it stays clear of it */
   .hero__whisk {
-    left: calc(50% - 20 * var(--u));
-    top: calc(50% + 250 * var(--u));
+    left: calc(50% - 150 * var(--u));
+    top: calc(50% + 180 * var(--u));
     scale: 1.1;
   }
 
